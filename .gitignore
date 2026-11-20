@@ -1,0 +1,23 @@
+# Credentials and local runtime
+.env
+.env.*
+!.env.example
+.aws/
+**/credentials
+**/.secrets/
+*.pem
+*.key
+*.p12
+*presigned*
+*.log
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Model weights and generated training artifacts (store in secured S3)
+*.tar.gz
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.ckpt
