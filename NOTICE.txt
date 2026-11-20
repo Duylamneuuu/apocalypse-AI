@@ -1,0 +1,4 @@
+Apocalypse AI / LastSignal — experimental research starter.
+Prepared 2026-11-20; documentation contains no credentials or presigned URLs.
+Source of truth for existing AWS artifacts is the private S3 bucket referenced in docs/STATE.md.
+Training data are experimental, synthetic and not verified for real-world survival advice.
