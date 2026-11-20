@@ -1,0 +1,35 @@
+# Apocalypse AI / LastSignal
+
+**Status:** Experimental research — not a certified emergency or survival system.
+
+A small **offline Android AI assistant** for practical hypothetical survival and lost-connectivity questions. This is **not a game, roleplay character, or cloud chatbot**. The aim is to evaluate whether a lightweight language model (about 300–600M parameters), optional offline VI↔EN translation, and locally stored reference materials can produce useful answers without Internet access.
+
+> **Operating rule:** Do **not** start, restart or provision paid GPU compute (EC2 or SageMaker), endpoints, or other costly cloud resources without explicit per-run approval from the owner. The first SageMaker pilot was started earlier than intended; do not repeat that mistake.
+
+## Where to start
+
+- [Project brief](docs/PROJECT_BRIEF.md): product definition and constraints
+- [Roadmap](docs/ROADMAP.md): steps and approval gates
+- [AWS state](docs/STATE.md): deployed resources, training history, billing status
+- [Experiments](docs/EXPERIMENTS.md): factual lab notes and test results
+- [AI/Codex handoff](docs/HANDOFF.md): instructions for the next agent
+
+## Verified state — 20 Nov 2026 (Asia/Bangkok)
+
+- EC2 `g4dn.xlarge` GPU smoke test succeeded; NVIDIA PCI device detected. Instance terminated; test EBS volume deleted.
+- SageMaker `ml.g4dn.xlarge` pilot `lastsignal-lora-pilot-20261120-a` **Completed**, 320 billable seconds. Qwen3-0.6B LoRA adapter stored in private S3.
+- Cost Explorer showed SageMaker GPU Usage **$0.0655060461** and matching promotional Credit **-$0.0655060461** (estimated November bill): the training charge is credit-offset.
+- The earlier **EC2 compute fee/credit pair was not yet visible** in the last check; recheck 21 Nov.
+- At the last resource inspection: no active EC2 instances, no SageMaker endpoints, notebooks or running training jobs in `us-east-1`.
+- Persistent S3 versioned bucket and scoped SageMaker execution role exist. Small storage costs are possible.
+
+**Current priority:** verify the last pending EC2 billing entry, inspect existing model artifact and evaluate results **without starting another GPU**.
+
+## Safety and reproducibility
+
+- Prototype training examples are **synthetic and unreviewed**; not validated survival instructions.
+- Verify practical claims using cited and reputable reference materials. Treat medically/physically hazardous incorrect advice as a hard failure.
+- Record dataset licenses/checksums, model revisions, results, cost and cleanup evidence for each experiment.
+- Never commit API keys, credentials, presigned URLs, private customer data or generated model weights.
+
+This repository is the planning, source and AI handoff home; AWS S3 stores training artifacts.
