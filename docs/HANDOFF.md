@@ -1,0 +1,40 @@
+# AI handoff — read before making changes
+
+The owner wants **agent-operated workflows through connected plugins**, with minimal manual SSH/Console work. This is a hobby/research proof of concept, **not a survival roleplay game**.
+
+## Goal
+
+An offline Android question-answering assistant for hypothetical survival/loss-of-connectivity scenarios. Research small ~300–600M LM, offline Vietnamese/English interface or translation, local knowledge retrieval and measured device performance.
+
+## Non-negotiable cost/consent boundary
+
+A SageMaker pilot was unintentionally launched before the owner meant to authorize further spend. The mistake was acknowledged. **Do not start/restart GPU, endpoint, notebook, or other billable cloud job without explicit approval for each experiment**, including spend risk and runtime ceiling.
+
+GitHub docs can be edited as requested. Read-only AWS inspection is generally appropriate. S3 storage can have small recurring fees; do not call it categorically free.
+
+## What actually happened
+
+- EC2 NVIDIA GPU smoke test PASS, instance terminated and volume deleted; EC2 charge/credit line pending as of 20 Nov.
+- SageMaker `lastsignal-lora-pilot-20261120-a` Completed on `ml.g4dn.xlarge`; 320 billable seconds.
+- SageMaker charge `$0.0655060461` showed matching `-$0.0655060461` Credit in Cost Explorer (**estimated** bill).
+- Private S3 bucket holds training code, dataset and `model.tar.gz` adapter. Training result quality remains unverified.
+- AWS Core can read Billing, SageMaker, S3, IAM and execute scoped API workflows through connector. GitHub connector can write repository files.
+- No currently running GPU at last inspection in `us-east-1`.
+
+## Next agent checklist
+
+1. Read `README.md`, `docs/STATE.md`, `docs/EXPERIMENTS.md` and `docs/ROADMAP.md`.
+2. Verify current AWS state rather than trusting docs are live.
+3. Read existing `pilot_eval.json` and benchmark outputs, using existing artifact; do not launch GPU for this.
+4. Check EC2 billing if data has arrived and update experiment log.
+5. Version the real training script and datasets into GitHub after reviewing content; never commit AWS secrets.
+6. Curate sourced evaluation and training materials and clearly flag synthetic draft claims.
+7. If the owner explicitly approves a new billable run: set a time cap, capture logs and metrics, terminate cleanly and report costs.
+
+## Avoid mistakes
+
+- Quota approval is separate from credit eligibility.
+- Credit service eligibility does not categorically prove a particular GPU SKU is covered; observed SageMaker Usage + matching Credit is stronger account-level evidence.
+- EC2 startup and shutdown timestamps are not an exact billed-duration report.
+- Job `Completed` means infrastructure/training process succeeded, **not** that model answers improved or are safe.
+- No emergency-grade reliability claims or guaranteed survival outcomes.
