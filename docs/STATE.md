@@ -13,6 +13,8 @@ Account/region: primary experiments in `us-east-1`. Verification below is scoped
   - `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-lora-pilot-20261120-a/output/model.tar.gz` — ~12.5 MB
 - Retained S3 objects/versioning have possible low ongoing storage costs.
 
+The historical script and synthetic prototype datasets have also been copied into GitHub at `experiments/exp001/train.py` and `data/prototype-v1/` for reproducibility. GitHub stores source code and small datasets, not model weights.
+
 ## Experiment EC2
 
 - Instance: `i-0ba370744bc992215` (`g4dn.xlarge`).
