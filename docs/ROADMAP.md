@@ -7,7 +7,7 @@
 - [x] Verify SageMaker compute cost offset by promotional credit in Cost Explorer.
 - [ ] Verify earlier EC2 compute line and any matching Credit (planned 21 Nov 2026).
 - [ ] Inspect existing `model.tar.gz` and `pilot_eval.json`; distinguish job success from model quality.
-- [ ] Version the exact training script and dataset snapshot in this repository (S3 is currently source of truth).
+- [x] Version the exact training script and dataset snapshot from S3 in this repository (`experiments/exp001/`, `data/prototype-v1/`).
 - [ ] Audit synthetic examples for factual accuracy with authoritative references.
 - [ ] Build 50–100 unseen evaluation questions and human scoring rubric.
 - [ ] Compare baseline and trained outputs without contaminating evaluation.
