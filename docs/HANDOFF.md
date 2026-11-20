@@ -27,7 +27,7 @@ GitHub docs can be edited as requested. Read-only AWS inspection is generally ap
 2. Verify current AWS state rather than trusting docs are live.
 3. Read existing `pilot_eval.json` and benchmark outputs, using existing artifact; do not launch GPU for this.
 4. Check EC2 billing if data has arrived and update experiment log.
-5. Version the real training script and datasets into GitHub after reviewing content; never commit AWS secrets.
+5. The real training script and original datasets are versioned in `experiments/exp001/train.py` and `data/prototype-v1/`. **Review their unverified contents** before reuse; never commit AWS secrets.
 6. Curate sourced evaluation and training materials and clearly flag synthetic draft claims.
 7. If the owner explicitly approves a new billable run: set a time cap, capture logs and metrics, terminate cleanly and report costs.
 
