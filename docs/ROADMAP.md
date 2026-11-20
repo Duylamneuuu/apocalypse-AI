@@ -1,0 +1,45 @@
+# Roadmap / Experiment gates
+
+## Phase 0 — No new paid GPU until approval
+
+- [x] EC2 `g4dn.xlarge` smoke test; device NVIDIA detected; terminated.
+- [x] SageMaker pilot Qwen3-0.6B LoRA `lastsignal-lora-pilot-20261120-a` completed.
+- [x] Verify SageMaker compute cost offset by promotional credit in Cost Explorer.
+- [ ] Verify earlier EC2 compute line and any matching Credit (planned 21 Nov 2026).
+- [ ] Inspect existing `model.tar.gz` and `pilot_eval.json`; distinguish job success from model quality.
+- [ ] Version the exact training script and dataset snapshot in this repository (S3 is currently source of truth).
+- [ ] Audit synthetic examples for factual accuracy with authoritative references.
+- [ ] Build 50–100 unseen evaluation questions and human scoring rubric.
+- [ ] Compare baseline and trained outputs without contaminating evaluation.
+
+**Gate:** No new EC2, SageMaker training, endpoint or notebook until **user explicitly approves that specific billable experiment**.
+
+## Phase 1 — Controlled research after approval
+
+- [ ] Establish baseline Qwen3-0.6B Vietnamese / English score.
+- [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
+- [ ] Try Qwen or another smaller 300–360M model, if licensing and runtime permit.
+- [ ] Curate training examples with evidence and source attribution.
+- [ ] Run bounded LoRA job, record exact model revision, training args, steps, billable seconds, cost and credit offset.
+- [ ] Analyze failure cases and return on additional GPU spending.
+
+## Phase 2 — Offline Android prototype
+
+- [ ] Merge or adapt LoRA weights; choose GGUF/MNN or runtime supported by target model.
+- [ ] Build bare-minimum Android UI (no remote inference dependency).
+- [ ] Load local references and cite sources; avoid unaudited high-risk step-by-step guidance.
+- [ ] Test on real Android device: RAM, speed, storage, battery, thermal behavior, offline mode.
+- [ ] Benchmark Vietnamese negation and uncertainty under adversarial inputs.
+
+## Phase 3 — Validation and iteration
+
+- [ ] Strengthen a curated, verified offline knowledge pack.
+- [ ] Expand evaluation to unknown scenarios, ambiguous prompts, harmful assumptions and source conflicts.
+- [ ] Document limitations prominently; this remains a hobby/research experiment.
+
+## Workflow
+
+- `main`: source of truth for stable docs and validated scripts.
+- `exp/<experiment>`: isolated training/evaluation changes.
+- Each run gets an EXP record, cost cap, terminal-state verification and a clear user approval.
+- No credentials, presigned URLs or full model weight blobs in Git.
