@@ -16,6 +16,7 @@
 - Data: 55 synthetic prototype Q&A pairs; 10 holdout; training script uses 3 example generations for quick before/after illustration.
 - Status: **Completed**. `BillableTimeInSeconds=320`.
 - Artifact: `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-lora-pilot-20261120-a/output/model.tar.gz`.
+- Historical training source and job details: [`../experiments/exp001/train.py`](../experiments/exp001/train.py), [`../experiments/exp001/RUNBOOK.md`](../experiments/exp001/RUNBOOK.md). Synthetic datasets are under `../data/prototype-v1/`.
 - Billed SageMaker usage: `$0.0655060461`; promotional credit: `-$0.0655060461` in estimated Cost Explorer daily data.
 - **Unknown:** generated response quality, improvement against baseline, factual safety, Android compatibility. A completed job alone is not evidence of improved model quality.
 
