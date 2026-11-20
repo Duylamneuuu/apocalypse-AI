@@ -8,6 +8,10 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 
 ## Where to start
 
+- [Agent instructions](AGENTS.md) and [original EXP-001 training script](experiments/exp001/train.py) with [run configuration](experiments/exp001/RUNBOOK.md)
+- [Prototype training data](data/prototype-v1/train.jsonl) and [held-out examples](data/prototype-v1/eval.jsonl) — synthetic and unreviewed
+
+
 - [Project brief](docs/PROJECT_BRIEF.md): product definition and constraints
 - [Roadmap](docs/ROADMAP.md): steps and approval gates
 - [AWS state](docs/STATE.md): deployed resources, training history, billing status
