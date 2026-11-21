@@ -64,3 +64,11 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 - Data remain **candidate synthetic/source-topic-linked**, not expert validated. No model release, no claim of improvement until `exp003_report.json` is inspected and compared.
 
 **Next:** Verify job terminal status and billable seconds, extract 20 before/after answers and training loss, review factual/critical cases, ensure no persistent resources, then update both `experiments/exp003/RUNBOOK.md` and Issue #9. If job failed, do not auto-submit a replacement without investigating.
+
+## 2026-11-21 05:06 UTC — completed EXP-003 state
+
+- SageMaker `lastsignal-lora-v2-20261121-a` is **Completed**, training start 04:56:49 UTC, end 05:04:14 UTC, **445 billable seconds**.
+- Model artifact: `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-lora-v2-20261121-a/output/model.tar.gz`, ~12.55 MB compressed, LoRA adapter and `exp003_report.json` verified.
+- Base model Qwen3-0.6B, LoRA on 116 candidate training pairs, 25 validation; development probe outcomes are mixed, see `experiments/exp003/EVALUATION.md`.
+- AWS inventory: **no active EC2**, no SageMaker endpoints/notebooks; all three listed training jobs Completed. No new compute needs shutdown.
+- Billing 21 Nov Cost Explorer SageMaker Usage/Credit not yet visible as of 05:06 UTC. Credit posted $217.91, estimated $217.76. Historical 20 Nov credits covered previous EC2/SageMaker jobs. This **does not confirm** credit offset of the 21 Nov jobs.
