@@ -55,7 +55,7 @@ For every offline passage, store \`document_id\`, \`section_id\`, original page/
 
 ## Candidate documents found (2026-11-21, no offline copying yet)
 
-`candidates_v1.jsonl` contains **12 distinct source-candidate records** across **11 of 12** planned coverage topics (11 distinct URLs because the CDC power-outage article serves two topic categories). The **first-aid** category remains an explicit gap and will need stricter specialist/source review. Candidates cover CDC drinking water, food, carbon monoxide, power outages, hygiene; NWS flood and thunderstorm safety; GPS.gov FAQ; and Ready.gov preparedness documents.
+`candidates_v1.jsonl` contains **13 distinct source-candidate records** across **all 12** planned coverage topics (11 distinct URLs because the CDC power-outage article serves two topic categories). The **first-aid** category now includes one CDC cardiac-arrest candidate, but the broader first-aid coverage (bleeding, burns, wound care and regional escalation procedures) is still a major gap and will require independent specialist/source review. Candidates cover CDC drinking water, food, carbon monoxide, power outages, hygiene; NWS flood and thunderstorm safety; GPS.gov FAQ; and Ready.gov preparedness documents.
 
 These links were checked by public search; **individual documents are NOT cleared for offline redistribution**, translation or factual reliability. Every candidate is `NOT_CLEARED_PER_DOCUMENT`, `permissible_offline_copy=false`, with no content copied and no claims of independent expert review.
 
@@ -72,3 +72,9 @@ python -m unittest knowledge.sources.test_validate_candidates -v
 ```
 
 Five validator fixture unit tests **passed locally on Python 3.13** (no network): block uncleared content import, reject counterfeit official hosts and duplicate IDs, require exact clearance evidence, and display coverage gaps. The machine validator cannot itself approve copyright, publication currency or medical facts. This effort does **not** increase `original_offline_passages` above zero.
+
+### Source inventory addition — first aid (2026-11-21)
+
+- [CDC — About Cardiac Arrest](https://www.cdc.gov/heart-disease/about/cardiac-arrest.html), direct official page checked and labeled `CDC-FIRSTAID-001`.
+- Scope is limited to signs of cardiac arrest and emergency response. It does **not** constitute a full first-aid manual. U.S. emergency contact numbers must not be generalized to Vietnam; no dosage or medical instructions were added to the app.
+- This is a **link-only source candidate pending per-document reuse/embedded-media and factual review**, not an approved offline document. The MedlinePlus copyright policy also distinguishes public-domain summary pages from copyrighted A.D.A.M. medical encyclopedia articles, so the latter are not being bundled from their URLs.
