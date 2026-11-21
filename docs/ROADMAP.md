@@ -31,7 +31,8 @@
 - [x] Draft 141 new Vietnamese SFT-v2 candidate Q/A examples with topic-source links, arithmetic checks and no exact prompt overlap (not yet independently reviewed).
 - [x] Add dataset validation script and run five sample unit tests successfully.
 - [ ] Independently source-review high-risk candidates, improve response diversity, and freeze train/val splits by paraphrase group.
-- [ ] Create an independent blind final holdout and then evaluate a bounded 0.6B LoRA experiment.
+- [x] Author a new 48-case **post-training unseen** development set (8 × 6), with official topic-source links and local GGUF runner (`benchmarks/v2/`); no exact normalized duplicate prompts. **Not a preregistered blind or expert-reviewed final holdout.**
+- [ ] Source-review the new benchmark labels and establish a separate preregistered blind final holdout for credible publication.
 - [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
 - [ ] **Optional, later:** compare a smaller 300–360M model only if 0.6B proves too heavy on real Android. Qwen3-0.6B is the default.
 - [ ] Curate training examples with evidence and source attribution.
