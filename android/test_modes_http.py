@@ -34,6 +34,40 @@ class FakeKnowledge:
         }]
 
 
+class FakeDocumentLibrary:
+    def __init__(self, reviewed=True):
+        self.queries = []
+        self.reviewed = reviewed
+        self.passages = [{
+            "id": "TEST:P-1", "passage_id": "TEST:P-1",
+            "document_id": "TEST:DOC-1", "title": "Synthetic",
+            "publisher": "Fixture only", "section": "Unit test",
+            "text": "Đoạn tài liệu mô phỏng phục vụ kiểm tra.",
+            "url": "https://example.org/synthetic",
+            "review_status": "review_evidence_recorded",
+        }] if reviewed else []
+
+    def catalog(self):
+        return [{
+            "document_id": "TEST:DOC-1",
+            "title": "Synthetic", "publisher": "Fixture only",
+            "topic": "water", "source_url": "https://example.org/synthetic",
+            "passages_count": 1, "review_status": "review_evidence_recorded"
+        }] if self.reviewed else []
+
+    def search(self, query, limit=3):
+        self.queries.append((query, limit))
+        return self.passages[:limit]
+
+    def get_document(self, document_id):
+        if document_id != "TEST:DOC-1" or not self.reviewed:
+            return None
+        return {**self.catalog()[0], "passages": [{
+            "id": "TEST:P-1", "section": "Unit test",
+            "text": "Đoạn tài liệu mô phỏng phục vụ kiểm tra.",
+        }]}
+
+
 class FakeModelResponse:
     def __enter__(self):
         return self
@@ -148,13 +182,52 @@ class ModeHttpTests(unittest.TestCase):
 
     def test_auto_retrieves_and_calls_model(self):
         knowledge = FakeKnowledge()
+        documents = FakeDocumentLibrary()
         with patch.object(bridge, "KNOWLEDGE", knowledge), \
+             patch.object(bridge, "LIBRARY", documents), \
              patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()):
             status, data = self.request("auto")
         self.assertEqual(status, 200, data)
-        self.assertEqual(len(knowledge.queries), 1)
+        self.assertEqual(knowledge.queries, [])  # never use draft cards for RAG
+        self.assertEqual(len(documents.queries), 1)
         self.assertTrue(data["retrieval_used"])
-        self.assertEqual(data["sources"][0]["id"], "DEMO1")
+        self.assertEqual(data["sources"][0]["id"], "TEST:P-1")
+        self.assertEqual(data["sources"][0]["source_type"], "original_offline_passage")
+
+    def test_auto_without_approved_document_has_no_fake_citations(self):
+        documents = FakeDocumentLibrary(reviewed=False)
+        with patch.object(bridge, "LIBRARY", documents), \
+             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()):
+            status, data = self.request("auto")
+        self.assertEqual(status, 200, data)
+        self.assertFalse(data["retrieval_used"])
+        self.assertFalse(data["sources_reviewed"])
+        self.assertEqual(data["sources"], [])
+
+    def test_approved_document_catalog_and_detail_without_llm(self):
+        with patch.object(bridge, "LIBRARY", FakeDocumentLibrary()), \
+             patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("Must never call LLM")):
+            status, payload = self.read_get("/library/documents")
+            detail_status, detail = self.read_get("/library/documents/TEST:DOC-1")
+            missing_status, _ = self.read_get("/library/documents/unknown")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["count"], 1)
+        self.assertEqual(detail_status, 200)
+        self.assertEqual(detail["document"]["passages"][0]["id"], "TEST:P-1")
+        self.assertEqual(missing_status, 404)
+
+    def test_approved_passage_search_without_llm(self):
+        documents = FakeDocumentLibrary()
+        with patch.object(bridge, "LIBRARY", documents), \
+             patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("Must never call LLM")):
+            status, results = self.read_get("/library/search?q=ti%E1%BA%BFng+Vi%E1%BB%87t")
+            too_long, _ = self.read_get("/library/search?q=" + "x" * 501)
+        self.assertEqual(status, 200)
+        self.assertEqual(results["count"], 1)
+        self.assertEqual(results["matches"][0]["source_type"], "original_offline_passage")
+        self.assertEqual(too_long, 400)
 
     def test_invalid_mode_returns_400(self):
         status, data = self.request("cloud")
