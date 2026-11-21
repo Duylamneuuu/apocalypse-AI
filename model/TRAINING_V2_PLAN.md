@@ -1,4 +1,4 @@
-# EXP-003 plan — focused Qwen3-0.6B LoRA (NOT RUN)
+# EXP-003 plan and archived outcome — focused Qwen3-0.6B LoRA
 
 ## Hypothesis
 
@@ -31,7 +31,7 @@ The first 55-example LoRA learned some terse formatting but regressed on plannin
 - Compare **base vs EXP-001 vs EXP-003** under identical conditions. Report overall provisional results, high-risk failure flags, negation, arithmetic and repetition.
 - Cost gate from `docs/OPERATIONS.md`: inspect estimated promo credit >$50, recent un-offset GPU charges and currently running instances before launch. Stop/alert if anomalies. Confirm Usage/Credit after AWS billing catches up.
 
-**Status:** planning only. We are not automatically invoking this plan on writing it; new training should wait until data and evaluation prerequisites are actually complete.
+**Historical status update (2026-11-21):** EXP-003 has been **run**, one T4 SageMaker job `lastsignal-lora-v2-20261121-a`, 445 billable seconds, 116 train/25 validation, research-only candidate data; see `experiments/exp003/EVALUATION.md`. Future paid jobs still follow `docs/OPERATIONS.md`.
 
 ## 2026-11-21 candidate dataset milestone
 
