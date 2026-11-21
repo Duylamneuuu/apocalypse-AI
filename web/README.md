@@ -37,7 +37,7 @@ For a later model version, explicitly override \`--expected-sha256\` with the ne
 ## Acceptance status
 
 - [x] Source-only launcher written, hashes and loopback specified; no model binary or cloud credentials included.
-- [ ] Unit/mock smoke tests actually run on a developer computer.
+- [x] **7/7 local Python 3.13 tests passed**: six unit tests plus a POSIX stub-integration process test exercising startup, localhost health and subprocess cleanup. See `web/test_launch.py` and `web/test_launch_process.py`. **Fake servers/models only**, not real model inference.
 - [ ] Real GGUF transferred and independently verified outside the SageMaker job.
 - [ ] Real llama-server boot and browser response verified on desktop.
 - [ ] More usable responsive UI, history/clear/retry, source displays and full offline **original** document browsing.
@@ -51,3 +51,14 @@ For a later model version, explicitly override \`--expected-sha256\` with the ne
 This is a localhost research demo; do not bind it to 0.0.0.0, place it on an unauthenticated public server or mistake the current experimental high-risk keyword gate for medical/emergency certification. The AI can be wrong; do not use it for actual emergency decisions.
 
 A public Vercel deployment **does not** magically make a local GGUF available to arbitrary visitors. Public demo inference would be a separate, explicitly costed and secured architecture decision.
+
+### W1.1 test evidence — 2026-11-21
+
+Run on the isolated Linux test environment (Python 3.13):
+
+```bash
+python -m unittest web.test_launch web.test_launch_process -v
+# Ran 7 tests in 2.373s — OK
+```
+
+The process-integration test starts a **fake** localhost model service on port 18080 and a fake Python bridge on 18000, verifies both HTTP health checks, sends SIGINT to the launcher, and verifies both ports become reusable. Tests **do not** use the real EXP-004 GGUF, original Python bridge, Android, AWS or outside networking. The test revealed and fixed a restart regression: `is_port_free` now uses `SO_REUSEADDR` to avoid reporting recently closed HTTP sockets in `TIME_WAIT` as active listeners. On Windows this POSIX-only integration case is skipped; the six pure-Python tests remain applicable.
