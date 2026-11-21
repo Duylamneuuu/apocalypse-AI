@@ -16,6 +16,11 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 - [Roadmap](docs/ROADMAP.md): steps and approval gates
 - [Pilot evaluation](experiments/exp001/EVALUATION.md): inspected adapter and 3 saved before/after examples, quality remains inconclusive
 - [Benchmark plan](docs/BENCHMARK_PLAN.md): design for 100 unseen questions, scoring, hard failures
+- [Draft benchmark 100](benchmarks/v1/holdout_100.jsonl) and [validation script](tools/validate_benchmark.py)
+- [Source registry](docs/SOURCES.md) and [offline 25-card knowledge pack](knowledge/v1/README.md)
+- [EXP-002 batch comparison](experiments/exp002/RUNBOOK.md) — bounded GPU evaluation (not training)
+- [Android offline prototype](android/README.md) and [local chat UI](android/web/index.html), not yet device-tested
+- [AWS autonomous experiment safeguards](docs/OPERATIONS.md)
 - [AWS state](docs/STATE.md): deployed resources, training history, billing status
 - [Experiments](docs/EXPERIMENTS.md): factual lab notes and test results
 - [AI/Codex handoff](docs/HANDOFF.md): instructions for the next agent
