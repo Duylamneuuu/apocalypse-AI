@@ -26,7 +26,7 @@ function el(name) {
 
 const ids=["messages","chat","prompt","send","status","mode","browseLibrary",
   "closeLibrary","libraryPanel","librarySearch","libraryMeta","libraryItems",
-  "chatFooter","clearChat","exportChat","modelStatus"];
+  "chatFooter","clearChat","exportChat","modelStatus","showApproved","showDraft"];
 const elements=Object.fromEntries(ids.map(id=>[id,el(id)]));
 elements.mode.value="ai_only";
 elements.prompt.value="Kiểm tra AI tiếng Việt";
@@ -46,6 +46,8 @@ async function fetch(path) {
       if(path==="/model/status")return {local_only:true,model_ready:true};
       if(path==="/chat")return {answer:"Kết quả mô phỏng",sources:[],retrieval_used:false};
       if(path==="/library/cards")return {local_only:true,cards:[]};
+      if(path==="/library/documents")return {local_only:true,documents:[],count:0};
+      if(path.startsWith("/library/search?q="))return {local_only:true,matches:[],count:0};
       throw Error("Unexpected API path: "+path);
     }
   };
@@ -81,4 +83,16 @@ assert.equal(elements.messages.children.length,1);
 assert.match(elements.messages.children[0].textContent,/Đã xóa/);
 assert.ok(requests.includes("/chat"));
 assert.ok(requests.includes("/model/status"));
-console.log("PASS: model status, mock local chat, JSON export, clear chat, local-only paths");
+elements.browseLibrary.events.click();
+await new Promise(resolve => setImmediate(resolve));
+await new Promise(resolve => setImmediate(resolve));
+assert.ok(requests.includes("/library/documents"), "Approved library must open first");
+assert.match(elements.libraryMeta.textContent,/0 tài liệu gốc offline/);
+assert.equal(elements.libraryPanel.hidden, false);
+elements.showDraft.events.click();
+await new Promise(resolve => setImmediate(resolve));
+await new Promise(resolve => setImmediate(resolve));
+assert.ok(requests.includes("/library/cards"), "Draft cards must have separate view");
+elements.closeLibrary.events.click();
+assert.equal(elements.libraryPanel.hidden, true);
+console.log("PASS: model status, local chat, JSON export, clear, separated offline-original and draft library, local paths");

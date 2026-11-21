@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 import sys
 import urllib.error
 import urllib.request
@@ -16,9 +17,13 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from knowledge.retriever import BM25Retriever, read_cards  # noqa: E402
+from knowledge.document_library import DocumentLibrary  # noqa: E402
 from android.safety_gate import maybe_guard  # noqa: E402
 
 KNOWLEDGE = BM25Retriever(read_cards(ROOT / "knowledge/v1/facts.jsonl"))
+# Approved source pack is intentionally empty until rights and source review pass.
+# Any malformed/incomplete pack makes startup fail closed, not silently degrade.
+LIBRARY = DocumentLibrary.load(ROOT / "knowledge/approved")
 HTML = (ROOT / "android/web/index.html").read_bytes()
 PORT = 8000
 API_URL = "http://127.0.0.1:8080/v1/chat/completions"
@@ -26,8 +31,9 @@ MODEL_ALIAS = "lastsignal-qwen3-0.6b"
 SYSTEM = (
     "Bạn là LastSignal, trợ lý AI offline thử nghiệm. Trả lời ngắn bằng tiếng Việt. "
     "Không được bịa dữ liệu cập nhật, thời tiết hiện tại hay khả năng gọi cứu hộ. "
-    "Các thẻ dưới đây là bản tóm tắt nguồn do AI biên soạn, chưa được chuyên gia xác minh. "
-    "Chúng chỉ để tham khảo, có thể sai. Hãy nói rõ giới hạn và KHÔNG đưa ra "
+    "Chỉ đoạn trích có ID từ thư viện tài liệu gốc đã được xem xét mới là nguồn tham khảo. "
+    "Không có đoạn trích nghĩa là chưa có tài liệu kiểm chứng cho câu hỏi này. "
+    "Không tự tạo ID nguồn hay viện dẫn nguồn chưa có. Hãy nói rõ giới hạn và KHÔNG đưa ra "
     "khẳng định chắc chắn về an toàn nước, thức ăn, thuốc, điện hay khí độc. "
     "Không thay thế tư vấn khẩn cấp hoặc y tế."
 )
@@ -44,7 +50,8 @@ def select_mode(value: str) -> str:
 
 def source_cards(knowledge: list[dict]) -> list[dict]:
     return [{"id": card["id"], "url": card["reference_url"],
-             "claim": card["claim"]} for card in knowledge]
+             "claim": card["claim"], "source_type": "draft_ai_card",
+             "review_status": "unreviewed"} for card in knowledge]
 
 
 def library_catalog(knowledge: list[dict]) -> list[dict]:
@@ -58,6 +65,20 @@ def library_catalog(knowledge: list[dict]) -> list[dict]:
 
 
 
+
+def original_passage_sources(passages: list[dict]) -> list[dict]:
+    return [
+        {
+            "id": p["passage_id"], "document_id": p["document_id"],
+            "title": p["title"], "publisher": p["publisher"],
+            "section": p["section"], "url": p["url"],
+            "source_type": "original_offline_passage",
+            "review_status": p["review_status"],
+            "claim": p["text"],
+        } for p in passages
+    ]
+
+
 class Handler(BaseHTTPRequestHandler):
     def send_json(self, status: int, data: dict):
         out = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -65,6 +86,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(out)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(out)
 
@@ -77,7 +99,9 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(HTML)
         elif self.path == "/health":
             self.send_json(200, {"bridge": "ok", "local_only": True,
-                                 "knowledge_cards": len(KNOWLEDGE.cards)})
+                                 "knowledge_cards": len(KNOWLEDGE.cards),
+                                 "approved_offline_documents": len(LIBRARY.catalog()),
+                                 "approved_offline_passages": len(LIBRARY.passages)})
         elif self.path == "/model/status":
             # Only consult the local model process; no network or cloud backend.
             try:
@@ -90,6 +114,37 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, {"local_only": True,
                                  "model_ready": ready,
                                  "model_alias": MODEL_ALIAS})
+        elif self.path == "/library/documents":
+            self.send_json(200, {
+                "local_only": True, "library_only": True,
+                "source_type": "original_offline_passage",
+                "documents": LIBRARY.catalog(),
+                "count": len(LIBRARY.catalog()),
+                "disclaimer": (
+                    "Chỉ những tài liệu có bằng chứng quyền sử dụng và kiểm tra "
+                    "nội dung mới được nạp; không có tài liệu nếu chưa được duyệt."
+                ),
+            })
+        elif self.path.startswith("/library/documents/"):
+            document_id = self.path[len("/library/documents/"):]
+            document = LIBRARY.get_document(document_id)
+            if document is None:
+                self.send_json(404, {"error": "Unknown approved offline document"})
+            else:
+                self.send_json(200, {"local_only": True, "library_only": True,
+                                     "document": document})
+        elif urlsplit(self.path).path == "/library/search":
+            query = parse_qs(urlsplit(self.path).query).get("q", [""])[0]
+            if len(query) > 500:
+                self.send_json(400, {"error": "Offline query is too long"})
+            else:
+                matches = LIBRARY.search(query, limit=8)
+                self.send_json(200, {
+                    "local_only": True, "library_only": True,
+                    "source_type": "original_offline_passage",
+                    "matches": original_passage_sources(matches),
+                    "count": len(matches),
+                })
         elif self.path == "/library/cards":
             cards = library_catalog(KNOWLEDGE.cards)
             self.send_json(200, {
@@ -133,8 +188,13 @@ class Handler(BaseHTTPRequestHandler):
             if sanitized[-1]["role"] != "user":
                 raise ValueError("Latest message must be user")
             mode = select_mode(payload.get("mode", "auto"))
+            # Draft AI-authored cards are only browsable, NOT authoritative RAG.
+            # In 'auto' mode, only locally stored rights-cleared/reviewed source
+            # passages may enter model context and citations.
             knowledge = (KNOWLEDGE.search(sanitized[-1]["content"], limit=3)
-                         if mode != "ai_only" else [])
+                         if mode == "library" else [])
+            reviewed = (LIBRARY.search(sanitized[-1]["content"], limit=3)
+                        if mode == "auto" else [])
             if mode == "library":
                 message = (
                     "Thư viện hiện chưa có thẻ phù hợp với câu hỏi này."
@@ -154,10 +214,16 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(200, {**guarded, "local_only": True,
                                      "mode": mode, "guard_override": True})
                 return
-            context = "\n".join(
-                f"[{card['id']}] {card['claim']} (source: {card['reference_url']})"
-                for card in knowledge
-            ) or "(Không tìm thấy tài liệu liên quan.)"
+            if reviewed:
+                context = "\n".join(
+                    f"[{p['passage_id']}] {p['title']} / {p['section']}: {p['text']}"
+                    for p in reviewed
+                )
+            else:
+                context = (
+                    "Chưa có đoạn tài liệu gốc đã kiểm chứng phù hợp. "
+                    "Nếu trả lời bằng kiến thức model, hãy nêu rõ không có nguồn."
+                )
             request_body = json.dumps({
                 "model": MODEL_ALIAS,
                 "messages": [{"role": "system", "content": SYSTEM + "\n\nTham khảo:\n" + context}] + sanitized,
@@ -175,9 +241,10 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(answer, str) or not answer.strip():
                 raise ValueError("Local model returned an empty answer")
             self.send_json(200, {"answer": answer,
-                                 "sources": source_cards(knowledge),
+                                 "sources": original_passage_sources(reviewed),
+                                 "sources_reviewed": bool(reviewed),
                                  "local_only": True, "mode": mode,
-                                 "retrieval_used": bool(knowledge)})
+                                 "retrieval_used": bool(reviewed)})
         except (ValueError, KeyError, json.JSONDecodeError) as exc:
             self.send_json(400, {"error": str(exc)})
         except (urllib.error.URLError, TimeoutError) as exc:

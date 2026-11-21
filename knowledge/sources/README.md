@@ -78,3 +78,7 @@ Five validator fixture unit tests **passed locally on Python 3.13** (no network)
 - [CDC — About Cardiac Arrest](https://www.cdc.gov/heart-disease/about/cardiac-arrest.html), direct official page checked and labeled `CDC-FIRSTAID-001`.
 - Scope is limited to signs of cardiac arrest and emergency response. It does **not** constitute a full first-aid manual. U.S. emergency contact numbers must not be generalized to Vietnam; no dosage or medical instructions were added to the app.
 - This is a **link-only source candidate pending per-document reuse/embedded-media and factual review**, not an approved offline document. The MedlinePlus copyright policy also distinguishes public-domain summary pages from copyrighted A.D.A.M. medical encyclopedia articles, so the latter are not being bundled from their URLs.
+
+## Approved offline corpus plumbing
+
+Source candidates in this directory are **not eligible to be served as offline original text** until individually cleared and reviewed. The separate [approved original-source corpus contract](../approved/README.md) and [index/rights gates](../document_library.py) define the format. They start with **0 original offline documents**, and existing 25 AI-written snippets stay **unreviewed**, in a different UI tab. Record real human/rights review before adding any original passages.

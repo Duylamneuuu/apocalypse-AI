@@ -4,7 +4,7 @@
 
 ## What already exists
 
-The browser UI is the existing `android/web/index.html`, served by the existing Python `android.bridge` on `http://127.0.0.1:8000`. The name `android` is historical. On a desktop it is still a web app. It already supports AI-only, AI+local cards and library modes; **the 25 cards are draft AI paraphrases, NOT a complete source-reviewed reference library**.
+The browser UI is the existing `android/web/index.html`, served by the existing Python `android.bridge` on `http://127.0.0.1:8000`. The name `android` is historical. On a desktop it is still a web app. It supports AI-only, Auto AI + **reviewed original offline passages** (if any are approved), and library-only modes. The existing 25 cards are draft AI paraphrases, shown in a **separate draft tab**, NEVER treated as reviewed original source passages in Auto mode. The source-reviewed offline corpus is currently **empty**, so Auto has no trusted document citations.
 
 `web/launch.py` is the desktop-specific startup wrapper, **not another copy of the bridge**. It starts `llama-server` locally with the real fine-tuned GGUF and waits for its health endpoint, then launches `android.bridge`. No permanent AWS endpoint, account or remote inference. Both ports bind only to 127.0.0.1.
 
@@ -76,3 +76,11 @@ The process-integration test starts a **fake** localhost model service on port 1
 [Run #44885954004](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44885954004) completed successfully on Ubuntu runner (Python 3.11, Node 22): **20/20 Python unit/HTTP tests passed** across existing localhost launch, bridge and source-registry validators; plus `node web/test_client_dom.mjs` passed for client readiness, simulated chat, JSON export and clear history.
 
 Two earlier failed CI attempts detected (and fixed) a pre-existing malformed mock llama response (missing final `}`), and a Node VM microtask race in the new UI test. These are now regression-tested. **No real GGUF inference, full graphical browser or licensed offline document pack was exercised by this workflow.** GitHub Actions consumes standard hosted-runner minutes, not AWS GPU credit.
+
+## Offline original-source library foundation (K1.3/K1.4)
+
+- [Source contract and status](../knowledge/approved/README.md). Original passages are strictly opt-in after per-document human rights/factual review and exact SHA256; no unlicensed documents were bundled.
+- New source-only/local endpoints: `GET /library/documents`, `GET /library/documents/<ID>`, `GET /library/search?q=...`. No LLM call required for these.
+- The library UI first opens original approved documents; users may explicitly open the separate **25 unreviewed AI summary cards**. An empty original-documents pane is correct because **0 approved documents/0 approved passages** currently exist.
+- Auto AI mode uses only approved local passage text for model context and returns verified-provenance metadata only when the corpus actually contains appropriate records. It does not treat the legacy AI-summary cards as reviewed references.
+- [CI #44887071958](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44887071958): **35 Python tests PASS** (rights/checksum/index/HTTP/launch/source catalog) and Node mock DOM smoke PASS. These are **synthetic data/mocks**, NOT real verified source content, physical browser screenshots, or actual GGUF inference.
