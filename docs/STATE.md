@@ -100,3 +100,7 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 ## EXP-009 English CPU-only (2026-11-21 16:09 UTC)
 
 [EXP-009](../experiments/exp009/RESULTS.md): Completed, 350 billable seconds, single ml.m5.2xlarge. Both model servers stopped; postflight zero active training/processing/endpoints or EC2 in us-east-1. Eight credit grants $217.91 posted/$217.39 estimated. EXP-008+009 billed 704 seconds; no GPU/training/endpoint, no new permanent model storage. Prior estimated aggregate usage/credit matched, individual job credit application remains unconfirmed.
+
+## EXP-010 — 2026-11-21 16:26 UTC
+
+[EXP-010](../experiments/exp010/RESULTS.md): terminal Failed/harness PARTIAL, 345 billed CPU seconds. Model inference complete 72/72, translations not produced (download 403 and dependency incompatibility). No GPU/optimizer/endpoint. Both model servers stopped; postflight zero active training, processing, endpoints and EC2 in region. $217.91 posted/$217.39 estimated, individual credit offset pending. No weights retained. Corrective EXP-011 translation only.
