@@ -93,10 +93,10 @@ def audit(rows: list[dict], forbidden_prompts: list[dict]) -> dict:
             problems.append(f"row {n}: safety/source-backed topic missing URL")
         if topic == "arithmetic" and not check_arithmetic(row):
             problems.append(f"row {n}: incorrect or unrecognized arithmetic")
-        if status not in ("agent_source_topic_checked_needs_independent_review", "agent_authored_logic_needs_review", "arithmetic_programmatically_checked"):
+        if status not in ("agent_source_topic_checked_needs_independent_review", "agent_authored_logic_needs_review", "arithmetic_programmatically_checked", "independently_reviewed"):
             problems.append(f"row {n}: unsupported review status")
     return {"count": len(rows), "distinct_ids": len(ids), "distinct_prompts": len(prompts), "topics": dict(topics), "review_status": dict(statuses), "problems": problems,
-            "training_ready": not problems and all(r.get("review_status") == "expert_reviewed" for r in rows)}
+            "training_ready": not problems and all(r.get("review_status") == "independently_reviewed" for r in rows)}
 
 
 def main() -> None:
