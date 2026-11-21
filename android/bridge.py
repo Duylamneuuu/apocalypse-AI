@@ -16,6 +16,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from knowledge.retriever import BM25Retriever, read_cards  # noqa: E402
+from android.safety_gate import maybe_guard  # noqa: E402
 
 KNOWLEDGE = BM25Retriever(read_cards(ROOT / "knowledge/v1/facts.jsonl"))
 HTML = (ROOT / "android/web/index.html").read_bytes()
@@ -77,6 +78,11 @@ class Handler(BaseHTTPRequestHandler):
                 sanitized.append({"role": role, "content": content})
             if sanitized[-1]["role"] != "user":
                 raise ValueError("Latest message must be user")
+            guarded = maybe_guard(sanitized[-1]["content"])
+            if guarded is not None:
+                self.send_json(200, {**guarded, "local_only": True,
+                                     "guard_override": True})
+                return
             knowledge = KNOWLEDGE.search(sanitized[-1]["content"], limit=3)
             context = "\n".join(
                 f"[{card['id']}] {card['claim']} (source: {card['reference_url']})"
