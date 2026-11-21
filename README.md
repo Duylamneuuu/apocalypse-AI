@@ -9,7 +9,8 @@
 ## Current product structure
 
 - [Dual-track architecture](docs/DUAL_TRACK_ARCHITECTURE.md) — independent 0.6B model + Android app with optional offline library
-- [Model track](model/README.md) and [draft model card](model/MODEL_CARD_DRAFT.md) — future Hugging Face release, not yet published
+- [Model track](model/README.md), [draft model card](model/MODEL_CARD_DRAFT.md), [LoRA export guide](model/EXPORT_GUIDE.md) and [checkpoint manifest](model/EXP003_CHECKPOINT.md) — future Hugging Face release, not yet published
+- [Head-to-head 20-case comparison](experiments/exp003/HEAD_TO_HEAD_20.md): base vs V1 vs V2 on exact matched historical prompts (provisional, non-blind)
 - [SFT-v2 141 candidate examples](data/sft-v2/README.md) and [dataset validator](tools/validate_sft_v2.py) — research data, not approved for training or deployment yet
 - [ChatGPT Work handoff](docs/WORK_HANDOFF.md) — current priorities and agent-to-agent continuity
 
