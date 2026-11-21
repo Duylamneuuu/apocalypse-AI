@@ -1,6 +1,6 @@
 # LastSignal desktop/browser web app — W1
 
-**Status:** desktop launcher code and existing browser chat/bridge prototype; **not yet tested end-to-end with the real V2 GGUF on a desktop**. Android work is deferred until web + credible offline library are ready. Full plan: [docs/WEB_FIRST_PLAN.md](../docs/WEB_FIRST_PLAN.md).
+**Status:** real V2 GGUF + web bridge + Chromium technically verified in a separate AWS CPU runtime; source/answer quality remains research-only. Physical desktop and Android not tested. Android work is deferred until web + credible offline library are ready. Full plan: [docs/WEB_FIRST_PLAN.md](../docs/WEB_FIRST_PLAN.md).
 
 ## What already exists
 
@@ -111,3 +111,7 @@ Code added 2026-11-21: [safe EXP-004 verifier](verify_exp004_archive.py), [synth
 ### Portable desktop fallback (M1.3–W1.2)
 
 Use `python -m web.run_desktop --archive <private-model.tar.gz> --llama-server <trusted-official-binary>` from repo root, or replace the archive argument with `--download-s3` only on a machine with an already-authorized AWS CLI. The runner checks the exact archive length, independently verifies the GGUF/report, starts the existing local app, runs the actual ten-question smoke and opens localhost in a browser. Keep it running for manual UI checks, then Ctrl+C. Private per-run files stay outside the repository; the model/outputs are not committed. See [Work handoff](../docs/WORK_M1_W1_HANDOFF.md). **5 preparation-only unit tests pass; real Windows/Work inference remains untested.**
+
+## Actual real-model cloud CPU acceptance (W1.2, 2026-11-21)
+
+[EXP-005 final](../experiments/exp005/RESULTS.md): exact EXP-004 GGUF independently verified, 10/10 HTTP (6 direct +4 fixed guard, direct mean 1.125s), 9/9 actual Chromium scenarios, verified private screenshot. C uses non-thinking prompt, separate source-less AI/Auto wording, guard provenance labels. Simple arithmetic/follow-up worked but unit conversions and GPS were wrong. This is not real-device testing or safety certification. 0 actual approved original passages; no public endpoint is running.

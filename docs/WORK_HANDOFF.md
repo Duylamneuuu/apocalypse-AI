@@ -238,3 +238,9 @@ For EVERY meaningful working session:
 
 - [B results](../experiments/exp005/RESULTS_B.md): **Completed**, 330 billed seconds. Independent exact artifact hash, 10/10 real localhost responses (6 model/4 guard; 0 errors; direct mean 0.707s median 0.607s), actual Chromium 9/9; verified 67,267-byte real screenshot. All processes stopped, no active AWS compute. Quality still poor: model refused simple arithmetic without a source and answered GPS incorrectly.
 - Prompt-only C isolates this observed bug, keeps all safety/guard behavior and exact model weights. Source-less benign questions explicitly allow model knowledge/arithmetic, Auto no approved doc does not invent one. No new training. 15 local tests + DOM smoke PASS. Await actual C comparison. 
+
+## 2026-11-21 — W1.2-CPU complete (cloud-only)
+
+- [EXP-005 final](../experiments/exp005/RESULTS.md): A failed due harness/browser setup, B and C **Completed**; owner-authorized separate AWS CPU, no laptop/Work/Android. Exact archive bytes/hash/report verified, 10/10 real localhost replies, 6 model/4 guard, C direct mean 1.125s median 1.226s, Chromium 9/9 including follow-up/export/clear/modes, zero external HTTP. Verified screenshot in private encrypted S3, actual bytes visually viewed.
+- C prompt-only improved 2+3=5 and 5+2=7 but still gave wrong unit calculations and GPS answer; do NOT claim factual safety. Preserve C research prompt, proceed to M2.1/M2.3 evaluation; K1.1/K1.2 rights/source review auxiliary. No verified original corpus; 25 draft cards not a substitute. W1.4–W1.7 and Android/public release remain incomplete/held.
+- A/B/C total 1005 billed seconds; final 0 active compute/endpoints; eight grants $217.91 posted / $217.39 estimated, 21 Nov Usage/Credit pending. No new weights or GPU. No owner laptop intervention needed.

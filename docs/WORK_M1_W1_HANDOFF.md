@@ -8,7 +8,7 @@
 
 ## Owner's current choice: AWS CPU alternative
 
-Owner explicitly chooses cloud-only CPU, no laptop. The [bounded W1.2-CPU experiment](../experiments/exp005/RUNBOOK.md) is now in progress. Its evidence must identify AWS CPU as the separate runtime, not Work or a physical desktop. Work transfer remains blocked; the following portable desktop fallback remains available only if needed later.
+Owner explicitly chooses cloud-only CPU, no laptop. The [bounded W1.2-CPU experiment](../experiments/exp005/RESULTS.md) **completed**: exact private archive/hash verification, 10/10 real API replies, 9/9 real Chromium checks on AWS CPU. Model factual quality remains weak; no Work/physical desktop result. Next main M2.1/M2.3, auxiliary K1.1/K1.2. Work transfer remains blocked; the following portable desktop fallback remains available only if needed later.
 
 ## Portable one-command desktop fallback
 

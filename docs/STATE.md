@@ -80,3 +80,7 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 - Private S3 compressed artifact: `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-gguf-export-20261121-a/output/model.tar.gz`, 386,138,089 bytes.
 - S3 Public Access Block: all 4 settings true. Credit posted $217.91, estimated $217.76 (8 grants), as of 05:38 UTC. **SageMaker 21 Nov Usage/Credit rows for EXP-002/003/004 still pending** in Cost Explorer. No blanket zero-charge assurance.
 - Full provenance/limits: `experiments/exp004/RESULTS.md`.
+
+## 2026-11-21 11:22 UTC — bounded AWS CPU-only web experiment (EXP-005)
+
+[EXP-005 final](../experiments/exp005/RESULTS.md): attempts A/B/C on one ml.m5.2xlarge each, sequential and inference-only, terminal Failed/Completed/Completed; 335+330+340 = 1005 billable seconds. No new GPU, training/optimizer, endpoints, or active EC2. Final read-only check: 0 active training/processing/endpoints and EC2 reservations; 8 grants $217.91 posted / $217.39 estimated. Cost Explorer 21 Nov Usage/Credit rows were still absent at 11:14 UTC; reconcile later, no guarantee of offset. Same exact private EXP-004 GGUF; private evidence in job prefixes. No public artifact.

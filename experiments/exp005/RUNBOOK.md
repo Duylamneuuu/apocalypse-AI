@@ -38,3 +38,7 @@ Retry name: `lastsignal-cpu-web-smoke-20261121-b`, same one CPU instance, max 24
 ## Attempt B complete and prompt-only attempt C
 
 [B actual results](RESULTS_B.md): technical real CPU + Chromium PASS 10/10 HTTP, 6 model + 4 guards, 9 browser cases. Screenshot verified but revealed poor arithmetic/no-source behavior. Owner expects model-first experience, so C makes one bounded prompt-only change to AI-only and Auto-empty context; no training or new weights. C will use `lastsignal-cpu-web-smoke-20261121-c`, same CPU and 2400s limit; preserve A/B outputs. The C browser runner also records three safe arithmetic samples for direct comparison. 
+
+## Final decision
+
+[Final results](RESULTS.md): attempts B and C completed real CPU+Chromium technical acceptance. C prompt-only basic arithmetic/follow-up improved; unit math and GPS still wrong. All three runs terminal and no active compute. Exact total 1005 billed seconds. This concludes W1.2 CPU alternate; no automatic additional inference/training jobs. M2 evaluation and K1 source-library work are next.

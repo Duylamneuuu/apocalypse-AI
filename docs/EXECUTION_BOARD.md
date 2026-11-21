@@ -11,11 +11,11 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | Phase | **W1 desktop/browser AI app + K1 full reference library BEFORE Android** |
 | Primary deliverable | Experimental fine-tuned **Qwen3-0.6B** model to publish as a **research model** when ready |
 | Secondary deliverable | **Usable browser web app + vetted full offline library FIRST**; Android later |
-| Latest model | LoRA V2 + Q4_K_M GGUF **396,704,608 bytes**, checksum documented, AWS smoke PASS, **not** independently transferred or Android tested |
+| Latest model | LoRA V2 + Q4_K_M GGUF **396,704,608 bytes**, independently transferred/hash-verified on separate AWS CPU; browser technical PASS; not Android tested |
 | Model quality | **Research-only / hazardous factual failures**; no expert-reviewed score, no blinded holdout |
-| Current browser | Existing HTML/Python localhost scaffold; NOT yet a verified working real-model desktop web app |
+| Current browser | Real GGUF + loopback web app + Chromium 9/9 PASS on AWS CPU; research-quality defects and actual source corpus gaps remain |
 | Android | **HOLD until W1.7 and K1.6/K1.7**; no device testing or APK work now |
-| AWS | 0 active GPU/endpoint at last 2026-11-21 observation; posted $217.91 / estimated $217.76; **21 Nov EXP-002/003/004 credit offset pending** |
+| AWS | 0 active EC2/training/processing/endpoint after EXP-005 C; posted $217.91 / estimated $217.39; **21 Nov EXP-002/003/004/005 Usage/Credit pending** |
 | Public release | **HOLD**; no Hugging Face model repo published |
 | Work-in-progress limit | **1 main task + 1 truly independent auxiliary task** |
 | New paid GPU jobs | **HOLD until Usage/Credit reconciliation and M2 evaluation readiness** |
@@ -26,12 +26,12 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | --- | --- | --- | --- | --- | --- | --- |
 | **1 (completed)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **DONE — MOCK TESTED** | `web/launch.py`, `web/test_launch.py`, `web/test_launch_process.py`; **7/7 local tests PASS (fake services)**. Real GGUF pending M1.4/W1.2 |
 | **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **IN_PROGRESS / 13 CANDIDATES, 12/12 TOPICS** | `knowledge/sources/candidates_v1.jsonl`: 13 candidates; cardiac arrest first-aid candidate added; **0 offline documents rights-cleared**, first-aid breadth incomplete |
-| **3 (now main blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **DONE on owner-authorized separate AWS CPU — Work-specific transfer remains blocked** | [Offline verifier](../web/verify_exp004_archive.py) + [Work runbook](WORK_M1_W1_HANDOFF.md) checked in CI with synthetic archives; actual GGUF hash + export report still pending; [Work access/runtime attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md) |
-| **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | **TECHNICAL PASS on AWS CPU; prompt-only quality follow-up C** | 10-question real runner and UI acceptance still pending; [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md) |
+| **3 (completed on CPU)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **DONE on owner-authorized separate AWS CPU — Work-specific transfer remains blocked** | [EXP-005 results](../experiments/exp005/RESULTS.md): actual independent GGUF hash/export report PASS on three separate CPU jobs; [Work blocker](WORK_LOCAL_ATTEMPT_2026-11-21.md) |
+| **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | **DONE — TECHNICAL PASS on AWS CPU** | [EXP-005 C](../experiments/exp005/RESULTS.md): 10/10 HTTP (6 model/4 guard), 9/9 browser; quality still limited |
 | **5 (in progress)** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | **SCHEMA/SEARCH MOCK-TESTED; REAL CORPUS 0** | `knowledge/document_library.py`, `knowledge/approved/README.md`; 35 Python tests + Node mock CI PASS; **0 source-approved offline passages** |
-| **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL CHROMIUM STUB-MODEL E2E PASS; PRIVATE GGUF VERIFIER TESTED; PRODUCT STILL TODO** | 7 real-browser E2E scenarios and screenshot artifact; real model/corpus and web acceptance missing |
+| **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL GGUF CHROMIUM E2E PASS; PRODUCT STILL TODO** | [EXP-005 C](../experiments/exp005/RESULTS.md), 9 real-model UI scenarios; actual approved corpus and full MVP acceptance missing |
 | Parallel audit | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | TODO | One rubric + reproducible script/errata |
-| Billing | **G0.1** | EXP-002/003/004 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | BLOCKED (provider lag) | Exact Usage/Credit when posted |
+| Billing | **G0.1** | EXP-002/003/004/005 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | BLOCKED (provider lag) | Exact Usage/Credit when posted |
 | **DEFERRED** | **M4/M5** | Android device, Termux performance, APK | WORK / OWNER | **W1.7 + K1.6/K1.7** | **HOLD — DO NOT START** | No Android activities before web/library signoff |
 
 **Owner decision:** Deliver **working web app + substantially complete offline knowledge pack before Android**, while preserving the independent 0.6B model research. Do not move Android items out of HOLD because it might be easier to code. For W1/K1 exact DoD see [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md).
@@ -40,20 +40,20 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
-| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real model pending W1.2** |
-| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **TECHNICAL PASS on AWS CPU; prompt-only C in progress** | [Work handoff](WORK_M1_W1_HANDOFF.md), [10-question real web runner](../web/real_model_smoke.py); [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md); portable desktop runner prep tests 5/5 PASS; no real output yet |
-| W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **IN_PROGRESS — REAL CHROMIUM WITH STUB MODEL PASS** | [CI run 44889181735](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735) real browser UI screenshots and E2E; **real GGUF not tested** |
-| W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: approved-only auto retrieval, mock verified** | Draft AI cards explicitly separate; live GGUF/real source corpus pending |
-| W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — manual JSON export/clear only** | No durable persistence; privacy and restore tests still TODO |
-| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **IN_PROGRESS — REAL BROWSER E2E PASS, STUB MODEL** | [CI run 44889181735](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735): Chromium 7 scenarios + Python/Node tests; actual GGUF and approved documents still pending |
+| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real CPU web runtime PASS via EXP-005; owner laptop/Work launcher not tested** |
+| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **DONE — TECHNICAL PASS on AWS CPU** | [EXP-005 final](../experiments/exp005/RESULTS.md): 10/10 HTTP, 6 model/4 guard; direct mean 1.125s, median 1.226s; Chromium 9/9 |
+| W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **PARTIAL — real Chromium + GGUF PASS on CPU** | [EXP-005 C](../experiments/exp005/RESULTS.md) actual screenshot/chat/follow-up; broader usability remains |
+| W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: real AI-only/Auto-empty/Library tested on CPU** | Guard references separate; 0 approved original passages; real grounded Auto retrieval not yet tested |
+| W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — real model session JSON export/clear PASS** | No durable persistence; privacy and restore tests still TODO |
+| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **PARTIAL — actual GGUF Chromium 9/9 PASS on CPU** | [EXP-005 C](../experiments/exp005/RESULTS.md): zero external HTTP, real chat. Actual approved corpus and full offline-failure acceptance pending |
 | W1.7 | Full web MVP demo acceptance | CHAT / WORK | HOLD until W1.2–W1.6 and K1 integration | Demonstrated usable local app |
 | K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT | **IN_PROGRESS — 13 candidates across 12/12 topics, not licensed yet** | [12-domain inventory](../knowledge/sources/coverage_v1.json), [13 candidates](../knowledge/sources/candidates_v1.jsonl), validator previously 5/5 PASS; newly added candidate only structurally checked |
 | K1.2 | Rights-cleared original offline source texts | CHAT / reviewer | **BLOCKED: no human-reviewed rights cleared** | 0 original documents; no copies embedded |
 | K1.3 | Extract stable source/document/section passages | CHAT | **PARTIAL: strict JSONL passage contract, no PDF extractor** | `knowledge/document_library.py`; checksums/section IDs, synthetic fixture tests only |
 | K1.4 | Accent-insensitive passage search and document browsing | CHAT | **PARTIAL: local BM25 on approved passages, mock tested** | `/library/search`, `/library/documents`, actual curated corpus still empty |
-| K1.5 | AI answer grounded in actual cited original passages | CHAT | **PARTIAL: source-gated auto context and citation schema** | Python HTTP mock confirms no old draft-card citation; real Qwen test pending |
+| K1.5 | AI answer grounded in actual cited original passages | CHAT | **PARTIAL: source-gated auto context and citation schema** | Real Qwen Auto with empty corpus emits no fake citations; actual approved source grounding still pending |
 | K1.6 | Independent risky-claim validation, 12-topic scope/gaps | CHAT / reviewer | TODO | Review log/coverage matrix |
-| K1.7 | Usable offline library UI with source details | CHAT / WORK | **PARTIAL: 2 separated tabs, empty state, mock tested** | Node DOM smoke PASS; real browser, corpus and user acceptance pending |
+| K1.7 | Usable offline library UI with source details | CHAT / WORK | **PARTIAL: real Chromium empty state and 25 separate draft cards PASS** | Actual corpus and full acceptance pending |
  
 ## All milestone tasks (checklist with status and owner)
 
@@ -61,13 +61,13 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | --- | --- | --- | --- | --- |
 | **G0.1** | Reconcile 21 Nov GPU usage and promo credit | CHAT | BLOCKED (billing delay) | [AWS state](STATE.md), daily AWS monitor |
 | **G0.2** | Require preflight/cost cap before every experiment | CHAT | DONE (policy authored) | [Operations](OPERATIONS.md); must recheck before any launch |
-| **G0.3** | Keep only one GPU job and verify no active compute afterward | CHAT | DONE for EXP-004 | [EXP-004](../experiments/exp004/RESULTS.md) |
+| **G0.3** | Keep only one GPU job and verify no active compute afterward | CHAT | DONE for EXP-004 and EXP-005 CPU | [EXP-005 final cleanup](../experiments/exp005/RESULTS.md) |
 | **G0.4** | Maintain single plan, task IDs and handoff habit | CHAT / WORK | IN_PROGRESS | This board + [Master Plan](MASTER_PLAN.md) |
 | **M1.1** | Fine-tuned LoRA merged and exported to GGUF | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
 | **M1.2** | AWS real-GGUF llama-cli smoke and 3/3 HF merge probes | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
-| **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | **DONE on AWS CPU; Work unavailable** | [Issue #13](https://github.com/Duylamneuuu/apocalypse-AI/issues/13), [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md): S3 metadata + 1-byte GetObject OK; no complete archive transferred; [portable runner](../web/run_desktop.py) ready |
-| **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | **DONE — independent hash/export-report PASS on AWS CPU** | Expected SHA256 from [manifest](../model/EXP004_CHECKPOINT.md); no observed local checksum |
-| **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | **DONE — AWS CPU real inference, six direct model replies/timing** | No second-runtime outputs or timings |
+| **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | **DONE on AWS CPU; Work unavailable** | [EXP-005 final](../experiments/exp005/RESULTS.md): complete private 386,138,089-byte transfer to separate AWS CPU; Work local transfer still blocked |
+| **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | **DONE — independent hash/export-report PASS on AWS CPU** | [EXP-005 final](../experiments/exp005/RESULTS.md): actual GGUF hash, size and export report independently verified |
+| **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | **DONE — AWS CPU real inference, six direct model replies/timing** | [EXP-005 C](../experiments/exp005/RESULTS.md): direct mean 1.125s, median 1.226s; six actual replies, no physical device metrics |
 | **M1.6** | Fresh-device standalone setup and model import documentation | WORK | TODO | No hardcoded S3 URL/secret |
 | **M2.1** | Review and fix 48-case draft factual labels/sources | CHAT / reviewer | TODO | [V2 cases](../benchmarks/v2/posttraining_48.jsonl) |
 | **M2.2** | Resolve cross-report EXP-003 counts inconsistency | CHAT | TODO | Raw JSON and comparison script |
@@ -122,7 +122,7 @@ Use those issues instead of opening one per tiny task. One project-wide master i
 
 ## Owner-authorized cloud CPU alternate run (W1.2-CPU)
 
-- [EXP-005 runbook](../experiments/exp005/RUNBOOK.md): `lastsignal-cpu-web-smoke-20261121-a`, single CPU ml.m5.2xlarge, 2400s maximum, actual EXP-004 private artifact. Attempt B technically PASS: [report](../experiments/exp005/RESULTS_B.md); prompt-only C in progress for source-less arithmetic. No training, GPU, endpoint or Android work. Work-specific desktop transfer remains blocked. Do not count AWS CPU as Work/laptop execution.
+- [EXP-005 runbook](../experiments/exp005/RUNBOOK.md): `lastsignal-cpu-web-smoke-20261121-a`, single CPU ml.m5.2xlarge, 2400s maximum, actual EXP-004 private artifact. A/B/C all terminal; [final report](../experiments/exp005/RESULTS.md) technical PASS for B/C, C improved basic arithmetic/follow-up but unit math and GPS remain wrong. Next main M2.1/M2.3; K1.1/K1.2 auxiliary. No training, GPU, endpoint or Android work. Work-specific desktop transfer remains blocked. Do not count AWS CPU as Work/laptop execution.
 
 ## Agent update protocol (end of every working session)
 
