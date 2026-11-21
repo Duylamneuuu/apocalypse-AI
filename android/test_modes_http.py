@@ -141,7 +141,7 @@ class ModeHttpTests(unittest.TestCase):
         with patch.object(bridge, "KNOWLEDGE", knowledge), \
              patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()):
             status, data = self.request("ai_only")
-        self.assertEqual(status, 200)
+        self.assertEqual(status, 200, data)
         self.assertEqual(knowledge.queries, [])
         self.assertEqual(data["sources"], [])
         self.assertFalse(data["retrieval_used"])
@@ -151,7 +151,7 @@ class ModeHttpTests(unittest.TestCase):
         with patch.object(bridge, "KNOWLEDGE", knowledge), \
              patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()):
             status, data = self.request("auto")
-        self.assertEqual(status, 200)
+        self.assertEqual(status, 200, data)
         self.assertEqual(len(knowledge.queries), 1)
         self.assertTrue(data["retrieval_used"])
         self.assertEqual(data["sources"][0]["id"], "DEMO1")
