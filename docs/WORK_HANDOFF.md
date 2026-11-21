@@ -49,3 +49,11 @@ For EVERY meaningful working session:
 ## One-line brief for a new Work chat
 
 “Read `Duylamneuuu/apocalypse-AI` starting at `docs/WORK_HANDOFF.md`; continue the model-first 0.6B offline AI project (independent open-source model + Android app with optional source library). Prioritize checking EXP-002 failures and model improvement, use approved bounded AWS experiments only when justified, and commit all meaningful results back to GitHub.”
+
+## 2026-11-21 — EXP-002 complete raw output + triage update
+
+- Original 100×2 Qwen/LoRA output text from existing AWS S3 `eval_100.json` is now versioned in `experiments/exp002/eval_100.json` (SHA256: `795de3fc630c262158ec9ea82397c5b86a79beb08181923ed0851fd72060b5b3`). The GitHub repo now supports offline review without AWS access.
+- All 100 cases have **provisional text-review annotations**, `experiments/exp002/triage_100_provisional.json`; **not source/domain-certified**. Raw mean ordinal 0–2: base **1.13**, LoRA **1.08**. Candidate high-risk flags: 15 base, 13 LoRA, possibly incomplete. Use `tools/summarize_triage.py` to verify/count; see `experiments/exp002/FULL_REVIEW.md`.
+- Model-focused EXP-003 **planning only** in `model/TRAINING_V2_PLAN.md`. Continue making genuinely new, referenced Vietnamese SFT data and a fresh hidden holdout. Do not train directly on the V1 benchmark.
+- Latest AWS read checked 2026-11-21T04:42Z: 8 credits, posted **$217.91**, estimated **$217.76**; EXP-002 job `Completed`, 873 billable seconds; billing Usage/Credit for EXP-002 had not populated yet. No new paid job was created during this review.
+- Next practical change: improve 0.6B SFT data/evaluator and work toward model packaging, then Android integration. Avoid presenting provisional review counts as publishable correctness metrics.
