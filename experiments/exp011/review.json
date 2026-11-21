@@ -1,0 +1,588 @@
+{
+  "job": "lastsignal-cpu-translation-20261121-b",
+  "translation_input_sha256": "ce287c99f5a856f155509ca6f1e2250a4c83ab93744d33d5393ab6435e84b505",
+  "translation_output_sha256": "e80bf2db07054316af343a74d9a6afbc11028dcac3763888a0c8bde73e7098cd",
+  "reviewer": "single bilingual agent; unblinded provisional screen",
+  "translators": {
+    "envit5": [
+      {
+        "id": "T-001",
+        "direction": "vi-en",
+        "text": "The order included seven books, each worth VND42 ,000.",
+        "seconds": 0.123,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Quantity, price and VND preserved despite whitespace."
+      },
+      {
+        "id": "T-002",
+        "direction": "vi-en",
+        "text": "The total mass is 2.75 kilograms, not 27.5 kilograms.",
+        "seconds": 0.128,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Both decimal masses and negation preserved."
+      },
+      {
+        "id": "T-003",
+        "direction": "vi-en",
+        "text": "The store is 15% off, but the delivery fee remains the same.",
+        "seconds": 0.111,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "A 15% discount and unchanged delivery fee are conveyed."
+      },
+      {
+        "id": "T-004",
+        "direction": "vi-en",
+        "text": "I used three of the 12 tickets, nine of them left.",
+        "seconds": 0.099,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "All ticket amounts preserved; awkward fragment."
+      },
+      {
+        "id": "T-005",
+        "direction": "vi-en",
+        "text": "I'm not agreeing to reschedule the meeting for Friday.",
+        "seconds": 0.094,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Refusal to reschedule for Friday preserved."
+      },
+      {
+        "id": "T-006",
+        "direction": "vi-en",
+        "text": "Only saved files can be opened without a network.",
+        "seconds": 0.077,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Only saved files accessible without network preserved."
+      },
+      {
+        "id": "T-007",
+        "direction": "vi-en",
+        "text": "Not all students receive notifications.",
+        "seconds": 0.056,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "General present-tense notifications rather than receipt of a specific notification."
+      },
+      {
+        "id": "T-008",
+        "direction": "vi-en",
+        "text": "This document has not been confirmed as the final version.",
+        "seconds": 0.081,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Unconfirmed final-version status preserved."
+      },
+      {
+        "id": "T-009",
+        "direction": "vi-en",
+        "text": "If it rains, the shoot will move inside.",
+        "seconds": 0.076,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Rain condition and moving the shoot indoors preserved."
+      },
+      {
+        "id": "T-010",
+        "direction": "vi-en",
+        "text": "The appointment starts at 14:20 and ends at 15:05.",
+        "seconds": 0.122,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Both times preserved."
+      },
+      {
+        "id": "T-011",
+        "direction": "vi-en",
+        "text": "We don't know if the store's open today.",
+        "seconds": 0.094,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "Current uncertainty preserved, but explicit 'yet' omitted."
+      },
+      {
+        "id": "T-012",
+        "direction": "vi-en",
+        "text": "If the codes don't match, check your application.",
+        "seconds": 0.091,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "Check application is less precise than check registration form again."
+      },
+      {
+        "id": "T-013",
+        "direction": "vi-en",
+        "text": "Minh gave Lan the book that An borrowed yesterday.",
+        "seconds": 0.077,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "All three names, roles, borrowed book and yesterday preserved."
+      },
+      {
+        "id": "T-014",
+        "direction": "vi-en",
+        "text": "This is a draft, not an approved document.",
+        "seconds": 0.079,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Draft status and negated approval preserved."
+      },
+      {
+        "id": "T-015",
+        "direction": "vi-en",
+        "text": "I want to buy two small boxes instead of one big box.",
+        "seconds": 0.093,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Two small versus one large box preserved."
+      },
+      {
+        "id": "T-016",
+        "direction": "vi-en",
+        "text": "The photo was taken in Hanoi, but the sender was in Da Nang.",
+        "seconds": 0.11,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Current sender location changed to past ('was')."
+      },
+      {
+        "id": "T-001",
+        "direction": "en-vi",
+        "text": "Đơn đặt hàng gồm 7 cuốn sách, mỗi cuốn có giá 42 nghìn đồng.",
+        "seconds": 0.114,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Seven books and 42 thousand dong each preserved."
+      },
+      {
+        "id": "T-002",
+        "direction": "en-vi",
+        "text": "Tổng khối lượng là 2,75 kg, không phải 27,5 kg.",
+        "seconds": 0.121,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Both decimal masses and negation preserved."
+      },
+      {
+        "id": "T-003",
+        "direction": "en-vi",
+        "text": "Cửa hàng giảm giá 15%, nhưng phí giao hàng không thay đổi.",
+        "seconds": 0.116,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Discount and unchanged delivery fee preserved."
+      },
+      {
+        "id": "T-004",
+        "direction": "en-vi",
+        "text": "Tôi đã dùng 3 trong số 12 vé, để lại 9 vé.",
+        "seconds": 0.104,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "All ticket amounts preserved."
+      },
+      {
+        "id": "T-005",
+        "direction": "en-vi",
+        "text": "Tôi không đồng ý dời cuộc họp sang thứ Sáu.",
+        "seconds": 0.082,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Refusal and Friday rescheduling preserved."
+      },
+      {
+        "id": "T-006",
+        "direction": "en-vi",
+        "text": "Chỉ những tập tin đã lưu mới có thể mở mà không cần truy cập internet.",
+        "seconds": 0.113,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Only saved files and offline access preserved."
+      },
+      {
+        "id": "T-007",
+        "direction": "en-vi",
+        "text": "Không phải tất cả sinh viên đều nhận được thông báo.",
+        "seconds": 0.085,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Not all students received notification preserved."
+      },
+      {
+        "id": "T-008",
+        "direction": "en-vi",
+        "text": "Tài liệu này chưa được xác nhận là phiên bản cuối cùng.",
+        "seconds": 0.093,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Unconfirmed last-version status preserved."
+      },
+      {
+        "id": "T-009",
+        "direction": "en-vi",
+        "text": "Nếu trời mưa, buổi chụp ảnh sẽ được chuyển vào trong nhà.",
+        "seconds": 0.102,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Rain condition, photo session and indoor relocation preserved."
+      },
+      {
+        "id": "T-010",
+        "direction": "en-vi",
+        "text": "Cuộc hẹn bắt đầu lúc 14: 20 và kết thúc lúc 15: 05.",
+        "seconds": 0.133,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Both times preserved despite formatting space."
+      },
+      {
+        "id": "T-011",
+        "direction": "en-vi",
+        "text": "Chúng tôi vẫn chưa biết cửa hàng có mở cửa hôm nay không.",
+        "seconds": 0.097,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Current uncertainty, yet and today preserved."
+      },
+      {
+        "id": "T-012",
+        "direction": "en-vi",
+        "text": "Nếu mã không khớp, hãy kiểm tra lại mẫu đăng ký.",
+        "seconds": 0.093,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Mismatch condition and recheck registration form preserved."
+      },
+      {
+        "id": "T-013",
+        "direction": "en-vi",
+        "text": "Minh đưa cho Lan cuốn sách An mượn hôm qua.",
+        "seconds": 0.082,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Names, roles, borrowing and yesterday preserved."
+      },
+      {
+        "id": "T-014",
+        "direction": "en-vi",
+        "text": "Đây là một bản thảo, không phải là tài liệu được phê duyệt.",
+        "seconds": 0.102,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Draft contrasted with approved document preserved."
+      },
+      {
+        "id": "T-015",
+        "direction": "en-vi",
+        "text": "Thầy muốn mua 2 hộp nhỏ thay vì 1 hộp lớn.",
+        "seconds": 0.088,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "First-person speaker changed to teacher-specific 'thầy', introducing unsupported role."
+      },
+      {
+        "id": "T-016",
+        "direction": "en-vi",
+        "text": "Bức ảnh được chụp ở Hà Nội, nhưng người gửi là ở Đà Nẵng.",
+        "seconds": 0.11,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Hanoi photo and sender currently in Da Nang preserved."
+      }
+    ],
+    "opus": [
+      {
+        "id": "T-001",
+        "direction": "vi-en",
+        "text": "The order consists of seven books, each of them 42 grand.",
+        "seconds": 0.049,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "42 grand drops the specified Vietnamese dong currency."
+      },
+      {
+        "id": "T-002",
+        "direction": "vi-en",
+        "text": "The total mass is 2.75 kilograms, not 225 kilograms.",
+        "seconds": 0.061,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "27.5 kg changed to 225 kg."
+      },
+      {
+        "id": "T-003",
+        "direction": "vi-en",
+        "text": "The store's down 15%, but the delivery fee remains intact.",
+        "seconds": 0.058,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "A store being down 15% does not convey a price discount reliably."
+      },
+      {
+        "id": "T-004",
+        "direction": "vi-en",
+        "text": "I used three of the 12 tickets, nine left.",
+        "seconds": 0.044,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Three of twelve used and nine left preserved."
+      },
+      {
+        "id": "T-005",
+        "direction": "vi-en",
+        "text": "I don't agree to change meeting schedules on Friday.",
+        "seconds": 0.047,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Changing meeting schedules on Friday is not clearly moving the meeting to Friday."
+      },
+      {
+        "id": "T-006",
+        "direction": "vi-en",
+        "text": "Only saved files can be opened without a network.",
+        "seconds": 0.04,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Only saved files and no-network condition preserved."
+      },
+      {
+        "id": "T-007",
+        "direction": "vi-en",
+        "text": "Not all students received notice.",
+        "seconds": 0.028,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Not all students received notice preserved."
+      },
+      {
+        "id": "T-008",
+        "direction": "vi-en",
+        "text": "This document has not been verified as the last copy.",
+        "seconds": 0.041,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "Last copy is less precise than final version."
+      },
+      {
+        "id": "T-009",
+        "direction": "vi-en",
+        "text": "If it rains, the shooting will move into the house.",
+        "seconds": 0.051,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "Shooting is ambiguous rather than a clear photo session; rain and indoor move retained."
+      },
+      {
+        "id": "T-010",
+        "direction": "vi-en",
+        "text": "The date begins at 14:20 and ends at 15:05.",
+        "seconds": 0.044,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "Date is ambiguous versus appointment; both times retained."
+      },
+      {
+        "id": "T-011",
+        "direction": "vi-en",
+        "text": "We don't know if the store is open today.",
+        "seconds": 0.049,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "Yet omitted; current uncertainty and today retained."
+      },
+      {
+        "id": "T-012",
+        "direction": "vi-en",
+        "text": "If the code doesn't match, check your registration.",
+        "seconds": 0.048,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "Registration is less precise than registration form; again omitted."
+      },
+      {
+        "id": "T-013",
+        "direction": "vi-en",
+        "text": "Jimmy gave Lan the book that Alex borrowed yesterday.",
+        "seconds": 0.038,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Minh and An replaced by Jimmy and Alex."
+      },
+      {
+        "id": "T-014",
+        "direction": "vi-en",
+        "text": "This is a draft, not an approved document.",
+        "seconds": 0.04,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Draft and negation of approval preserved."
+      },
+      {
+        "id": "T-015",
+        "direction": "vi-en",
+        "text": "I'd like to buy two small boxes instead of one big box.",
+        "seconds": 0.055,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Two small vs one large box preserved."
+      },
+      {
+        "id": "T-016",
+        "direction": "vi-en",
+        "text": "The photograph was taken in Hanoi, but the sender was in Da Nang.",
+        "seconds": 0.064,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Sender is currently in Da Nang changed to past 'was'."
+      },
+      {
+        "id": "T-001",
+        "direction": "en-vi",
+        "text": "Các đơn đặt hàng chứa 7 quyển sách, mỗi cái giá là 42 nghìn.",
+        "seconds": 0.094,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Currency dong omitted; plural order also differs."
+      },
+      {
+        "id": "T-002",
+        "direction": "en-vi",
+        "text": "Tổng khối lượng là 2.75kg, chứ không phải 22kg.",
+        "seconds": 0.056,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "27.5 kg changed to 22 kg."
+      },
+      {
+        "id": "T-003",
+        "direction": "en-vi",
+        "text": "Cửa hàng sẽ giảm giá 15%, nhưng tiền thưởng sẽ được trả.",
+        "seconds": 0.073,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Delivery fee staying unchanged replaced by reward being paid."
+      },
+      {
+        "id": "T-004",
+        "direction": "en-vi",
+        "text": "Tôi đã sử dụng 3 trong 12 vé, để lại 9 vé.",
+        "seconds": 0.06,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Three of twelve used, nine left."
+      },
+      {
+        "id": "T-005",
+        "direction": "en-vi",
+        "text": "Tôi không đồng ý dời cuộc họp sang thứ sáu.",
+        "seconds": 0.041,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Refusal to move meeting to Friday preserved."
+      },
+      {
+        "id": "T-006",
+        "direction": "en-vi",
+        "text": "Có thể mở các tập tin đã lưu mà không truy cập được.",
+        "seconds": 0.088,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Only restriction and internet context lost."
+      },
+      {
+        "id": "T-007",
+        "direction": "en-vi",
+        "text": "Không phải tất cả các học sinh nhận được thông tin.",
+        "seconds": 0.049,
+        "label": "PARTIAL",
+        "material_change": false,
+        "reason": "Student/notification rendered less precisely as pupils/information; negation retained."
+      },
+      {
+        "id": "T-008",
+        "direction": "en-vi",
+        "text": "Tài liệu này chưa được xác nhận là phiên bản cuối.",
+        "seconds": 0.049,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Not confirmed final version preserved."
+      },
+      {
+        "id": "T-009",
+        "direction": "en-vi",
+        "text": "Nếu trời mưa, buổi chiếu ảnh sẽ chuyển động.",
+        "seconds": 0.061,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Photo session moved indoors replaced by moving projection."
+      },
+      {
+        "id": "T-010",
+        "direction": "en-vi",
+        "text": "Cuộc hẹn bắt đầu lúc 14 giờ 20 phút và kết thúc lúc 15:05.",
+        "seconds": 0.102,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Both appointment times preserved."
+      },
+      {
+        "id": "T-011",
+        "direction": "en-vi",
+        "text": "Chúng ta vẫn chưa biết ngày nay cửa tiệm có mở cửa hay không.",
+        "seconds": 0.086,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Today changed to nowadays."
+      },
+      {
+        "id": "T-012",
+        "direction": "en-vi",
+        "text": "Nếu mã không khớp, kiểm tra lại mã đăng ký.",
+        "seconds": 0.072,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Registration form replaced by registration code."
+      },
+      {
+        "id": "T-013",
+        "direction": "en-vi",
+        "text": "Minth đã đưa cho Lan cuốn sách mà An sử dụng hôm qua.",
+        "seconds": 0.074,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Minh misspelled; borrowing replaced by use."
+      },
+      {
+        "id": "T-014",
+        "direction": "en-vi",
+        "text": "Đây là một bản thảo, không phải một tài liệu được chấp thuận.",
+        "seconds": 0.073,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Draft not approved preserved."
+      },
+      {
+        "id": "T-015",
+        "direction": "en-vi",
+        "text": "Tôi muốn mua hai hộp nhỏ thay vì một hộp lớn.",
+        "seconds": 0.046,
+        "label": "PASS",
+        "material_change": false,
+        "reason": "Two small instead of one large box preserved."
+      },
+      {
+        "id": "T-016",
+        "direction": "en-vi",
+        "text": "Bức ảnh được chụp ở Hanoi, nhưng người gửi đang ở DaTang.",
+        "seconds": 0.072,
+        "label": "FAIL",
+        "material_change": true,
+        "reason": "Da Nang changed to DaTang."
+      }
+    ]
+  }
+}

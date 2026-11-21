@@ -104,3 +104,7 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 ## EXP-010 — 2026-11-21 16:26 UTC
 
 [EXP-010](../experiments/exp010/RESULTS.md): terminal Failed/harness PARTIAL, 345 billed CPU seconds. Model inference complete 72/72, translations not produced (download 403 and dependency incompatibility). No GPU/optimizer/endpoint. Both model servers stopped; postflight zero active training, processing, endpoints and EC2 in region. $217.91 posted/$217.39 estimated, individual credit offset pending. No weights retained. Corrective EXP-011 translation only.
+
+## EXP-011 — 2026-11-21 16:35 UTC
+
+EXP-011 completed, 139 CPU billed seconds, 64 valid translations: EnViT5 12/16 VI→EN + 15/16 EN→VI PASS, OPUS 5/16 + 6/16; both failed zero-material-change gate. Actual EnViT5/LFM 511.4 MB vs Qwen 396.7 MB; OPUS/LFM 384.1 MB but serious meaning errors. No translator promotion. Zero active compute, $217.39 estimated / $217.91 posted; individual offset pending. [Terminal report](../experiments/exp011/RESULTS.md). One ml.m5.2xlarge, max 1800s, actual 139 billed. Both candidates converted temporarily; no retained translator weights, GPU, LLM training/inference or endpoint. Preflight estimated eligible SageMaker credit $217.39 and daily estimated aggregate 21 Nov SageMaker usage/credit matching $0.217391297; not EXP-011-specific reconciliation. No permanent compute. Retained S3 code and private evidence only.

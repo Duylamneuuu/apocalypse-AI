@@ -21,3 +21,7 @@ Strict score is preregistered one-letter response; additional post-hoc leading-c
 - Corrective hypothesis: run **translation-only**, CT2 4.8.3 and Transformers 4.57.3 (documented dtype support), EnViT5 and official Helsinki OPUS-MT en-vi/vi-en as distinct accessible alternative; no retry of denied Argos route. Same immutable 16 bilingual pairs, 32 directions per translator. No repeated LLM inference.
 
 S3 readback private summary SHA256 `2d2cf9e4c1b58d8408cee3fed45cd1595f41ca804693cd37e40d3c9ad95b1bf7`, ordinary response evidence SHA256 `e7895dc608d131eb48c19d5919f28ccbb5b14bff7e8888475b48f3a0bfa4cfb2`. Postflight zero active training/processing/endpoints/EC2 (us-east-1), 8 grants $217.91 posted/$217.39 estimated. Estimated aggregate usage credit matched preflight, individual offset pending. 5 source tests and CI PASS, additional 2 review tests PASS. [EXP-011](../exp011/RUNBOOK.md) translation-only recovery prepared.
+
+## Translation recovery
+
+[EXP-011 actual results](../exp011/RESULTS.md): EXP-011 completed, 139 CPU billed seconds, 64 valid translations: EnViT5 12/16 VI→EN + 15/16 EN→VI PASS, OPUS 5/16 + 6/16; both failed zero-material-change gate. Actual EnViT5/LFM 511.4 MB vs Qwen 396.7 MB; OPUS/LFM 384.1 MB but serious meaning errors. No translator promotion. Zero active compute, $217.39 estimated / $217.91 posted; individual offset pending.
