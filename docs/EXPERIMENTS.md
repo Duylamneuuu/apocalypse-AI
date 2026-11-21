@@ -5,8 +5,8 @@
 - Instance: `i-0ba370744bc992215`, EC2 `g4dn.xlarge`, `us-east-1`.
 - GPU detection: NVIDIA PCI device found in Linux system. This is not a CUDA benchmark.
 - Lifecycle: terminated; EBS volume deleted.
-- Cost line and credit offset still awaited at last check.
-- Result: **GPU provisioning PASS; billing verification pending.**
+- **Billing confirmed 21 Nov:** `BoxUsage:g4dn.xlarge` Usage `$0.011835`, matching Credit `-$0.011835`. EBS gp3 Usage `$0.0001148148`, Credit `-$0.0001148152` (precision difference). Data flagged Estimated.
+- Result: **GPU provisioning PASS; observed EC2 compute + EBS promotional credit offset PASS.**
 
 ## EXP-001 · SageMaker LoRA pilot · 2026-11-20
 
