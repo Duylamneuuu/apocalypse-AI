@@ -1,0 +1,54 @@
+# Android offline proof-of-concept (scaffold, NOT yet device-tested)
+
+## Goal
+
+Run the base Qwen3-0.6B GGUF locally on an Android phone, offline after one-time download, before investing in new training. This is a **CLI + local browser prototype**, not an APK or a certified safety tool. No AWS cloud inference.
+
+Official references:
+- llama.cpp Android build: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md
+- llama.cpp OpenAI-compatible server: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+- Quantized model (community copy of original Qwen/Qwen3-0.6B): https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF
+
+## Quick start on the phone (future manual test; NOT executed)
+
+Install a trusted Termux build first. Run in Termux:
+
+```sh
+pkg update && pkg upgrade -y
+pkg install -y git cmake clang make python curl
+git clone --depth 1 https://github.com/ggml-org/llama.cpp.git ~/llama.cpp
+cmake -S ~/llama.cpp -B ~/llama.cpp/build -DCMAKE_BUILD_TYPE=Release
+cmake --build ~/llama.cpp/build -j2 --target llama-server
+mkdir -p ~/lastsignal/models
+curl -fL \
+  "https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf" \
+  -o ~/lastsignal/models/Qwen3-0.6B-Q4_K_M.gguf
+~/llama.cpp/build/bin/llama-server \
+  --model ~/lastsignal/models/Qwen3-0.6B-Q4_K_M.gguf \
+  --alias lastsignal-qwen3-0.6b \
+  --ctx-size 2048 \
+  --host 127.0.0.1 --port 8080 \
+  --cors-origins http://127.0.0.1:8000
+```
+
+Then start a second Termux session containing the repository's `android/web/` folder:
+
+```sh
+cd ~/apocalypse-AI/android/web
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open **http://127.0.0.1:8000/** on the *same phone*. With both local servers running, chat messages stay on localhost. This UI uses the local llama-server `POST /v1/chat/completions` endpoint. Do not expose either port to the public Internet.
+
+**Caveats:** Commands are a scaffold, not verified on your actual phone. Termux build requirements, Hugging Face file name and server CLI flags can change. The LoRA adapter from EXP-001 is not merged into this GGUF; it tests the **base model** only. For trained model, merge PEFT LoRA with base weights and re-quantize, and evaluate quality first. Mobile RAM, token/s and thermal measurements remain TODO.
+
+## Test checklist
+
+- [ ] Build compiles in Termux
+- [ ] GGUF downloads once from trusted repository
+- [ ] Airplane Mode test after download succeeds
+- [ ] 10-prompt baseline outputs collected on-device
+- [ ] Measure memory (peak), token/s, battery and thermal load
+- [ ] Compare against Qwen3 0.6B LoRA output and decide whether integration is worth it
+
+**Not for emergencies:** Do not trust this experimental assistant to tell you whether food, water, medicine or terrain is safe.
