@@ -18,7 +18,7 @@
 - Artifact: `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-lora-pilot-20261120-a/output/model.tar.gz`.
 - Historical training source and job details: [`../experiments/exp001/train.py`](../experiments/exp001/train.py), [`../experiments/exp001/RUNBOOK.md`](../experiments/exp001/RUNBOOK.md). Synthetic datasets are under `../data/prototype-v1/`.
 - Billed SageMaker usage: `$0.0655060461`; promotional credit: `-$0.0655060461` in estimated Cost Explorer daily data.
-- **Unknown:** generated response quality, improvement against baseline, factual safety, Android compatibility. A completed job alone is not evidence of improved model quality.
+- **Output review on 21 Nov:** adapter and tokenizer files verified in existing model archive. Three saved before/after responses showed shorter answers and a corrected GPS/4G misconception, but vague or off-topic explanations remained. Overall quality improvement is **INCONCLUSIVE** (3 prompts; no full benchmark). See [`../experiments/exp001/EVALUATION.md`](../experiments/exp001/EVALUATION.md). Factual safety and Android compatibility remain unverified.
 
 ## Template for the next experiment
 
