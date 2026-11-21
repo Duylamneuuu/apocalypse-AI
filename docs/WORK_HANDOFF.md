@@ -64,3 +64,15 @@ For EVERY meaningful working session:
 - `tools/validate_sft_v2.py` and `tests/test_validate_sft_v2.py`: source/domain and duplication/arithmetics checks. **5/5 smoke unit tests executed and passed locally**, not a complete CI run. Current dataset is marked `candidate_train` and `training_ready=false`; do not silently treat it as approved training data.
 - Next work: review high-risk answers against cited source pages; improve diversity and coherence of responses, create a separate blind holdout and supervised train/val split without paraphrase leakage; then launch bounded LoRA EXP-003 if AWS credit coverage remains sane.
 - No new GPU job or endpoint was started for this dataset work.
+
+## 2026-11-21 — EXP-003 training submitted (research only)
+
+- Model remains **Qwen3-0.6B** pinned at HF revision `c1899de289a04d12100db370d81485cdf75e47ca`.
+- Complete source and frozen inputs merged via PR #10: `experiments/exp003/train_v2.py`, `split_data.py`, `train.jsonl` (**116**), `validation.jsonl` (**25**, all 8 topics), `dev_20.jsonl` and `RUNBOOK.md`.
+- SageMaker job `lastsignal-lora-v2-20261121-a` submitted to `us-east-1` on one `ml.g4dn.xlarge`, max runtime **1800 seconds**, no permanent endpoint. Last check 2026-11-21 04:58:40 UTC: **InProgress / Downloading**, no result yet. Track Issue #9.
+- Before submission, credits: **$217.91 posted / $217.76 estimated**; no other active GPU. Cost Explorer still had no 2026-11-21 SageMaker Usage/Credit rows yet; historical GPUs were offset, but **this job's credit offset is unconfirmed**.
+- Experiment S3 source keys: `exp003/code/train_v2.py`, `exp003/train/train.jsonl`, `exp003/validation/validation.jsonl`, `exp003/dev/dev_20.jsonl` in private `lastsignal-ml-791316000494-us-east-1`; artifact should appear under `results/lastsignal-lora-v2-20261121-a/output/` if successful.
+- A single one-time automation is set to check EXP-003 status/artifact/cleanup and update repo if this chat does not finish evaluation: task `6b0124dbf6a081918e7ef8ecb50cae6c`.
+- Data remain **candidate synthetic/source-topic-linked**, not expert validated. No model release, no claim of improvement until `exp003_report.json` is inspected and compared.
+
+**Next:** Verify job terminal status and billable seconds, extract 20 before/after answers and training loss, review factual/critical cases, ensure no persistent resources, then update both `experiments/exp003/RUNBOOK.md` and Issue #9. If job failed, do not auto-submit a replacement without investigating.
