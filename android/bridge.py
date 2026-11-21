@@ -78,6 +78,18 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/health":
             self.send_json(200, {"bridge": "ok", "local_only": True,
                                  "knowledge_cards": len(KNOWLEDGE.cards)})
+        elif self.path == "/model/status":
+            # Only consult the local model process; no network or cloud backend.
+            try:
+                with urllib.request.urlopen(
+                    "http://127.0.0.1:8080/health", timeout=2
+                ) as response:
+                    ready = response.status == 200
+            except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+                ready = False
+            self.send_json(200, {"local_only": True,
+                                 "model_ready": ready,
+                                 "model_alias": MODEL_ALIAS})
         elif self.path == "/library/cards":
             cards = library_catalog(KNOWLEDGE.cards)
             self.send_json(200, {
