@@ -34,3 +34,7 @@ Read-only AWS checks, source edits and analysis may proceed when relevant and au
 ## Next safe actions (no GPU)
 
 Audit prototype data, inspect stored pilot `model.tar.gz` / `pilot_eval.json`, write scoring rubric and benchmark script, confirm remaining EC2 billing line when available.
+
+## Safety release blocker (2026-11-21)
+
+EXP-002 revealed **critical dangerous outputs** from both base and LoRA on floodwater, desalination, contaminated food, electricity and CO. Do **not** deploy either raw model as real survival advice. Stop further fine-tuning until high-risk benchmark defects have been analyzed; work on verified reference material and deterministic guard. `android/safety_gate.py` is only a best-effort experimental guard, not certified or complete. Refer to `experiments/exp002/EVALUATION.md`.
