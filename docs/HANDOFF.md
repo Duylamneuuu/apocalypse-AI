@@ -6,9 +6,9 @@ The owner wants **agent-operated workflows through connected plugins**, with min
 
 An offline Android question-answering assistant for hypothetical survival/loss-of-connectivity scenarios. Research small ~300–600M LM, offline Vietnamese/English interface or translation, local knowledge retrieval and measured device performance.
 
-## Non-negotiable cost/consent boundary
+## Updated cost/consent boundary (2026-11-21)
 
-A SageMaker pilot was unintentionally launched before the owner meant to authorize further spend. The mistake was acknowledged. **Do not start/restart GPU, endpoint, notebook, or other billable cloud job without explicit approval for each experiment**, including spend risk and runtime ceiling.
+The owner has **explicitly delegated autonomy for bounded GPU experiments** and asked to begin caution when estimated promotional credits are down to $50. This supersedes the former per-run approval gate, but does **not** eliminate potential real-money charges on AWS Paid Plan. Use the concrete control policy in `docs/OPERATIONS.md`: check credits and billing before creating compute; one GPU at a time; runtime ceilings; no persistent endpoint; pause if credit <=$50, uncovered cost or anomalies. Avoid burning credits without measured progress.
 
 GitHub docs can be edited as requested. Read-only AWS inspection is generally appropriate. S3 storage can have small recurring fees; do not call it categorically free.
 
@@ -29,7 +29,7 @@ GitHub docs can be edited as requested. Read-only AWS inspection is generally ap
 4. EC2 and SageMaker billed Usage/Credit pairs are now confirmed in 20 Nov daily Cost Explorer data (checked 21 Nov); only recheck if reconciliations change.
 5. The real training script and original datasets are versioned in `experiments/exp001/train.py` and `data/prototype-v1/`. **Review their unverified contents** before reuse; never commit AWS secrets.
 6. Curate sourced evaluation and training materials and clearly flag synthetic draft claims.
-7. If the owner explicitly approves a new billable run: set a time cap, capture logs and metrics, terminate cleanly and report costs.
+7. If launching a delegated bounded experiment: follow `docs/OPERATIONS.md`, set a time cap, capture logs and metrics, terminate cleanly, verify credit offset later and report costs.
 
 ## Avoid mistakes
 
