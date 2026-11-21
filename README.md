@@ -6,6 +6,12 @@
 
 > **Current operating rule:** Owner authorized bounded autonomous GPU experiments while estimated AWS promotional credit remains above $50; see [AWS operations policy](docs/OPERATIONS.md). This is not a guarantee of zero real-money charges. No always-on endpoints. Suspend new spending on uncovered charges, resource anomalies or insufficient balance.
 
+## Start here — master plan and live work board
+
+**[MASTER PLAN — product end-to-end, 6 milestones and measurable gates](docs/MASTER_PLAN.md)** is the authoritative future-work plan. **[EXECUTION BOARD — active task IDs, current blockers, and owners](docs/EXECUTION_BOARD.md)** is the only live task queue. ChatGPT, Work and contributors must use this pair *before* selecting a task or launching more AWS jobs. Older `docs/ROADMAP.md` and `docs/WORK_HANDOFF.md` contain historical snapshots and may mention superseded states; use raw experiment evidence to reconcile discrepancies.
+
+**Current priority:** independently retrieve/verify EXP-004 V2 GGUF, run it on a second runtime, source-review the new 48-case evaluation, reconcile contradictory EXP-003 provisional scores, then collect real Android measurements. Do not automatically start new LoRA experiments while 21 Nov Usage/Credit offset remains unresolved.
+
 ## Current model checkpoint (research-only)
 
 - [EXP-004 verified LoRA V2 GGUF export](experiments/exp004/RESULTS.md): Qwen3-0.6B V2 adapter merged and quantized to Q4_K_M; **396.7 MB raw GGUF**, successful local llama.cpp smoke within AWS, in **private S3** (not public/Android-tested). [Model checksum and instructions](model/EXP004_CHECKPOINT.md).

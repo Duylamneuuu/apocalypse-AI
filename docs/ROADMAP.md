@@ -1,5 +1,7 @@
 # Roadmap / Experiment gates
 
+> **HISTORICAL ROADMAP — not the live task queue.** As of 2026-11-21 use [MASTER_PLAN.md](MASTER_PLAN.md) for the current product contract and milestone gates, and [EXECUTION_BOARD.md](EXECUTION_BOARD.md) for live priorities/owners. Older checklist lines below may reflect superseded intermediate states or incomplete EXP-003 rating summaries; do not launch a job based on these alone.
+
 ## 2026-11-21 — revised priorities: model-first, two deliverables
 
 **A. Independent 0.6B model is the primary research output.** Continue experimental improvement (Vietnamese, planning, factual reliability) with source-backed data, unseen evaluation and bounded GPU runs. **B. Android app is parallel**: model-first chat with optional source-backed local reference lookup, not a document-only app. Keep one GitHub engineering repo for both; plan Hugging Face model repository only for release. See `docs/DUAL_TRACK_ARCHITECTURE.md` and `docs/WORK_HANDOFF.md`.
@@ -37,7 +39,7 @@
 - [ ] **Optional, later:** compare a smaller 300–360M model only if 0.6B proves too heavy on real Android. Qwen3-0.6B is the default.
 - [ ] Curate training examples with evidence and source attribution.
 - [x] Research-only EXP-003 Qwen3-0.6B LoRA V2 (116 train / 25 validation) **Completed** on one T4, 445 billable seconds; adapter and 20-case before/after archived.
-- [ ] Improve after V2 provisional review: 9 improved, 5 regressed, 6 tied on selected dev prompts; high-risk examples still wrong. Source-review dataset and create a fresh blind holdout before trusting quality.
+- [ ] **Resolve historical inconsistent provisional grading**: this old 9/5/6 summary conflicts with [HEAD_TO_HEAD_20.md](../experiments/exp003/HEAD_TO_HEAD_20.md) reporting 10/1/9 under another review. Use task M2.2 before claiming any count as authoritative. High-risk examples remain wrong.
 - [ ] Confirm EXP-002/EXP-003/**EXP-004** usage/credit offsets when Billing data appear. Do not assume these 21 Nov jobs were compensated yet.
 - [x] Three-way historical comparison on same 20 prompts: base output identical 20/20 across EXP-002/EXP-003; ordinal V1 0.25 vs V2 0.75 vs base 0.50 (draft review, **not blind**). See `experiments/exp003/HEAD_TO_HEAD_20.md`.
 - [ ] Analyze failure cases and return on additional GPU spending.

@@ -1,6 +1,8 @@
 # Agent operating instructions — Apocalypse AI
 
-Read `README.md`, `docs/HANDOFF.md`, `docs/STATE.md`, `docs/ROADMAP.md` and `docs/EXPERIMENTS.md` before acting.
+> **MANDATORY CURRENT ENTRYPOINT (2026-11-21):** Read `docs/MASTER_PLAN.md` (contract and acceptance gates) then `docs/EXECUTION_BOARD.md` (single current queue) **BEFORE** historic roadmaps or experiments. Pick only 1 active task + 1 independent auxiliary task, use stable task ID in commits and update both board and `docs/WORK_HANDOFF.md` with actual evidence after every meaningful session. Historical instructions below remain only if they do not conflict with these documents. **Do not launch more GPU jobs just to use credits.**
+
+Read `README.md`, `docs/MASTER_PLAN.md`, `docs/EXECUTION_BOARD.md`, `docs/HANDOFF.md`, `docs/STATE.md` and latest experiment report before acting.
 
 ## Latest product architecture — 2026-11-21
 
@@ -37,7 +39,7 @@ Read-only AWS checks, source edits and analysis may proceed when relevant and au
 6. Log each experiment's runtime, billable seconds, credit offset, failure modes and cleanup proof.
 7. Never describe this experimental model as certified emergency guidance.
 
-## Current next actions (model-first, no GPU needed initially)
+## Archived next actions (superseded by EXECUTION_BOARD)
 
 Inspect all EXP-002 outputs and classify systematic 0.6B errors; source-review benchmark facts; create an independent model release/verification path. Continue Android offline proof of concept and optional RAG modes in parallel. The EXP-001 artifact and EC2 billing were already inspected/verified.
 

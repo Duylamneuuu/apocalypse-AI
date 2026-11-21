@@ -1,4 +1,6 @@
-# Work / ChatGPT branch handoff — single source of truth
+# Work / ChatGPT branch handoff — append-only execution journal
+
+> **CURRENT DECISIONS AND NEXT TASKS:** [MASTER_PLAN.md](MASTER_PLAN.md) and [EXECUTION_BOARD.md](EXECUTION_BOARD.md) **override historical next-step bullets below**. This file is the evidence/history journal and deliberately contains status snapshots from earlier hours of 2026-11-21. Do not read old "pending" as still pending without checking the final experiment RESULTS. Never claim 9/5/6 or 10/1/9 preliminary model review counts as expert-verified until M2.2 resolves the rubric.
 
 **Last project decision: 2026-11-21.** Use this file before any new ChatGPT / Work / Codex session, and update it after every meaningful code change, experiment or strategic decision. Link commits and real evidence.
 
@@ -128,3 +130,10 @@ For EVERY meaningful working session:
 - At 05:38 UTC: **0** active EC2, SageMaker endpoints/notebooks or training jobs; S3 Block Public Access full ON. Credits: $217.91 posted / $217.76 estimated, 8 grants. **21 Nov Usage/Credit has still not appeared**, so EXP-002/003/004 card-charge offset is NOT confirmed.
 - GitHub PR #16 includes conversion script; PR #14 holds 48 fresh post-EXP-003 evaluation prompts; PR #15 allows browsing all 25 offline cards; PR #17 adds `android/start_offline.sh` for launching model + bridge with one command after device has model file.
 - **Next:** download/unpack actual private S3 archive through authorized means and independently verify GGUF checksum; run 48 new prompts, record quality and high-risk failures. Physically test Android cold start/ram/tokens-sec/battery and airplane mode, work toward APK. No Android inference has been executed yet. No new paid GPU requested after completed EXP-004; await Cost Explorer reconciliation before increasing spend further.
+
+## 2026-11-21 — governance reset: comprehensive milestone plan
+
+- Created `docs/MASTER_PLAN.md` with two deliverables (independently publishable research LoRA/GGUF, and offline Android AI+knowledge app), six milestone gates M1–M6, task-level DoD, independent review, public-release and AWS controls.
+- Created `docs/EXECUTION_BOARD.md` with stable task IDs G0.x/M1.x–M6.x, owners and dependencies, **the only live work queue**.
+- Priorities: reconcile EXP-002/003/004 Billing Usage/Credit; privately retrieve actual EXP-004 GGUF, verify SHA256 on a second environment, run real inference; reconcile EXP-003 scoring discrepancies; review 48 new source/label claims, then benchmark/Android.
+- **No new GPU or cloud resource created in the planning session.** Pause speculative training until evidence/billing gates pass. Work may handle private file transfers/desktop or Android access; ChatGPT may handle GitHub and source/audit analysis. After every session update the board and this handoff.
