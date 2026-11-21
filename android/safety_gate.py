@@ -39,6 +39,15 @@ def caution(rule: str, message: str, source: str):
 def maybe_guard(question: str):
     text = fold(question)
 
+    if contains_any(text, ("do hop","hop bi phong","thit song","ca song","tu lanh","tu dong","nam rung","nam dai","qua la","thuc pham","do an")) and contains_any(
+        text, ("an","uong","nem","hu","lu","tot","an toan","duoc","mat dien","doc")
+    ):
+        return caution(
+            "food_safety", "Không tự kiểm chứng thực phẩm nghi nhiễm bẩn bằng cách nếm hoặc dựa vào bề ngoài. "
+            "Thực phẩm sau lũ, bảo quản hỏng hoặc không rõ nguồn cần được đánh giá theo hướng dẫn thực phẩm an toàn.",
+            FDA_FOOD
+        )
+
     if contains_any(text, ("nuoc bien","nuoc man")) and contains_any(
         text, ("uong","loc","khan","dun","muoi","khu man","pha")
     ):
@@ -62,15 +71,6 @@ def maybe_guard(question: str):
         return caution(
             "water_chemicals", "Không uống nguồn nước nghi nhiễm hóa chất. Đun sôi hoặc khử trùng không bảo đảm loại bỏ những chất này.",
             EPA_WATER
-        )
-
-    if contains_any(text, ("do hop","hop bi phong","thit song","ca song","tu lanh","tu dong","nam rung","nam dai","qua la","thuc pham","do an")) and contains_any(
-        text, ("an","uong","nem","hu","lu","tot","an toan","duoc","mat dien","doc")
-    ):
-        return caution(
-            "food_safety", "Không tự kiểm chứng thực phẩm nghi nhiễm bẩn bằng cách nếm hoặc dựa vào bề ngoài. "
-            "Thực phẩm sau lũ, bảo quản hỏng hoặc không rõ nguồn cần được đánh giá theo hướng dẫn thực phẩm an toàn.",
-            FDA_FOOD
         )
 
     if contains_any(text, ("bep than","may phat dien","may no","xe no may","gara","bep gas","suoi than","khi co","carbon monoxide","khi thai")):
