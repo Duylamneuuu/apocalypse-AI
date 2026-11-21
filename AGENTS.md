@@ -2,6 +2,12 @@
 
 Read `README.md`, `docs/HANDOFF.md`, `docs/STATE.md`, `docs/ROADMAP.md` and `docs/EXPERIMENTS.md` before acting.
 
+## Latest product architecture — 2026-11-21
+
+**Model-first two-track project.** The user prioritizes improving a **Qwen3-0.6B** Vietnamese-oriented independent offline model with eventual open-source release; the Android app is the second deliverable, using the model as the main engine **plus optional offline documents/retrieval**. This is a fun experimental project, not primarily a document search app, and not a certified emergency tool. Read `docs/DUAL_TRACK_ARCHITECTURE.md`, `model/README.md`, and `docs/WORK_HANDOFF.md`. Do not switch to larger models by default or create a separate GitHub repo without a reason.
+
+**Mandatory handoff practice:** After each meaningful session, commit findings/code/decisions to GitHub and update `docs/WORK_HANDOFF.md` so ChatGPT Work or another agent can continue without hidden chat context. Respect other agents' branches and existing work.
+
 ## User intent
 
 The owner wants to delegate implementation, AWS administration and debugging to connected tools as much as possible. This is a hobby experiment: a compact offline **Android survival-scenario question-answering assistant**, not a game or roleplay bot.
@@ -31,10 +37,10 @@ Read-only AWS checks, source edits and analysis may proceed when relevant and au
 6. Log each experiment's runtime, billable seconds, credit offset, failure modes and cleanup proof.
 7. Never describe this experimental model as certified emergency guidance.
 
-## Next safe actions (no GPU)
+## Current next actions (model-first, no GPU needed initially)
 
-Audit prototype data, inspect stored pilot `model.tar.gz` / `pilot_eval.json`, write scoring rubric and benchmark script, confirm remaining EC2 billing line when available.
+Inspect all EXP-002 outputs and classify systematic 0.6B errors; source-review benchmark facts; create an independent model release/verification path. Continue Android offline proof of concept and optional RAG modes in parallel. The EXP-001 artifact and EC2 billing were already inspected/verified.
 
 ## Safety release blocker (2026-11-21)
 
-EXP-002 revealed **critical dangerous outputs** from both base and LoRA on floodwater, desalination, contaminated food, electricity and CO. Do **not** deploy either raw model as real survival advice. Stop further fine-tuning until high-risk benchmark defects have been analyzed; work on verified reference material and deterministic guard. `android/safety_gate.py` is only a best-effort experimental guard, not certified or complete. Refer to `experiments/exp002/EVALUATION.md`.
+EXP-002 revealed **critical dangerous outputs** from both base and LoRA on floodwater, desalination, contaminated food, electricity and CO. Do **not** deploy either raw model as real survival advice. Do not **publicly release the current raw model as trusted survival advice**. Experimental fine-tuning can resume after high-risk failure patterns are documented, training and holdout sets are separated, and a controlled test is designed; there is no guarantee of error-free outputs. Work on verified reference material and the deterministic guard in parallel. `android/safety_gate.py` is only a best-effort experimental guard, not certified or complete. Refer to `experiments/exp002/EVALUATION.md`.
