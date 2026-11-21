@@ -70,3 +70,9 @@ The process-integration test starts a **fake** localhost model service on port 1
 - **Mock smoke executed** against the exact revised inline JavaScript in an isolated JavaScript VM: script syntax parsed; simulated model-status, chat reply, JSON export and clear all passed; observed only relative local API paths. This is NOT a full Chromium/desktop integration or actual GGUF test.
 - Two Python HTTP regression cases for ready/unavailable local model status were **added** to `android/test_modes_http.py`. They still need real CPython test execution before a PASS claim. Node smoke runner: `node web/test_client_dom.mjs` (new file, to be rerun on a local checkout).
 - Privacy: JSON export is a **user-initiated file download**. No automatic persistent conversation history yet; W1.5 remains open.
+
+### GitHub Actions regression — PASS on 2026-11-21
+
+[Run #44885954004](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44885954004) completed successfully on Ubuntu runner (Python 3.11, Node 22): **20/20 Python unit/HTTP tests passed** across existing localhost launch, bridge and source-registry validators; plus `node web/test_client_dom.mjs` passed for client readiness, simulated chat, JSON export and clear history.
+
+Two earlier failed CI attempts detected (and fixed) a pre-existing malformed mock llama response (missing final `}`), and a Node VM microtask race in the new UI test. These are now regression-tested. **No real GGUF inference, full graphical browser or licensed offline document pack was exercised by this workflow.** GitHub Actions consumes standard hosted-runner minutes, not AWS GPU credit.
