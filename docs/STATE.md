@@ -1,4 +1,4 @@
-# AWS state — last verified 2026-11-20
+# AWS state — last verified 2026-11-21 (09:45 Asia/Bangkok, account checks)
 
 Account/region: primary experiments in `us-east-1`. Verification below is scoped to observed resources; do not assume all other regions are empty.
 
@@ -20,7 +20,8 @@ The historical script and synthetic prototype datasets have also been copied int
 - Instance: `i-0ba370744bc992215` (`g4dn.xlarge`).
 - PCI NVIDIA device found; no `nvidia-smi` CUDA inference benchmark.
 - State `terminated`; EBS `vol-0d376ab5612a186e2` deleted.
-- At last Cost Explorer check, no EC2 Compute Usage/Credit entry for this instance had appeared. **Not yet confirmed separately.**
+- **Confirmed 21 Nov:** Cost Explorer daily 20 Nov `BoxUsage:g4dn.xlarge` Usage `$0.011835`; matching Credit `-$0.011835`. Net EC2 compute `$0.00` on estimated bill.
+- EBS gp3 `EBS:VolumeUsage.gp3` Usage `$0.0001148148`; Credit `-$0.0001148152` (small precision difference).
 
 ## Experiment SageMaker
 
@@ -36,13 +37,17 @@ The historical script and synthetic prototype datasets have also been copied int
 ## Credits and other billing
 
 - 8 active promotional credit grants.
-- Last read: posted remaining `$217.91`; estimated remaining around `$217.81`.
+- Last read 21 Nov: posted remaining `$217.91`; estimated remaining `$217.76` across eight active grants.
 - Cost Explorer also showed $0.03 fee offset by credit and a small S3 charge offset, as of 20 Nov.
 - Credit and bills can lag/adjust; do not promise zero card charges for unverified future workloads.
 
 ## Observed resource status
 
-At last inspection in `us-east-1`: zero running EC2 instances, no active SageMaker training jobs, no endpoints or notebook instances. S3 and IAM setup retained.
+At 21 Nov check in `us-east-1`: zero active EC2 instances, SageMaker job `Completed`, no endpoints or notebook instances. S3 and IAM setup retained.
+
+## Billing reconciliation 2026-11-21
+
+The GPU compute tests are both offset by promotional credits in AWS Cost Explorer daily 20 Nov data: EC2 `$0.011835` offset by `-$0.011835`; SageMaker `$0.0655060461` offset by `-$0.0655060461`. EBS gp3 fee also offset. Cost Explorer data are **Estimated** and may adjust; only observed credits are confirmed, not blanket coverage of future spend.
 
 ## Permission/budget rule
 
