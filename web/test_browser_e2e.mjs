@@ -132,12 +132,12 @@ try {
   const page = await context.newPage();
   collectRequests(page);
   await page.goto(WEB+"/",{waitUntil:"domcontentloaded"});
-  await page.locator("#modelStatus").getByText(/sẵn sàng/).waitFor({timeout:10000});
+  await page.locator("#modelStatus").filter({hasText:/sẵn sàng/}).waitFor({timeout:10000});
 
   await page.selectOption("#mode","ai_only");
   await page.locator("#prompt").fill("Phép cộng hai cộng ba bằng mấy?");
   await page.locator("#send").click();
-  await page.locator(".message.assistant").last().getByText(/Phản hồi kiểm thử trong Chromium/).waitFor();
+  await page.locator(".message.assistant").last().filter({hasText:/Phản hồi kiểm thử trong Chromium/}).waitFor();
   assert.equal(evidence.modelCalls.length,1);
   assert.equal(evidence.modelCalls[0].model,"lastsignal-qwen3-0.6b");
   assert.ok(!evidence.modelCalls[0].messages[0].content.includes("[FIXTURE:P-1]"));
@@ -157,7 +157,7 @@ try {
   evidence.cases.push("download JSON + clear chat in browser");
 
   await page.locator("#browseLibrary").click();
-  await page.locator("#libraryMeta").getByText(/0 tài liệu gốc offline/).waitFor();
+  await page.locator("#libraryMeta").filter({hasText:/0 tài liệu gốc offline/}).waitFor();
   await page.locator("#showDraft").click();
   await page.locator(".library-card").first().waitFor();
   assert.equal(await page.locator(".library-card").count(),25);
@@ -166,7 +166,7 @@ try {
 
   mockReady=false;
   await page.evaluate(()=>window.dispatchEvent(new Event("focus")));
-  await page.locator("#modelStatus").getByText(/chưa chạy/).waitFor();
+  await page.locator("#modelStatus").filter({hasText:/chưa chạy/}).waitFor();
   await page.locator("#browseLibrary").click();
   await page.locator("#showDraft").click();
   await page.locator(".library-card").first().waitFor();
@@ -185,18 +185,18 @@ try {
   collectRequests(page2);
   await page2.goto(WEB+"/",{waitUntil:"domcontentloaded"});
   await page2.locator("#browseLibrary").click();
-  await page2.locator("#libraryMeta").getByText(/1 tài liệu gốc offline/).waitFor();
+  await page2.locator("#libraryMeta").filter({hasText:/1 tài liệu gốc offline/}).waitFor();
   await page2.getByRole("button",{name:"Đọc nội dung lưu offline"}).click();
   await page2.getByText(/Đây là đoạn văn giả lập/).waitFor();
   await page2.locator("#librarySearch").fill("tim kiem tieng viet");
-  await page2.locator("#libraryMeta").getByText(/1 đoạn trích gốc/).waitFor();
+  await page2.locator("#libraryMeta").filter({hasText:/1 đoạn trích gốc/}).waitFor();
   evidence.cases.push("approved synthetic document detail and accent-insensitive passage search");
 
   await page2.locator("#closeLibrary").click();
   await page2.locator("#mode").selectOption("auto");
   await page2.locator("#prompt").fill("Giải thích việc tìm kiếm tiếng Việt của tài liệu kiểm thử?");
   await page2.locator("#send").click();
-  await page2.locator(".message.assistant").last().getByText(/Phản hồi kiểm thử trong Chromium/).waitFor();
+  await page2.locator(".message.assistant").last().filter({hasText:/Phản hồi kiểm thử trong Chromium/}).waitFor();
   await page2.getByText("FIXTURE:P-1").first().waitFor();
   assert.ok(evidence.modelCalls.some(call=>call.messages[0].content.includes("[FIXTURE:P-1]")));
   evidence.cases.push("auto mode cites synthetic local passage and invokes local mock model");
