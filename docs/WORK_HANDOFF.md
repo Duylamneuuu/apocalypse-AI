@@ -1,5 +1,7 @@
 # Work / ChatGPT branch handoff — append-only execution journal
 
+> **LATEST OWNER DECISION (2026-11-21, after master plan):** **Build working browser web AI and complete vetted offline reference library FIRST; Android paused**. See `docs/WEB_FIRST_PLAN.md` and active W1/K1 tasks in `docs/EXECUTION_BOARD.md`. Historic Android next steps below are superseded. This project remains model-first, Qwen3-0.6B independent fine-tune + web app and later Android.
+
 > **CURRENT DECISIONS AND NEXT TASKS:** [MASTER_PLAN.md](MASTER_PLAN.md) and [EXECUTION_BOARD.md](EXECUTION_BOARD.md) **override historical next-step bullets below**. This file is the evidence/history journal and deliberately contains status snapshots from earlier hours of 2026-11-21. Do not read old "pending" as still pending without checking the final experiment RESULTS. Never claim 9/5/6 or 10/1/9 preliminary model review counts as expert-verified until M2.2 resolves the rubric.
 
 **Last project decision: 2026-11-21.** Use this file before any new ChatGPT / Work / Codex session, and update it after every meaningful code change, experiment or strategic decision. Link commits and real evidence.
@@ -137,3 +139,11 @@ For EVERY meaningful working session:
 - Created `docs/EXECUTION_BOARD.md` with stable task IDs G0.x/M1.x–M6.x, owners and dependencies, **the only live work queue**.
 - Priorities: reconcile EXP-002/003/004 Billing Usage/Credit; privately retrieve actual EXP-004 GGUF, verify SHA256 on a second environment, run real inference; reconcile EXP-003 scoring discrepancies; review 48 new source/label claims, then benchmark/Android.
 - **No new GPU or cloud resource created in the planning session.** Pause speculative training until evidence/billing gates pass. Work may handle private file transfers/desktop or Android access; ChatGPT may handle GitHub and source/audit analysis. After every session update the board and this handoff.
+
+## 2026-11-21 — web-first pivot after MASTER PLAN creation
+
+- Owner now prioritizes **a usable browser web app with actual AI** and **a broad, rights-cleared, source-verified offline document pack**, before *any* Android/Termux/phone/APK work.
+- Architectural decision: first localhost desktop browser app served by existing Python bridge, same real 0.6B V2 GGUF via llama.cpp on 127.0.0.1; not a cloud-hosted inference deployment. No Vercel cloud backend claimed. Desktop-first source and UX should later be reused on Android.
+- The 25 source-linked **draft AI summaries** are insufficient as the full library. Start K1.1 publisher/licensing/12-domain inventory, K1.2 lawful actual offline sections, K1.3–K1.7 retrieval/coverage/review UI and grounded AI mode.
+- Created `docs/WEB_FIRST_PLAN.md`; changed `docs/MASTER_PLAN.md` order and `docs/EXECUTION_BOARD.md` active W1.x / K1.x queue. Android M4/M5 now **HOLD** until W1.7 and K1.6/K1.7 pass. Main immediate task W1.1 desktop launcher, independent auxiliary K1.1 authoritative source rights inventory.
+- No paid GPU/resource launched during plan modification. EXP-004 private GGUF transfer, 48-case evaluation and 21 Nov AWS billing reconciliation remain pending where documented.
