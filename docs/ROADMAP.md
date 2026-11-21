@@ -25,7 +25,10 @@
 ## Phase 1 — Controlled research with delegated bounded compute
 
 - [x] Run EXP-002: 100-case base vs LoRA comparison, 200/200 outputs, 873 SageMaker billable seconds. Preliminary safety review found **critical unsafe answers**; see `experiments/exp002/EVALUATION.md`.
-- [ ] Manually score all 100 responses and correct source-verified high-risk dataset issues. Do not repeat training until addressed; separate English testing remains TBD.
+- [x] Create **provisional** full 100-case text-based triage scores and 200 raw outputs; see `experiments/exp002/FULL_REVIEW.md` and `triage_100_provisional.json`.
+- [ ] Independently source/domain-review all safety-critical ratings, produce true audited scores and correct benchmark labels; do not call provisional scores confirmed accuracy.
+- [x] Document model-first EXP-003 training hypothesis in `model/TRAINING_V2_PLAN.md`.
+- [ ] Create a fresh referenced training set and independent final holdout; then evaluate bounded 0.6B LoRA.
 - [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
 - [ ] **Optional, later:** compare a smaller 300–360M model only if 0.6B proves too heavy on real Android. Qwen3-0.6B is the default.
 - [ ] Curate training examples with evidence and source attribution.
