@@ -10,6 +10,7 @@
 
 - [Dual-track architecture](docs/DUAL_TRACK_ARCHITECTURE.md) — independent 0.6B model + Android app with optional offline library
 - [Model track](model/README.md) and [draft model card](model/MODEL_CARD_DRAFT.md) — future Hugging Face release, not yet published
+- [SFT-v2 141 candidate examples](data/sft-v2/README.md) and [dataset validator](tools/validate_sft_v2.py) — research data, not approved for training or deployment yet
 - [ChatGPT Work handoff](docs/WORK_HANDOFF.md) — current priorities and agent-to-agent continuity
 
 ## Where to start
