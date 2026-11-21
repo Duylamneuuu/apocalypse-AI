@@ -6,6 +6,10 @@
 
 **BLOCKED:** [observed access/runtime evidence](WORK_LOCAL_ATTEMPT_2026-11-21.md). S3 HeadObject succeeded, but the Work shell cannot resolve the exact S3 endpoint or github.com, and the Work Cloud Browser returned HTTP 403 “Site Unavailable” for the S3 Console. No archive was received. AWS CLI, cmake and llama-server are absent in this runtime. The original procedure below is still valid in an authorized runtime with actual file access and a compatible llama-server. M1.4/W1.2 were not executed; the expected manifest hash is not independently verified.
 
+## Owner's current choice: AWS CPU alternative
+
+Owner explicitly chooses cloud-only CPU, no laptop. The [bounded W1.2-CPU experiment](../experiments/exp005/RUNBOOK.md) is now in progress. Its evidence must identify AWS CPU as the separate runtime, not Work or a physical desktop. Work transfer remains blocked; the following portable desktop fallback remains available only if needed later.
+
 ## Portable one-command desktop fallback
 
 The connector's `GetObject` with `Range: bytes=0-0` succeeded on the exact private archive. This proves connector object-read access but not transfer to Work. Use an authorized local Windows/Linux/macOS checkout and a trusted official llama-server compatible with the machine. No new AWS compute or public link is needed.

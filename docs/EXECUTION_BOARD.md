@@ -26,8 +26,8 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | --- | --- | --- | --- | --- | --- | --- |
 | **1 (completed)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **DONE — MOCK TESTED** | `web/launch.py`, `web/test_launch.py`, `web/test_launch_process.py`; **7/7 local tests PASS (fake services)**. Real GGUF pending M1.4/W1.2 |
 | **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **IN_PROGRESS / 13 CANDIDATES, 12/12 TOPICS** | `knowledge/sources/candidates_v1.jsonl`: 13 candidates; cardiac arrest first-aid candidate added; **0 offline documents rights-cleared**, first-aid breadth incomplete |
-| **3 (now main blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: Work S3 access/runtime; verifier READY** | [Offline verifier](../web/verify_exp004_archive.py) + [Work runbook](WORK_M1_W1_HANDOFF.md) checked in CI with synthetic archives; actual GGUF hash + export report still pending; [Work access/runtime attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md) |
-| **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | **BLOCKED — no archive/runtime** | 10-question real runner and UI acceptance still pending; [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md) |
+| **3 (now main blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **IN_PROGRESS — owner-authorized AWS CPU alternative; Work transfer remains BLOCKED** | [Offline verifier](../web/verify_exp004_archive.py) + [Work runbook](WORK_M1_W1_HANDOFF.md) checked in CI with synthetic archives; actual GGUF hash + export report still pending; [Work access/runtime attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md) |
+| **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | **IN_PROGRESS — real AWS CPU smoke running (not Work)** | 10-question real runner and UI acceptance still pending; [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md) |
 | **5 (in progress)** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | **SCHEMA/SEARCH MOCK-TESTED; REAL CORPUS 0** | `knowledge/document_library.py`, `knowledge/approved/README.md`; 35 Python tests + Node mock CI PASS; **0 source-approved offline passages** |
 | **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL CHROMIUM STUB-MODEL E2E PASS; PRIVATE GGUF VERIFIER TESTED; PRODUCT STILL TODO** | 7 real-browser E2E scenarios and screenshot artifact; real model/corpus and web acceptance missing |
 | Parallel audit | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | TODO | One rubric + reproducible script/errata |
@@ -41,7 +41,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
 | W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real model pending W1.2** |
-| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **BLOCKED on M1.3/M1.4 and local runtime; smoke runner READY** | [Work handoff](WORK_M1_W1_HANDOFF.md), [10-question real web runner](../web/real_model_smoke.py); [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md); portable desktop runner prep tests 5/5 PASS; no real output yet |
+| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **IN_PROGRESS — AWS CPU alternative; Work local runtime BLOCKED** | [Work handoff](WORK_M1_W1_HANDOFF.md), [10-question real web runner](../web/real_model_smoke.py); [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md); portable desktop runner prep tests 5/5 PASS; no real output yet |
 | W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **IN_PROGRESS — REAL CHROMIUM WITH STUB MODEL PASS** | [CI run 44889181735](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735) real browser UI screenshots and E2E; **real GGUF not tested** |
 | W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: approved-only auto retrieval, mock verified** | Draft AI cards explicitly separate; live GGUF/real source corpus pending |
 | W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — manual JSON export/clear only** | No durable persistence; privacy and restore tests still TODO |
@@ -65,9 +65,9 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **G0.4** | Maintain single plan, task IDs and handoff habit | CHAT / WORK | IN_PROGRESS | This board + [Master Plan](MASTER_PLAN.md) |
 | **M1.1** | Fine-tuned LoRA merged and exported to GGUF | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
 | **M1.2** | AWS real-GGUF llama-cli smoke and 3/3 HF merge probes | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
-| **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | **BLOCKED — Work transfer unavailable** | [Issue #13](https://github.com/Duylamneuuu/apocalypse-AI/issues/13), [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md): S3 metadata + 1-byte GetObject OK; no complete archive transferred; [portable runner](../web/run_desktop.py) ready |
-| **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | **BLOCKED — verifier fixture-tested, real artifact NOT RUN** | Expected SHA256 from [manifest](../model/EXP004_CHECKPOINT.md); no observed local checksum |
-| **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | **BLOCKED on M1.3/M1.4 and local llama-server** | No second-runtime outputs or timings |
+| **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | **IN_PROGRESS — private transfer to bounded AWS CPU; Work unavailable** | [Issue #13](https://github.com/Duylamneuuu/apocalypse-AI/issues/13), [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md): S3 metadata + 1-byte GetObject OK; no complete archive transferred; [portable runner](../web/run_desktop.py) ready |
+| **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | **IN_PROGRESS — verify on separate AWS CPU job; actual hash pending** | Expected SHA256 from [manifest](../model/EXP004_CHECKPOINT.md); no observed local checksum |
+| **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | **IN_PROGRESS — bounded CPU second-runtime test** | No second-runtime outputs or timings |
 | **M1.6** | Fresh-device standalone setup and model import documentation | WORK | TODO | No hardcoded S3 URL/secret |
 | **M2.1** | Review and fix 48-case draft factual labels/sources | CHAT / reviewer | TODO | [V2 cases](../benchmarks/v2/posttraining_48.jsonl) |
 | **M2.2** | Resolve cross-report EXP-003 counts inconsistency | CHAT | TODO | Raw JSON and comparison script |
@@ -119,6 +119,10 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 - [#9 EXP-003 completion](https://github.com/Duylamneuuu/apocalypse-AI/issues/9) — historical training evidence (not a new V3 task).
 
 Use those issues instead of opening one per tiny task. One project-wide master issue may link this board; no GitHub Projects board setup needed to execute.
+
+## Owner-authorized cloud CPU alternate run (W1.2-CPU)
+
+- [EXP-005 runbook](../experiments/exp005/RUNBOOK.md): `lastsignal-cpu-web-smoke-20261121-a`, single CPU ml.m5.2xlarge, 2400s maximum, actual EXP-004 private artifact. Job accepted; real evidence pending. No training, GPU, endpoint or Android work. Work-specific desktop transfer remains blocked. Do not count AWS CPU as Work/laptop execution.
 
 ## Agent update protocol (end of every working session)
 
