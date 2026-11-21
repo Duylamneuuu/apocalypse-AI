@@ -50,6 +50,8 @@
 - [x] Write/test local LoRA integrity verifier + merge/GGUF Q4_K_M export script (`model/export_adapter.py`); 6/6 archive-handling fixture tests passed. **No full model export has been executed yet.**
 - [ ] Merge real EXP-003 weights and convert to GGUF; verify token outputs vs original adapter using real runtime.
 - [x] Implement **source-code prototype** for AI-only / auto AI+sources / library modes with mode-specific source and status display; mock HTTP tests added, still **not device-tested**.
+- [x] Add source-only offline browse of all 25 locally stored knowledge cards, list/detail read-only API, client-side filter; no cloud/model calls in browse mode.
+- [ ] Test local browse functionality and real Android offline operation; expand from 25 draft cards to licensed, reviewed document pack.
 - [ ] Run those tests, test all modes on real Android offline, capture RAM/token speed/heat evidence and package a usable app.
 - [ ] Load local references and cite sources; avoid unaudited high-risk step-by-step guidance.
 - [ ] Test on real Android device: RAM, speed, storage, battery, thermal behavior, offline mode.

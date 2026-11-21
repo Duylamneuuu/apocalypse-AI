@@ -47,6 +47,16 @@ def source_cards(knowledge: list[dict]) -> list[dict]:
              "claim": card["claim"]} for card in knowledge]
 
 
+def library_catalog(knowledge: list[dict]) -> list[dict]:
+    """Return offline card excerpts; remote URLs are only provenance links."""
+    return [
+        {"id": card["id"], "category": card.get("category", ""),
+         "claim": card["claim"], "source_url": card["reference_url"],
+         "review_status": card.get("status", "unreviewed")}
+        for card in sorted(knowledge, key=lambda x: x["id"])
+    ]
+
+
 
 class Handler(BaseHTTPRequestHandler):
     def send_json(self, status: int, data: dict):
@@ -68,6 +78,23 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/health":
             self.send_json(200, {"bridge": "ok", "local_only": True,
                                  "knowledge_cards": len(KNOWLEDGE.cards)})
+        elif self.path == "/library/cards":
+            cards = library_catalog(KNOWLEDGE.cards)
+            self.send_json(200, {
+                "local_only": True, "library_only": True,
+                "count": len(cards),
+                "disclaimer": "Các thẻ là bản tóm tắt AI chưa được chuyên gia kiểm chứng.",
+                "cards": cards,
+            })
+        elif self.path.startswith("/library/cards/"):
+            card_id = self.path[len("/library/cards/"):]
+            cards = library_catalog(KNOWLEDGE.cards)
+            card = next((item for item in cards if item["id"] == card_id), None)
+            if card is None:
+                self.send_json(404, {"error": "Unknown library card"})
+            else:
+                self.send_json(200, {"local_only": True, "library_only": True,
+                                     "card": card})
         else:
             self.send_json(404, {"error": "Not found"})
 

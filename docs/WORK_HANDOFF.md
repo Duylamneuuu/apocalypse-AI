@@ -108,3 +108,9 @@ For EVERY meaningful working session:
 - Authored **after** EXP-003 was trained, so not leaked into that training; however it is NOT a preregistered blind final benchmark. Exact-normalized prompt overlap with existing 55 prototype train, 141 SFT-v2 candidates and 100 old benchmark was zero at creation (semantic similarity not ruled out).
 - `benchmarks/v2/validate.py` is a structure/host/overlap checker; `benchmarks/v2/run_local.py` sends cases only to 127.0.0.1:8080 llama-server and archives raw outputs for later grading. **No inference run** on a real GGUF or Android device is claimed yet.
 - Concurrent EXP-004 one-time bounded SageMaker GGUF export job `lastsignal-gguf-export-20261121-a` was accepted; check status and logs, runtime limited to 2400s, no endpoint. It does not train new model weights. Source/runbook on separate branch `exp/004-gguf-export-20261121`; update this line once result confirmed.
+
+## 2026-11-21 — offline library browse prototype
+
+- Added `GET /library/cards` and `GET /library/cards/<ID>` to localhost `android/bridge.py` for retrieving all 25 offline draft cards without invoking the model or outside Internet. UI includes open/close library, client-side search and clear 'external source may need Internet' labels.
+- `android/test_modes_http.py` now contains catalog and detail/404 tests, but tests have **NOT** yet been executed on Android, and full PDF/document library still requires rights/provenance work.
+- Code is intended for Android/Termux local-browser prototype, **not an APK**. Source claims remain unreviewed and do not guarantee the safety of replies.
