@@ -87,3 +87,12 @@ python -m unittest android.test_modes android.test_modes_http android.test_safet
 ```
 
 **Testing status:** Mode-selection unit tests and HTTP-level mock tests are now in the repo but have **not been executed on a real Android phone**. The complete Android/Termux runtime, GGUF inference and device battery/heat measurements remain unverified.
+
+## Read-all offline library cards (source-only update, 2026-11-21)
+
+The homepage now has a **Mở thư viện offline** control which reads **all locally stored cards**, not only the three BM25 search results. It calls `GET /library/cards` on **127.0.0.1:8000**, then renders card IDs, topic, summary claim, and an online provenance URL. It has a local search/filter box and close control. `GET /library/cards/<ID>` returns a single known card; unknown paths return 404.
+
+- The browse mode never calls `llama-server`, and doesn't require network after the source files are on the device.
+- Source URLs are external websites and **require Internet to open**; the actual short summary claims are stored locally. This is **not yet full document/PDF offline storage**.
+- HTML uses DOM `textContent`, not `innerHTML`, for untrusted card fields.
+- HTTP tests added for list/detail and unknown card paths. **These tests and all actual Android device behavior need execution/verification before a pass claim.**
