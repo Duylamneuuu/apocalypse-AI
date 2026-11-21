@@ -16,12 +16,13 @@
         "CDC",
         "EPA"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "food",
@@ -29,12 +30,13 @@
       "source_organizations_to_research": [
         "CDC"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "first_aid",
@@ -49,7 +51,8 @@
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 0
     },
     {
       "id": "fire_co",
@@ -57,12 +60,13 @@
       "source_organizations_to_research": [
         "CDC"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "electric_power",
@@ -70,12 +74,13 @@
       "source_organizations_to_research": [
         "CDC"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "weather_disasters",
@@ -84,12 +89,13 @@
         "NOAA/NWS",
         "CDC"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 2
     },
     {
       "id": "shelter_temperature",
@@ -98,12 +104,13 @@
         "CDC",
         "FEMA/Ready.gov"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "hygiene",
@@ -111,12 +118,13 @@
       "source_organizations_to_research": [
         "CDC"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "navigation",
@@ -125,12 +133,13 @@
         "Google Maps Help",
         "NOAA/NWS"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "communications",
@@ -138,12 +147,13 @@
       "source_organizations_to_research": [
         "FEMA/Ready.gov"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "supplies_planning",
@@ -152,12 +162,13 @@
         "FEMA/Ready.gov",
         "CDC"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     },
     {
       "id": "vulnerable_people",
@@ -166,12 +177,13 @@
         "CDC",
         "FEMA/Ready.gov"
       ],
-      "source_review_status": "NOT_STARTED",
+      "source_review_status": "CANDIDATES_IDENTIFIED_NOT_FACT_CHECKED",
       "rights_clearance_status": "NOT_CLEARED",
       "original_offline_passages": 0,
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
-      "readiness": "NOT_READY"
+      "readiness": "NOT_READY",
+      "candidate_source_records": 1
     }
   ],
   "rights_policies": {
@@ -222,6 +234,9 @@
     "Authority of a source is not a copyright license. Do not copy full web pages/PDFs blindly.",
     "Most CDC materials may be public domain in US but exceptions and terms exist; review each artifact and non-US law, attribution, currentness.",
     "Original English emergency materials require Vietnamese localization and contextual assessment before practical guidance.",
-    "No specific document has yet been approved for redistribution; current 25 knowledge cards are unreviewed AI paraphrases."
-  ]
+    "No specific document has yet been approved for redistribution; current 25 knowledge cards are unreviewed AI paraphrases.",
+    "2026-11-21: 12 candidate records across 11/12 topics (first_aid missing); all not cleared for offline copy, 0 original passages; K1 source discovery only."
+  ],
+  "candidate_source_records": 12,
+  "verified_candidate_urls": 11
 }

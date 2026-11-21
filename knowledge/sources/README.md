@@ -52,3 +52,23 @@ For every offline passage, store \`document_id\`, \`section_id\`, original page/
 5. Implement source/section retrieval and browser library; test absence, wrong citations and outdated materials. Track W1 and K1 in [Execution Board](../../docs/EXECUTION_BOARD.md).
 
 **Target is trustworthy coverage across 12 domains, not a fabricated number of downloaded pages.** Some sources may be link-only and thus cannot support an offline claim; find rights-cleared alternatives rather than silently caching them.
+
+## Candidate documents found (2026-11-21, no offline copying yet)
+
+`candidates_v1.jsonl` contains **12 distinct source-candidate records** across **11 of 12** planned coverage topics (11 distinct URLs because the CDC power-outage article serves two topic categories). The **first-aid** category remains an explicit gap and will need stricter specialist/source review. Candidates cover CDC drinking water, food, carbon monoxide, power outages, hygiene; NWS flood and thunderstorm safety; GPS.gov FAQ; and Ready.gov preparedness documents.
+
+These links were checked by public search; **individual documents are NOT cleared for offline redistribution**, translation or factual reliability. Every candidate is `NOT_CLEARED_PER_DOCUMENT`, `permissible_offline_copy=false`, with no content copied and no claims of independent expert review.
+
+Publisher-level policy references:
+- [CDC Use of Agency Materials](https://www.cdc.gov/other/agencymaterials.html): most agency information is US public domain, with contractor/third-party/international exceptions. Requires attribution, clear no-endorsement and no substantive changes and free-source disclosure. Individual page and embedded graphics need separate review.
+- [NWS disclaimer](https://www.weather.gov/disclaimer): NWS pages are generally US public domain unless marked otherwise, with conditions against false ownership or implying government endorsement. NWS trademarks and third-party items can have separate restrictions. Review each exact page before packaging.
+- Ready.gov PDF materials and GPS.gov text are only **candidates** until rights and document-revision details have been independently inspected.
+
+Run structural gate:
+
+```sh
+python knowledge/sources/validate_candidates.py knowledge/sources/candidates_v1.jsonl
+python -m unittest knowledge.sources.test_validate_candidates -v
+```
+
+Five validator fixture unit tests **passed locally on Python 3.13** (no network): block uncleared content import, reject counterfeit official hosts and duplicate IDs, require exact clearance evidence, and display coverage gaps. The machine validator cannot itself approve copyright, publication currency or medical facts. This effort does **not** increase `original_offline_passages` above zero.
