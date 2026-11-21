@@ -35,7 +35,9 @@
 - [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
 - [ ] **Optional, later:** compare a smaller 300–360M model only if 0.6B proves too heavy on real Android. Qwen3-0.6B is the default.
 - [ ] Curate training examples with evidence and source attribution.
-- [ ] Run next **hypothesis-driven Qwen3-0.6B LoRA** experiment when data/source review and evaluation plan are ready; record model revision, training args, cost and credit offset.
+- [x] Research-only EXP-003 Qwen3-0.6B LoRA V2 (116 train / 25 validation) **Completed** on one T4, 445 billable seconds; adapter and 20-case before/after archived.
+- [ ] Improve after V2 provisional review: 9 improved, 5 regressed, 6 tied on selected dev prompts; high-risk examples still wrong. Source-review dataset and create a fresh blind holdout before trusting quality.
+- [ ] Confirm EXP-002/EXP-003 usage/credit offsets when Billing data appear. Do not assume these 21 Nov jobs were compensated yet.
 - [ ] Analyze failure cases and return on additional GPU spending.
 
 ## Phase 2 — Offline Android prototype
