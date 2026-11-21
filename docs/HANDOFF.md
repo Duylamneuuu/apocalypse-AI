@@ -14,7 +14,7 @@ GitHub docs can be edited as requested. Read-only AWS inspection is generally ap
 
 ## What actually happened
 
-- EC2 NVIDIA GPU smoke test PASS, instance terminated and volume deleted; EC2 charge/credit line pending as of 20 Nov.
+- EC2 NVIDIA GPU smoke test PASS, instance terminated and volume deleted. **21 Nov update:** `BoxUsage:g4dn.xlarge` Usage `$0.011835` and Credit `-$0.011835` confirmed; gp3 EBS storage was also credit-offset (estimated bill).
 - SageMaker `lastsignal-lora-pilot-20261120-a` Completed on `ml.g4dn.xlarge`; 320 billable seconds.
 - SageMaker charge `$0.0655060461` showed matching `-$0.0655060461` Credit in Cost Explorer (**estimated** bill).
 - Private S3 bucket holds training code, dataset and `model.tar.gz` adapter. Training result quality remains unverified.
@@ -26,7 +26,7 @@ GitHub docs can be edited as requested. Read-only AWS inspection is generally ap
 1. Read `README.md`, `docs/STATE.md`, `docs/EXPERIMENTS.md` and `docs/ROADMAP.md`.
 2. Verify current AWS state rather than trusting docs are live.
 3. Read existing `pilot_eval.json` and benchmark outputs, using existing artifact; do not launch GPU for this.
-4. Check EC2 billing if data has arrived and update experiment log.
+4. EC2 and SageMaker billed Usage/Credit pairs are now confirmed in 20 Nov daily Cost Explorer data (checked 21 Nov); only recheck if reconciliations change.
 5. The real training script and original datasets are versioned in `experiments/exp001/train.py` and `data/prototype-v1/`. **Review their unverified contents** before reuse; never commit AWS secrets.
 6. Curate sourced evaluation and training materials and clearly flag synthetic draft claims.
 7. If the owner explicitly approves a new billable run: set a time cap, capture logs and metrics, terminate cleanly and report costs.
@@ -35,6 +35,6 @@ GitHub docs can be edited as requested. Read-only AWS inspection is generally ap
 
 - Quota approval is separate from credit eligibility.
 - Credit service eligibility does not categorically prove a particular GPU SKU is covered; observed SageMaker Usage + matching Credit is stronger account-level evidence.
-- EC2 startup and shutdown timestamps are not an exact billed-duration report.
+- EC2 startup and shutdown timestamps are not an exact billed-duration report; observed compute charge is `$0.011835`.
 - Job `Completed` means infrastructure/training process succeeded, **not** that model answers improved or are safe.
 - No emergency-grade reliability claims or guaranteed survival outcomes.
