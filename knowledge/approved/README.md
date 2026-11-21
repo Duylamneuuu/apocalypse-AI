@@ -61,3 +61,9 @@ node web/test_client_dom.mjs
 ```
 
 Unit tests only. Actual desktop/browser and real Qwen3-0.6B GGUF inference remain W1.2 / W1.7 work; safety/permission checks need separate human review.
+
+## Using a private review-approved corpus outside Git
+
+The Python bridge accepts `LASTSIGNAL_APPROVED_CORPUS_DIR=/absolute/local/folder` to load your explicitly selected approved JSONL manifest and passages at process start. This avoids committing publisher materials or sensitive access links to the engineering repo. It does **not** bypass the permission, evidence and SHA256 validations.
+
+The Chromium E2E suite sets this variable to a short-lived **synthetic fixture** directory to test actual UI/HTTP behavior; its fake reviewer names are not legal or medical approval of any real document. [CI evidence](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735).

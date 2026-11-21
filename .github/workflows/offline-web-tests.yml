@@ -31,3 +31,37 @@ jobs:
         run: python -m unittest web.test_launch web.test_launch_process android.test_modes_http knowledge.sources.test_validate_candidates knowledge.test_document_library -v
       - name: Browser client DOM smoke without cloud or model
         run: node web/test_client_dom.mjs
+
+  chromium-ui:
+    name: Chromium offline-web real browser (stub AI only)
+    # Playwright 1.56 Chromium is pinned to the supported Ubuntu 24.04 image.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Python 3.11 for real local bridge
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Node 22 for mock model and Playwright
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Playwright and Chromium
+        run: |
+          npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run actual Chromium browser UI test against local HTTP bridge
+        run: node web/test_browser_e2e.mjs
+        env:
+          LASTSIGNAL_PYTHON: python
+          LASTSIGNAL_BROWSER_SCREENSHOT: /tmp/lastsignal-web-mock.png
+      - name: Archive screenshot of mock-only UI
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lastsignal-chromium-mock-ui
+          path: /tmp/lastsignal-web-mock.png
+          if-no-files-found: ignore
+          retention-days: 7

@@ -209,7 +209,7 @@ class ModeHttpTests(unittest.TestCase):
              patch.object(bridge.urllib.request, "urlopen",
                           side_effect=AssertionError("Must never call LLM")):
             status, payload = self.read_get("/library/documents")
-            detail_status, detail = self.read_get("/library/documents/TEST:DOC-1")
+            detail_status, detail = self.read_get("/library/documents/TEST%3ADOC-1")
             missing_status, _ = self.read_get("/library/documents/unknown")
         self.assertEqual(status, 200)
         self.assertEqual(payload["count"], 1)

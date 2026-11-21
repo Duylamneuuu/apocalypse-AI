@@ -9,7 +9,8 @@ from __future__ import annotations
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+import os
+from urllib.parse import parse_qs, unquote, urlsplit
 import sys
 import urllib.error
 import urllib.request
@@ -23,7 +24,12 @@ from android.safety_gate import maybe_guard  # noqa: E402
 KNOWLEDGE = BM25Retriever(read_cards(ROOT / "knowledge/v1/facts.jsonl"))
 # Approved source pack is intentionally empty until rights and source review pass.
 # Any malformed/incomplete pack makes startup fail closed, not silently degrade.
-LIBRARY = DocumentLibrary.load(ROOT / "knowledge/approved")
+# A local reviewed-corpus directory avoids copying licensed texts into Git.
+# This override is explicit: it never downloads content or bypasses review gates.
+APPROVED_DIR = Path(
+    os.environ.get("LASTSIGNAL_APPROVED_CORPUS_DIR", str(ROOT / "knowledge/approved"))
+).expanduser()
+LIBRARY = DocumentLibrary.load(APPROVED_DIR)
 HTML = (ROOT / "android/web/index.html").read_bytes()
 PORT = 8000
 API_URL = "http://127.0.0.1:8080/v1/chat/completions"
@@ -126,7 +132,9 @@ class Handler(BaseHTTPRequestHandler):
                 ),
             })
         elif self.path.startswith("/library/documents/"):
-            document_id = self.path[len("/library/documents/"):]
+            # UI sends encodeURIComponent(document ID), including ':' in stable IDs.
+            # Decode exactly once; DocumentLibrary matches only IDs in the corpus.
+            document_id = unquote(self.path[len("/library/documents/"):])
             document = LIBRARY.get_document(document_id)
             if document is None:
                 self.send_json(404, {"error": "Unknown approved offline document"})
