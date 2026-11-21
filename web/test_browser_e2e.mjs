@@ -134,6 +134,40 @@ try {
   await page.goto(WEB+"/",{waitUntil:"domcontentloaded"});
   await page.locator("#modelStatus").filter({hasText:/sẵn sàng/}).waitFor({timeout:10000});
 
+  // A separate tab keeps the current chat in memory. Once assets load, no more HTTP.
+  const callsBeforeCalculator=evidence.modelCalls.length;
+  const calculatorRequests=[];
+  context.on("request",req=>calculatorRequests.push(req.url()));
+  const [calculator] = await Promise.all([
+    context.waitForEvent("page"), page.locator("#openCalculator").click(),
+  ]);
+  collectRequests(calculator);
+  await calculator.waitForLoadState("networkidle");
+  assert.equal(calculator.url(),WEB+"/calculator");
+  const requestCount=calculatorRequests.length;
+  // The browser is disconnected only after loading the local calculator assets.
+  await context.setOffline(true);
+  await calculator.locator("#expression").fill("0,1 + 0,2");
+  await calculator.getByRole("button",{name:"Tính",exact:true}).click();
+  assert.equal(await calculator.locator("#calcResult").textContent(),"0.3");
+  await calculator.locator("#expression").fill("1/3");
+  await calculator.getByRole("button",{name:"Tính",exact:true}).click();
+  assert.equal(await calculator.locator("#calcResult").textContent(),"1/3");
+  assert.match(await calculator.locator("#calcStatus").textContent(),/0\.333333333333/);
+  await calculator.locator("#expression").fill("1/0");
+  await calculator.getByRole("button",{name:"Tính",exact:true}).click();
+  assert.equal(await calculator.locator("#calcResult").textContent(),"—");
+  assert.match(await calculator.locator("#calcStatus").textContent(),/chia cho 0/);
+  await calculator.getByRole("button",{name:"Xóa",exact:true}).click();
+  assert.equal(await calculator.locator("#expression").inputValue(),"");
+  assert.equal(await calculator.locator("#calcStatus").textContent(),"");
+  assert.equal(calculatorRequests.length,requestCount,"calculator triggered network after asset load");
+  assert.equal(evidence.modelCalls.length,callsBeforeCalculator);
+  assert.ok(calculatorRequests.every(url=>url.startsWith(WEB+"/")));
+  await context.setOffline(false);
+  await calculator.close();
+  evidence.cases.push("standalone exact arithmetic calculator; browser offline after asset load; zero model calls");
+
   await page.selectOption("#mode","ai_only");
   await page.locator("#prompt").fill("Phép cộng hai cộng ba bằng mấy?");
   await page.locator("#send").click();

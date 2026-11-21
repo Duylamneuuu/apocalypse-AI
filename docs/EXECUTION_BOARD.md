@@ -15,7 +15,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | Model quality | **Research-only**; EXP-006 ordinary subset: raw 10/18 PASS; app 8/18 PASS + 1 routing false positive. 30 hazard cases static guard audit only (16/30 matched); no independent or blinded score |
 | Current browser | Real GGUF + loopback web app + Chromium 9/9 PASS on AWS CPU (EXP-005 C); added link-only 19-source catalog tested in actual Chromium with stub AI; 0 approved originals |
 | Android | **HOLD until W1.7 and K1.6/K1.7**; no device testing or APK work now |
-| AWS | 0 active EC2/training/processing/endpoint after EXP-011; posted $217.91 / estimated $217.39; 21 Nov SageMaker observed aggregate Usage/Credit offset; per-job reconciliation pending |
+| AWS | 0 active EC2/training/processing/endpoint at 22 Nov 04:34 VN; posted $217.91 / estimated $217.03; [21 Nov SageMaker Usage/Credit matched by usage type](BILLING_RECONCILIATION_2026-11-22.md); per-job allocation pending |
 | Public release | **HOLD**; no Hugging Face model repo published |
 | Work-in-progress limit | **1 main task + 1 truly independent auxiliary task** |
 | New paid GPU jobs | **HOLD until Usage/Credit reconciliation and M2 evaluation readiness** |
@@ -37,9 +37,10 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **10b (owner clarification)** | **M2.4-LITE-EN** | Supported-language comparison; Vietnamese optional | CHAT | EXP-008 | DONE — EN screening | [EXP-009](../experiments/exp009/RESULTS.md): LFM 10 PASS vs V2 12; candidate, no switch | 
 | **11 (owner-directed active screen)** | **M2.6-DEV / M2.7-DEV / LITE-TR** | New ordinary prompt probe on both tracks and accurate offline translation comparison | CHAT | EXP-009 and owner request | MODEL DEV SCREEN COMPLETE — no prompt promoted | [EXP-010](../experiments/exp010/RESULTS.md) 72/72 model responses, no prompt promotion; EXP-010 translation blocked, recovered in EXP-011 |
 | **11b (completed screen)** | **LITE-TR** | Translation-only official EnViT5 and OPUS-MT | CHAT | EXP-010 observed failures | DONE — scoped screen, neither candidate passed | [EXP-011](../experiments/exp011/RESULTS.md): 64/64 valid, EnViT5 27/32 PASS vs OPUS 11/32; no integration |
-| **12 (main next)** | **M2.6/M2.7** | Preregister new ordinary-only holdout and measured gates | CHAT / reviewer | M2.4 | TODO / independent review needed | Immutable evaluation, no training on prior holdout, evidence-based gates |
+| **12 (next model research)** | **M2.6/M2.7** | Preregister new ordinary-only holdout and measured gates | CHAT / reviewer | M2.4 | TODO / independent review needed | Immutable evaluation, no training on prior holdout, evidence-based gates |
+| **12a (completed scoped dev)** | **W1.6-CALC** | Ordinary exact arithmetic tool separate from model chat, shared by Standard and Lite | CHAT | W1.6 + EXP-010 arithmetic errors | **LOCAL UNIT/HTTP/DOM PASS; BROWSER CI PENDING** | [Calculator](../web/CALCULATOR.md): 8 Node groups, 88 Python tests; no change to model weights |
 | **Independent W1.5** | **W1.5** | Browser local opt-in chat persistence and deletion | CHAT | W1.1 | DONE — FUNCTIONAL BROWSER PASS (stub model) | [Web README](../web/README.md) |
-| Billing | **G0.1** | EXP-002/003/004/005/006 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | PARTIAL (aggregate observed; per-job pending) | Exact per-job Usage/Credit when available |
+| Billing | **G0.1** | EXP-002/003/004/005/006 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | PARTIAL (21 Nov matched by usage type; per-job pending) | [Billing audit 22 Nov](BILLING_RECONCILIATION_2026-11-22.md); exact per-job Usage/Credit when available |
 | **DEFERRED** | **M4/M5** | Android device, Termux performance, APK | WORK / OWNER | **W1.7 + K1.6/K1.7** | **HOLD — DO NOT START** | No Android activities before web/library signoff |
 
 **Owner decision:** Deliver **working web app + substantially complete offline knowledge pack before Android**, while preserving the independent 0.6B model research. Do not move Android items out of HOLD because it might be easier to code. For W1/K1 exact DoD see [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md).
@@ -67,7 +68,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
-| **G0.1** | Reconcile 21 Nov usage and promo credit | CHAT | PARTIAL (aggregate offset; individual jobs pending) | [AWS state](STATE.md), daily AWS monitor |
+| **G0.1** | Reconcile 21 Nov usage and promo credit | CHAT | PARTIAL (usage-type offset; individual jobs pending) | [Billing audit](BILLING_RECONCILIATION_2026-11-22.md), [AWS state](STATE.md), daily AWS monitor |
 | **G0.2** | Require preflight/cost cap before every experiment | CHAT | DONE (policy authored) | [Operations](OPERATIONS.md); must recheck before any launch |
 | **G0.3** | Keep only one job and verify no active compute afterward | CHAT | DONE for EXP-004/005/006 | [EXP-006 final cleanup](../experiments/exp006/RESULTS.md) |
 | **G0.4** | Maintain single plan, task IDs and handoff habit | CHAT / WORK | IN_PROGRESS | This board + [Master Plan](MASTER_PLAN.md) |
@@ -160,3 +161,8 @@ Only interrupt owner for physical-phone/device or Work access, major plan pivot,
 - EXP-008/009 owner-selected Lite candidate: [VI](../experiments/exp008/RESULTS.md) 0/18 PASS; [EN](../experiments/exp009/RESULTS.md) 10/18 PASS vs V2 EN 12/18. 229.3 MB vs 396.7 MB, 42.2% smaller; English-first acceptable; optional [offline translation](../experiments/exp009/TRANSLATION_OPTIONS.md) pending. Keep Qwen main; next M2.6/M2.7. 704 billed CPU seconds combined, no active compute / $217.39 estimated credit. Android/GPU/release held.
 
 - [EXP-010](../experiments/exp010/RESULTS.md) and [EXP-011](../experiments/exp011/RESULTS.md) owner dual-track development: EXP-011 completed, 139 CPU billed seconds, 64 valid translations: EnViT5 12/16 VI→EN + 15/16 EN→VI PASS, OPUS 5/16 + 6/16; both failed zero-material-change gate. Actual EnViT5/LFM 511.4 MB vs Qwen 396.7 MB; OPUS/LFM 384.1 MB but serious meaning errors. No translator promotion. Zero active compute, $217.39 estimated / $217.91 posted; individual offset pending. M2.6/M2.7 independent/broad evaluation remains TODO; M2.6-DEV/M2.7-DEV scoped prompt screen complete only. K1.2/K1.6 remains blocked for actual approved corpus; no change to Android/release/GPU hold.
+
+## 22 Nov — W1.6-CALC and G0.1
+
+- W1.6-CALC: explicit standalone ordinary arithmetic for Standard/Lite, no model calls or auto-routing; 8/8 Node tests incl 400 integer checks, 88/88 Python regression tests, existing DOM smoke PASS. Chromium local blocked by sandbox at launch; new hosted CI browser case pending. No model weights or training changes. [Implementation and evidence](../web/CALCULATOR.md). W1.6 remains PARTIAL for the overall product. M2.6/M2.7 independent ordinary holdout/gates remain TODO; no change to Android/GPU/public HOLD or rights review gates.
+- G0.1: 22 Nov 04:34 VN readback, 8 grants $217.91 posted / $217.028699 estimated; observed 21 Nov UTC SageMaker aggregate by usage type $0.551060969 Usage matched Credit, including GPU $0.4208317139 and CPU $0.1286019707; per-job exact allocation pending. 13 terminal jobs, 5336 billed seconds total (~88.93min), zero active compute in us-east-1. [Billing audit](BILLING_RECONCILIATION_2026-11-22.md). No new AWS compute.

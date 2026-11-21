@@ -67,6 +67,8 @@ def read_link_catalog(path: Path) -> list[dict]:
 
 LINK_CATALOG = read_link_catalog(ROOT / "knowledge/sources/source_review_v1.jsonl")
 HTML = (ROOT / "android/web/index.html").read_bytes()
+CALCULATOR_HTML = (ROOT / "android/web/calculator.html").read_bytes()
+CALCULATOR_JS = (ROOT / "android/web/calculator.mjs").read_bytes()
 PORT = 8000
 API_URL = "http://127.0.0.1:8080/v1/chat/completions"
 MODEL_ALIAS = "lastsignal-qwen3-0.6b"
@@ -137,6 +139,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(HTML)))
             self.end_headers()
             self.wfile.write(HTML)
+        elif self.path in ("/calculator", "/calculator.mjs"):
+            data, content_type = (CALCULATOR_HTML, "text/html; charset=utf-8") if self.path == "/calculator" else (CALCULATOR_JS, "text/javascript; charset=utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+            self.end_headers()
+            self.wfile.write(data)
         elif self.path == "/health":
             self.send_json(200, {"bridge": "ok", "local_only": True,
                                  "knowledge_cards": len(KNOWLEDGE.cards),

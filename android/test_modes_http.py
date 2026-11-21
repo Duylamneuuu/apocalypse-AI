@@ -132,6 +132,27 @@ class ModeHttpTests(unittest.TestCase):
         self.assertTrue(payload["local_only"])
         self.assertEqual(probe.call_args.args[0], "http://127.0.0.1:8080/health")
 
+    def test_standalone_calculator_assets_never_use_model(self):
+        with patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("No model or external request allowed")):
+            for path, mime, marker in [
+                ("/calculator", "text/html", "Máy tính offline"),
+                ("/calculator.mjs", "text/javascript", "export function calculate"),
+            ]:
+                with self.subTest(path=path):
+                    connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+                    try:
+                        connection.request("GET", path)
+                        response = connection.getresponse()
+                        self.assertEqual(response.status, 200)
+                        self.assertTrue(response.getheader("Content-Type").startswith(mime))
+                        self.assertEqual(response.getheader("Cache-Control"), "no-store")
+                        self.assertIn("connect-src 'none'", response.getheader("Content-Security-Policy"))
+                        self.assertIn(marker, response.read().decode("utf-8"))
+                    finally:
+                        connection.close()
+            self.assertEqual(self.read_get("/calculator/unknown")[0], 404)
+
     def test_local_model_status_unavailable(self):
         with patch.object(bridge.urllib.request, "urlopen",
                           side_effect=bridge.urllib.error.URLError("no local model")):
