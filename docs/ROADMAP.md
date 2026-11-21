@@ -27,7 +27,7 @@
 
 ## Phase 2 — Offline Android prototype
 
-- [x] Draft Android localhost chat UI and Termux/llama.cpp proof-of-concept instructions (`android/web/index.html`, `android/README.md`), not yet device-tested.
+- [x] Draft Android localhost chat UI, Python local-RAG bridge and Termux/llama.cpp proof-of-concept instructions (`android/web/index.html`, `android/bridge.py`, `android/README.md`), not yet device-tested.
 - [x] Draft 25 source-linked knowledge cards and stdlib BM25 retriever (`knowledge/v1/`).
 
 - [ ] Merge or adapt LoRA weights; choose GGUF/MNN or runtime supported by target model.
