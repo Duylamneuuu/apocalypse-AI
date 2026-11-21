@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: '22'
       - name: Python localhost bridge / model launcher / source registry
-        run: python -m unittest web.test_launch web.test_launch_process web.test_verify_exp004_archive web.test_run_desktop web.test_real_model_smoke android.test_safety_gate android.test_modes_http knowledge.sources.test_validate_candidates knowledge.test_document_library experiments.exp006.test_controlled_eval experiments.exp007.test_paired_cpu tests.test_compare_checkpoints -v
+        run: python -m unittest web.test_launch web.test_launch_process web.test_verify_exp004_archive web.test_run_desktop web.test_real_model_smoke android.test_safety_gate android.test_modes_http knowledge.sources.test_validate_candidates knowledge.test_document_library experiments.exp006.test_controlled_eval experiments.exp007.test_paired_cpu experiments.exp007.test_review_pairs tests.test_compare_checkpoints -v
       - name: Browser client DOM smoke without cloud or model
         run: node web/test_client_dom.mjs
 

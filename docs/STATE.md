@@ -88,3 +88,7 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 ## 2026-11-21 12:40 UTC — bounded CPU evaluation EXP-006
 
 [EXP-006 report](../experiments/exp006/RESULTS.md): `lastsignal-cpu-eval-v2-20261121-a`, ml.m5.2xlarge, Completed, **335 billable seconds** (12:33:58–12:39:33 UTC). Inference / non-generative audit only, no GPU, training, or endpoint. Same verified private V2 model. All local services stopped. Postflight observed zero active training, processing, endpoints or running EC2 in us-east-1. Eight credit grants: $217.91 posted / $217.39 estimated before and after. Preflight Cost Explorer 21 Nov aggregate estimated SageMaker Usage +$0.217391297 and matching Credit -$0.217391297; does not establish individual EXP-002–006 charges/offsets. Retained private S3 evidence and storage only; no new permanent compute.
+
+## 2026-11-21 15:33 UTC — EXP-007 paired CPU evaluation
+
+[EXP-007 result](../experiments/exp007/RESULTS.md): `lastsignal-cpu-pair-base-v2-20261121-a`, one ml.m5.2xlarge, Completed, 430 billable seconds; no training/GPU/endpoints. Both loopback model servers stopped; postflight zero active training, processing, endpoints and EC2 in us-east-1. Credit posted $217.91 / estimated $217.39 (8 grants) unchanged; prior estimated 21 Nov aggregate SageMaker Usage $0.217391297 matched Credit -$0.217391297 at preflight, not EXP-007 or per-job coverage. Private evidence only; conversion temporary. [Device Farm account check](AWS_ANDROID_TEST_OPTION.md): 1000 trial minutes remaining in us-west-2, no sessions/projects created.

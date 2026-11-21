@@ -9,3 +9,7 @@
 - Local scope test 8/8 including original EXP-006 selection tests, compile PASS. No result claimed yet.
 
 **Pass:** both 18/18 accepted; paired exact hashes/config, identical question IDs, private outputs read and reviewed with the pre-existing ordinary rubric. Report descriptive counts, disagreement or stochastic differences, no blind/general accuracy or real survival certification. Verify cleanup and bill; if failure stop and investigate, no automatic retry.
+
+## Terminal result
+
+Completed (430 billable seconds): see [RESULTS](RESULTS.md). 18/18 replies per lane, both servers stopped, zero active compute postflight. Same V2 text as EXP-006 raw 18/18, new base artifact independently hashed. Provisional base 7 PASS / 5 PARTIAL / 6 FAIL; V2 10 / 5 / 3; actual same-host paired comparison complete for ordinary scope. No full 48-case or safety score.

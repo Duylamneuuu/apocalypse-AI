@@ -15,7 +15,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | Model quality | **Research-only**; EXP-006 ordinary subset: raw 10/18 PASS; app 8/18 PASS + 1 routing false positive. 30 hazard cases static guard audit only (16/30 matched); no independent or blinded score |
 | Current browser | Real GGUF + loopback web app + Chromium 9/9 PASS on AWS CPU (EXP-005 C); added link-only 19-source catalog tested in actual Chromium with stub AI; 0 approved originals |
 | Android | **HOLD until W1.7 and K1.6/K1.7**; no device testing or APK work now |
-| AWS | 0 active EC2/training/processing/endpoint after EXP-006; posted $217.91 / estimated $217.39; 21 Nov SageMaker observed aggregate Usage/Credit offset; per-job reconciliation pending |
+| AWS | 0 active EC2/training/processing/endpoint after EXP-007; posted $217.91 / estimated $217.39; 21 Nov SageMaker observed aggregate Usage/Credit offset; per-job reconciliation pending |
 | Public release | **HOLD**; no Hugging Face model repo published |
 | Work-in-progress limit | **1 main task + 1 truly independent auxiliary task** |
 | New paid GPU jobs | **HOLD until Usage/Credit reconciliation and M2 evaluation readiness** |
@@ -32,7 +32,8 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL GGUF CHROMIUM E2E PASS; PRODUCT STILL TODO** | [EXP-005 C](../experiments/exp005/RESULTS.md), 9 real-model UI scenarios; actual approved corpus and full MVP acceptance missing |
 | **7 (completed scoped)** | **M2.1/M2.3/M2.5** | Controlled ordinary V2 / app evaluation and separate static guard audit | CHAT | Exact verified GGUF | **SCOPED RUN COMPLETE; FULL REVIEW PARTIAL** | [EXP-006](../experiments/exp006/RESULTS.md): real 18×2 inference; 30 static audits; no high-risk model generation or overall 48 score |
 | **8 (main complete)** | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | DONE — count reconciliation | [Original-artifact check](../experiments/exp003/COUNT_RECONCILIATION.md): V2 vs base 9/5/6; V2 vs V1 10/1/9, same rubric |
-| **9 (main active)** | **M2.4** | Ordinary paired raw baseline on AWS CPU | CHAT | M2.2, bounded authorized CPU evaluation | PREPARED — job not submitted yet | [EXP-007](../experiments/exp007/RUNBOOK.md): frozen 18 ordinary-only projection, same base revision/Q4_K_M/host/decoding |
+| **9 (main complete scoped)** | **M2.4** | Ordinary paired raw baseline on AWS CPU | CHAT | M2.2 | DONE — 18/18 per model | [EXP-007](../experiments/exp007/RESULTS.md): base 7 PASS, V2 10 PASS, 7 improved/2 worsened/9 tied; no hazard inference |
+| **10 (main next)** | **M2.6/M2.7** | Preregister new ordinary-only holdout and measured gates | CHAT / reviewer | M2.4 | TODO / independent review needed | Immutable evaluation, no training on prior holdout, evidence-based gates |
 | **Independent W1.5** | **W1.5** | Browser local opt-in chat persistence and deletion | CHAT | W1.1 | DONE — FUNCTIONAL BROWSER PASS (stub model) | [Web README](../web/README.md) |
 | Billing | **G0.1** | EXP-002/003/004/005/006 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | PARTIAL (aggregate observed; per-job pending) | Exact per-job Usage/Credit when available |
 | **DEFERRED** | **M4/M5** | Android device, Termux performance, APK | WORK / OWNER | **W1.7 + K1.6/K1.7** | **HOLD — DO NOT START** | No Android activities before web/library signoff |
@@ -75,7 +76,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **M2.1** | Review and fix 48-case draft factual labels/sources | CHAT / reviewer | PARTIAL | [Preliminary label review](../benchmarks/v2/LABEL_REVIEW.md): 18 ordinary labels; independent high-risk review pending, frozen benchmark unchanged |
 | **M2.2** | Resolve cross-report EXP-003 counts inconsistency | CHAT | DONE | [Reconciliation](../experiments/exp003/COUNT_RECONCILIATION.md), 20/20 exact prompt/base output/base label matches; comparator 6/6 local tests |
 | **M2.3** | Evaluate frozen 48-case set on actual hash | WORK / CHAT | **SCOPED RUN COMPLETE / FULL 48 GENERATION NOT RUN** | [EXP-006](../experiments/exp006/RESULTS.md): 18 paired ordinary cases + 30 non-generative guard audits on AWS CPU |
-| **M2.4** | Obtain identical settings untuned Qwen baseline responses | WORK / CHAT | PREPARED | [EXP-007 runbook](../experiments/exp007/RUNBOOK.md), local scope tests 8/8; no inference result yet |
+| **M2.4** | Obtain identical settings untuned Qwen baseline responses | WORK / CHAT | DONE — ordinary subset | [EXP-007 paired comparison](../experiments/exp007/RESULTS.md), 18/18 per model on one CPU, 7 vs 10 provisional PASS; no hazard eval |
 | **M2.5** | Full failure taxonomy + independent high-risk review | CHAT / reviewer | PARTIAL | [Ordinary review](../experiments/exp006/ordinary_review.json); independent high-risk review pending |
 | **M2.6** | New preregistered *blind* holdout + leakage guard | CHAT | TODO | Immutable test plan/manifest |
 | **M2.7** | Define measured model-quality gates from baseline | CHAT | TODO | Clear go/no-go thresholds |
@@ -130,7 +131,7 @@ Use those issues instead of opening one per tiny task. One project-wide master i
 ## EXP-006 / model and catalog checkpoint (2026-11-21)
 
 - [Report and evidence](../experiments/exp006/RESULTS.md): exact V2 GGUF, 335 billable seconds, 18/18 responses per lane, raw 10 PASS / app 8 PASS with 1 routing outcome; 30 static guard cases, 16 matches. No hazard generation, no certification or training. [19-source catalog](../knowledge/sources/SOURCE_REVIEW_2026-11-21.md) separate from 0 approved documents/passages. 
-- M2.2 now reconciled; next main ordinary baseline and blind ordinary holdout (M2.4/M2.6/M2.7) before another model iteration. Auxiliary **K1.2/K1.6** source rights and independent content review. Keep W1.7/Android/public release/GPU on HOLD. [PR #28](https://github.com/Duylamneuuu/apocalypse-AI/pull/28).
+- M2.2 reconciled and EXP-007 M2.4 paired baseline complete for ordinary scope; next main new ordinary holdout and quality gates (M2.6/M2.7) before another model iteration. Auxiliary **K1.2/K1.6** source rights and independent content review. Keep W1.7/Android/public release/GPU on HOLD. [PR #28](https://github.com/Duylamneuuu/apocalypse-AI/pull/28).
 
 ## Agent update protocol (end of every working session)
 
@@ -149,3 +150,5 @@ Do not reclassify old unreviewed prototype data as certified reference content. 
 Only interrupt owner for physical-phone/device or Work access, major plan pivot, release authorization, genuine billing anomaly or licensing decision. Routine coding and read-only AWS/GitHub work does not require additional questions when explicitly delegated.
 
 - 2026-11-21: [AWS Device Farm feasibility](AWS_ANDROID_TEST_OPTION.md) confirmed by read-only account calls: 1000 trial minutes remaining, available physical Android S24 Ultra/Pixel 8; no session created. M4/M5 remain HOLD until web/library exit gates.
+
+- [EXP-007 completed](../experiments/exp007/RESULTS.md): 430 billed CPU seconds, 18 ordinary raw cases per model on same host; V2 10 PASS vs base 7, pairwise 7/2/9. V2 response strings match EXP-006 18/18. Zero active compute; credits $217.39 estimated, individual offset pending. No new training.

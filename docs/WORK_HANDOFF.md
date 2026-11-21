@@ -260,5 +260,11 @@ For EVERY meaningful working session:
 
 ## 2026-11-21 — EXP-007 M2.4 prepared; AWS Android feasibility
 
-- EXP-007 [runbook](../experiments/exp007/RUNBOOK.md): same pinned official Qwen base and exact EXP-004 V2 model, freshly quantized untouched base Q4_K_M + raw V2 in one CPU host; ordinary-only 18-case projection, same raw prompt/settings. Local scope 8/8 PASS. Job not submitted; verify terminal state, pairwise ordinary review and cleanup after one bounded job. Preflight $217.39 estimated / $217.91 posted, no active compute in us-east-1; matched estimated aggregate SageMaker Usage/Credit, individual job coverage pending.
+- EXP-007 [runbook](../experiments/exp007/RUNBOOK.md): same pinned official Qwen base and exact EXP-004 V2 model, freshly quantized untouched base Q4_K_M + raw V2 in one CPU host; ordinary-only 18-case projection, same raw prompt/settings. Local scope 8/8 PASS. Job subsequently submitted and completed; see terminal section below. Preflight $217.39 estimated / $217.91 posted, no active compute in us-east-1; matched estimated aggregate SageMaker Usage/Credit, individual job coverage pending.
 - Owner asked whether AWS can test Android. [Device Farm option](AWS_ANDROID_TEST_OPTION.md): actual read-only account checks confirmed 1,000/1,000 trial minutes and available Galaxy S24 Ultra/Pixel 8; no project/session/upload. Future test lane after W1.7/K1.6/K1.7; no early switch to mobile.
+
+## 2026-11-21 — EXP-007 M2.4 terminal
+
+- [Paired CPU result](../experiments/exp007/RESULTS.md): Completed, 430 billable seconds, same host/build/Q4_K_M/raw prompt, untouched pinned base SHA256 `69c2290171811af2256b9280187092a862af6b4b12afb53b09fb405531d6267e` (484,219,840 bytes), exact V2 archive hash independently verified. 18/18 successful per lane; 18/18 V2 strings match EXP-006 raw. Provisional ordinary scores base 7 PASS/5 PARTIAL/6 FAIL vs V2 10/5/3; 7 improved/2 worsened/9 tied. Navigation data limits improved, energy arithmetic category tied. No independent/blind score, no hazard generation.
+- Local scope/aggregation 10/10 PASS; prior job source [CI 44919002167](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44919002167) both jobs success. No real Android. Device Farm account remains read-only checked. Postflight zero active compute in us-east-1; 8 grants $217.91 posted/$217.39 estimated. EXP-007 offset unconfirmed.
+- M2.4 scoped DONE. Next M2.6/M2.7 new ordinary holdout and model gates, reviewer needed for safety and original offline document approval. W1.7/Android/public release/GPU/V3 still HOLD. PR #28.
