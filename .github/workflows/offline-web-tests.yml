@@ -1,0 +1,33 @@
+name: Offline web regression tests
+
+on:
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'web/**'
+      - 'knowledge/**'
+      - '.github/workflows/offline-web-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Use Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python localhost bridge / model launcher / source registry
+        run: python -m unittest web.test_launch web.test_launch_process android.test_modes_http knowledge.sources.test_validate_candidates -v
+      - name: Browser client DOM smoke without cloud or model
+        run: node web/test_client_dom.mjs
