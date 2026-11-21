@@ -1,0 +1,53 @@
+# LastSignal desktop/browser web app — W1
+
+**Status:** desktop launcher code and existing browser chat/bridge prototype; **not yet tested end-to-end with the real V2 GGUF on a desktop**. Android work is deferred until web + credible offline library are ready. Full plan: [docs/WEB_FIRST_PLAN.md](../docs/WEB_FIRST_PLAN.md).
+
+## What already exists
+
+The browser UI is the existing \`android/web/index.html\`, served by the existing Python \`android.bridge\` on \`http://127.0.0.1:8000\`. The name \`android\` is historical. On a desktop it is still a web app. It already supports AI-only, AI+local cards and library modes; **the 25 cards are draft AI paraphrases, NOT a complete source-reviewed reference library**.
+
+\`web/launch.py\` is the desktop-specific startup wrapper, **not another copy of the bridge**. It starts \`llama-server\` locally with the real fine-tuned GGUF and waits for its health endpoint, then launches \`android.bridge\`. No permanent AWS endpoint, account or remote inference. Both ports bind only to 127.0.0.1.
+
+## Requirements
+
+- Python 3.10+ (stdlib only for launcher/bridge).
+- A locally built official \`llama.cpp\` **llama-server** binary suitable for your computer (may be \`llama-server.exe\` on Windows); it is NOT automatically downloaded by this script.
+- The actual **EXP-004 Qwen3-0.6B LoRA V2 GGUF**, transferred legally/privately from \`s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-gguf-export-20261121-a/output/model.tar.gz\`. Extract \`lastsignal-v2-q4_k_m.gguf\`.
+- GGUF SHA256 **\`29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353\`**; expected size 396,704,608 bytes.
+- Enough free memory/CPU for Qwen3-0.6B inference. Performance is **not yet measured on desktop**.
+
+## Run
+
+On Windows (PowerShell) from the repo root, adjust paths:
+
+\`\`\`powershell
+python web/launch.py --model "C:\Models\lastsignal-v2-q4_k_m.gguf" --llama-server "C:\llama.cpp\build\bin\Release\llama-server.exe"
+\`\`\`
+
+On Linux/macOS:
+
+\`\`\`sh
+python3 web/launch.py --model "$HOME/models/lastsignal-v2-q4_k_m.gguf" --llama-server "$HOME/llama.cpp/build/bin/llama-server"
+\`\`\`
+
+Then open **http://127.0.0.1:8000/** in the browser **on the same computer**. Startup verifies the GGUF checksum, checks that local ports 8000 and 8080 are free, launches both local services and stops both on Ctrl+C. Local logs are written under \`~/.lastsignal/logs\`. Do not commit logs if they contain private conversations.
+
+For a later model version, explicitly override \`--expected-sha256\` with the new independently verified hash. This must never be an excuse to skip artifact integrity checks.
+
+## Acceptance status
+
+- [x] Source-only launcher written, hashes and loopback specified; no model binary or cloud credentials included.
+- [ ] Unit/mock smoke tests actually run on a developer computer.
+- [ ] Real GGUF transferred and independently verified outside the SageMaker job.
+- [ ] Real llama-server boot and browser response verified on desktop.
+- [ ] More usable responsive UI, history/clear/retry, source displays and full offline **original** document browsing.
+- [ ] 10+ real Vietnamese prompts with timings and error logs, no outside inference.
+- [ ] Web integration regression tests and source corpus coverage sign-off.
+
+**Never describe the current 25 draft cards as the complete survival library.** The full source pack requires source permissions, original retained passages, stable citations, independent risk/source review and coverage across the 12 domains in the web-first plan.
+
+## Security/quality limitations
+
+This is a localhost research demo; do not bind it to 0.0.0.0, place it on an unauthenticated public server or mistake the current experimental high-risk keyword gate for medical/emergency certification. The AI can be wrong; do not use it for actual emergency decisions.
+
+A public Vercel deployment **does not** magically make a local GGUF available to arbitrary visitors. Public demo inference would be a separate, explicitly costed and secured architecture decision.
