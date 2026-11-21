@@ -1,3 +1,5 @@
+> **2026-11-21 trained-model update:** The actual LoRA V2 Q4_K_M GGUF was created and smoke-tested by llama.cpp on AWS. It is **396.7 MB**, SHA256 `29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353`, private in the EXP-004 S3 artifact. This is now the preferred model for experiments instead of the linked community *base model*. See `model/EXP004_CHECKPOINT.md` for exact retrieval. Once transferred to `~/lastsignal/models/lastsignal-v2-q4_k_m.gguf`, run `bash android/start_offline.sh`. **No real Android device run has been performed.**
+
 # Android offline proof-of-concept (scaffold, NOT yet device-tested)
 
 ## Goal

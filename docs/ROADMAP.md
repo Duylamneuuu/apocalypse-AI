@@ -38,7 +38,7 @@
 - [ ] Curate training examples with evidence and source attribution.
 - [x] Research-only EXP-003 Qwen3-0.6B LoRA V2 (116 train / 25 validation) **Completed** on one T4, 445 billable seconds; adapter and 20-case before/after archived.
 - [ ] Improve after V2 provisional review: 9 improved, 5 regressed, 6 tied on selected dev prompts; high-risk examples still wrong. Source-review dataset and create a fresh blind holdout before trusting quality.
-- [ ] Confirm EXP-002/EXP-003 usage/credit offsets when Billing data appear. Do not assume these 21 Nov jobs were compensated yet.
+- [ ] Confirm EXP-002/EXP-003/**EXP-004** usage/credit offsets when Billing data appear. Do not assume these 21 Nov jobs were compensated yet.
 - [x] Three-way historical comparison on same 20 prompts: base output identical 20/20 across EXP-002/EXP-003; ordinal V1 0.25 vs V2 0.75 vs base 0.50 (draft review, **not blind**). See `experiments/exp003/HEAD_TO_HEAD_20.md`.
 - [ ] Analyze failure cases and return on additional GPU spending.
 
@@ -48,7 +48,8 @@
 - [x] Draft 25 source-linked knowledge cards and stdlib BM25 retriever (`knowledge/v1/`).
 
 - [x] Write/test local LoRA integrity verifier + merge/GGUF Q4_K_M export script (`model/export_adapter.py`); 6/6 archive-handling fixture tests passed. **No full model export has been executed yet.**
-- [ ] Merge real EXP-003 weights and convert to GGUF; verify token outputs vs original adapter using real runtime.
+- [x] Merge real EXP-003 LoRA weights and quantize GGUF Q4_K_M (EXP-004 `Completed`; 396.7 MB; `llama-cli` smoke PASS; 3/3 HF adapter/merged prompts match). See `experiments/exp004/RESULTS.md`.
+- [ ] Independently unpack and verify GGUF/report, run 48-case new benchmark, then test real Android offline.
 - [x] Implement **source-code prototype** for AI-only / auto AI+sources / library modes with mode-specific source and status display; mock HTTP tests added, still **not device-tested**.
 - [x] Add source-only offline browse of all 25 locally stored knowledge cards, list/detail read-only API, client-side filter; no cloud/model calls in browse mode.
 - [ ] Test local browse functionality and real Android offline operation; expand from 25 draft cards to licensed, reviewed document pack.

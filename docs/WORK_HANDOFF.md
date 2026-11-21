@@ -119,3 +119,12 @@ For EVERY meaningful working session:
 
 - Added `android/start_offline.sh`: local Termux launcher for downloaded Q4_K_M GGUF and `android/bridge.py`; localhost-only llama-server, readiness check, cleanup trap; no AWS, downloads or cloud inference.
 - Status: **not Android device-tested**. Requires the actual trained GGUF to be transferred privately and local llama.cpp binary built; this is not an APK. Work can perform device GUI/testing and commit proof.
+
+## 2026-11-21 05:38 UTC — EXP-004 confirmed SUCCESS; trained GGUF exists
+
+- **Real standalone research GGUF exists now.** SageMaker `lastsignal-gguf-export-20261121-a` `Completed` on one `ml.g4dn.xlarge`, **740 billable seconds** (12m20s). Script merge/convert runtime 452.59s.
+- EXP-003 LoRA V2 adapter + pinned Qwen3-0.6B revision produced Q4_K_M file **396,704,608 bytes (~378 MiB)**; SHA256 `29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353`. Pinned llama.cpp `418fe97b5f01b11eeb89f30d8a0459433edbf1d2`.
+- HF PEFT-vs-merged output matches 3/3; llama.cpp quantize finished all 310 tensors and `llama-cli` loaded/inferred successfully. Full results: `experiments/exp004/RESULTS.md`. Private S3 archive exists at `results/lastsignal-gguf-export-20261121-a/output/model.tar.gz` in project bucket (**386,138,089 bytes compressed**).
+- At 05:38 UTC: **0** active EC2, SageMaker endpoints/notebooks or training jobs; S3 Block Public Access full ON. Credits: $217.91 posted / $217.76 estimated, 8 grants. **21 Nov Usage/Credit has still not appeared**, so EXP-002/003/004 card-charge offset is NOT confirmed.
+- GitHub PR #16 includes conversion script; PR #14 holds 48 fresh post-EXP-003 evaluation prompts; PR #15 allows browsing all 25 offline cards; PR #17 adds `android/start_offline.sh` for launching model + bridge with one command after device has model file.
+- **Next:** download/unpack actual private S3 archive through authorized means and independently verify GGUF checksum; run 48 new prompts, record quality and high-risk failures. Physically test Android cold start/ram/tokens-sec/battery and airplane mode, work toward APK. No Android inference has been executed yet. No new paid GPU requested after completed EXP-004; await Cost Explorer reconciliation before increasing spend further.

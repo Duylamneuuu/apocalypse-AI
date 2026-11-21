@@ -60,3 +60,7 @@ Not attached here. The current LoRA weights are stored privately in the project'
 - Source and research results: [EXP-003 evaluation](../experiments/exp003/EVALUATION.md), [original output report](../experiments/exp003/exp003_report.json), [20-case review](../experiments/exp003/provisional_review_20.json).
 - A selected, **previously analyzed** 20-prompt development probe saw mixed changes (9 improved, 5 worsened, 6 comparable under provisional scoring). This **cannot** be advertised as general benchmark improvement. Critical hazardous factual errors still occur, notably candle/fire and contaminated water/CO.
 - Dataset is not independently reviewed and model remains **research-only, unreleased**. Further work needs diverse source-checked data, a truly blind evaluation and license audit before publishing model weights.
+
+## Exported research GGUF — 2026-11-21 update
+
+EXP-004 successfully merged the EXP-003 PEFT adapter into the pinned Qwen3-0.6B base and quantized a Q4_K_M GGUF. Binary `lastsignal-v2-q4_k_m.gguf`: 396,704,608 bytes, SHA256 `29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353`, held **privately in S3** as part of `model.tar.gz`. A local llama-cli smoke test passed on AWS. It has **not** been uploaded to Hugging Face, tested on an Android phone or certified as accurate. See `experiments/exp004/RESULTS.md` and `model/EXP004_CHECKPOINT.md`. This model card remains a draft.

@@ -41,3 +41,15 @@
 ## Important limitations
 
 This is a conversion and compatibility experiment, **not** model quality validation. Passing a smoke test does not make V2 safe for water/food/medical/fire or other survival decisions. The runtime-generated GGUF has not been installed or evaluated on a physical Android device. Do not publish or claim emergency-grade reliability.
+
+## Confirmed completion (2026-11-21 UTC)
+
+- [x] SageMaker status `Completed` and `BillableTimeInSeconds=740`.
+- [x] GGUF final 396,704,608 bytes and SHA256 `29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353` reported by export script.
+- [x] Adapter/HF 3/3 exact probe strings; llama-cli Q4 smoke exit status 0.
+- [x] Private S3 compressed model artifact HEAD exists (386,138,089 bytes).
+- [x] No active GPU, endpoint or notebook after job terminal state.
+- [ ] Independent unpack + check full report and Android on-device inference.
+- [ ] Cost Explorer 21 Nov billed Usage/Credit offset: **not yet present at 05:38 UTC**.
+
+See [results](RESULTS.md) for accurate final state. Historical checkboxes higher in this file are pre-run template, superseded by this section.
