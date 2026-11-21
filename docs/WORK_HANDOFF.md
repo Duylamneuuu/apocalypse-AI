@@ -272,3 +272,7 @@ For EVERY meaningful working session:
 ## 2026-11-21 — owner-requested lightweight candidate EXP-008
 
 Owner requested one Liquid AI mobile/edge-oriented candidate test. [EXP-008 runbook](../experiments/exp008/RUNBOOK.md) selects official LFM2.5-350M Q4_K_M (229 MB publisher-listed) and exact V2 as same-host reference, frozen 18 ordinary cases; no new training, hazard generation, model switch, Android or release. 11/11 local scope/hash tests. Preflight $217.39 estimated / $217.91 posted, zero active compute; aggregate SageMaker Usage/Credit matches, per-job offsets still unconfirmed. Prepared, no inference yet. After trial resume M2.6/M2.7.
+
+## EXP-008 complete; language preference clarified
+
+[Actual result](../experiments/exp008/RESULTS.md): CPU Completed, 354 billed seconds; 18/18 each, Qwen full PASS 10; Liquid 0, 3 partial/15 fail, 16/18 cap, 42.2% smaller 229,312,224 bytes. Credit $217.39 estimated / $217.91 posted and zero active compute postflight. Same V2 strings as EXP-007. Qwen stays main. Owner explicitly says Vietnamese preferred, not required; English-first plus optional offline translation is acceptable to investigate. [EXP-009 English follow-up](../experiments/exp009/RUNBOOK.md) prepared, same 18 ordinary translated scenarios; no new training/Android/release. No machine translation reliability or performance claim.

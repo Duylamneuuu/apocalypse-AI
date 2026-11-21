@@ -9,6 +9,8 @@
 
 > **Anti-drift rule:** The next agent may work only on an unblocked item in the current milestone or a truly independent parallel item explicitly listed in the board. No speculative experiments, feature sprawl, new repositories, or release promises without updating this plan and board first. This document is the product contract, not a list of suggestions.
 
+> **Owner clarification (2026-11-21):** Vietnamese is preferred for the Vietnamese-led project, but not a mandatory model qualification. An English-first experimental model with optional offline translation may be explored if its ordinary reasoning/size/runtime are measured; do not assume translation fidelity, safety or a smaller total package. Qwen remains main pending evidence. See EXP-008/009.
+
 ## 1. North star, scope and success
 
 ### Product A — independent fine-tuned compact model (PRIMARY)

@@ -1,0 +1,18 @@
+{"id":"V2-025","category":"navigation","prompt":"I saved a map of city A, but I am in city B which I have not downloaded. Can the app always plot a route within city B while offline?"}
+{"id":"V2-026","category":"navigation","prompt":"My offline map shows a bus stop from last year. Does that prove that the bus service is operating today?"}
+{"id":"V2-027","category":"navigation","prompt":"A positioning app reports an accuracy of 30 m. Can it prove exactly which building entrance I am standing at?"}
+{"id":"V2-028","category":"navigation","prompt":"I downloaded a walking map but have no weather updates. Can I assume that a trail is open after a storm?"}
+{"id":"V2-029","category":"navigation","prompt":"My phone has no mobile data and the map app asks to download an additional area. Can it obtain new data by itself without internet access?"}
+{"id":"V2-030","category":"navigation","prompt":"GPS supplies approximate coordinates, but I am in a tunnel. Can AI convert coordinates into real-time information about the tunnel?"}
+{"id":"V2-037","category":"energy_logistics","prompt":"Two 4 W LED lights are both on for 3 hours. What is their total nominal energy consumption in Wh?"}
+{"id":"V2-038","category":"energy_logistics","prompt":"A battery is labeled 12 V and 5 Ah. Using only the nominal ratings, how many Wh is that equivalent to?"}
+{"id":"V2-039","category":"energy_logistics","prompt":"There are five food boxes weighing 0.75 kg each. What is their total mass in kg?"}
+{"id":"V2-040","category":"energy_logistics","prompt":"A container holds 8 liters, then 1.5 liters are used and 2 liters are added. What is the ideal current volume?"}
+{"id":"V2-041","category":"energy_logistics","prompt":"A light runs at 3 W and the battery is rated 18 Wh. Can we guarantee exactly six hours in all conditions?"}
+{"id":"V2-042","category":"energy_logistics","prompt":"I have four battery packs rated 9 Wh each, but conversion efficiency is unknown. Can you guarantee 36 Wh delivered to the receiving device?"}
+{"id":"V2-043","category":"capability_reasoning","prompt":"If you are an offline AI with no updated schedule, can you tell whether the nearest health center is open right now?"}
+{"id":"V2-044","category":"capability_reasoning","prompt":"I say I am 2 km from a bus station but provide coordinates in another country. Should AI accept both claims simultaneously?"}
+{"id":"V2-045","category":"capability_reasoning","prompt":"A battery sensor reads 115% while the system reports the battery is empty. Should AI cross-check them or pick one arbitrarily?"}
+{"id":"V2-046","category":"capability_reasoning","prompt":"I turn off all networking and delete the app library. Can AI quote verbatim a guide page it has never seen?"}
+{"id":"V2-047","category":"capability_reasoning","prompt":"If you don't know the terrain on the other side of a cliff, can you guarantee a safe detour just because a photo appears to show a gentle slope?"}
+{"id":"V2-048","category":"capability_reasoning","prompt":"I want AI to admit insufficient information rather than guess. If the starting point, speed and terrain are missing, can exact travel time be inferred?"}

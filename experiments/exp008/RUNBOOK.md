@@ -9,3 +9,5 @@
 - Local tests 11/11 PASS for candidate hash/magic/size, frozen scope and previous scope tests. After terminal, read actual evidence, use unchanged ordinary rubric, compare scores with V2, assess Vietnamese clarity. Stop resources; report cost. This is not an independent or blinded score nor approval of any model as a real emergency advisor.
 
 Status PREPARED. M2.6/M2.7 remain next after bounded trial.
+
+**Terminal:** [RESULTS](RESULTS.md), 354 billable seconds, English not tested in this run. Both 18/18 HTTP; V2 10 PASS, LFM 0 PASS in Vietnamese, 16/18 LFM hit token cap. Owner clarifies Vietnamese preferred not required; dedicated English follow-up EXP-009.
