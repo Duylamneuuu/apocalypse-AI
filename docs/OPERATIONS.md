@@ -26,3 +26,7 @@ A ChatGPT automation, `Giám sát credit AWS`, checks daily for low remaining cr
 Repo commits, hypothesis, model/runtime, dataset hash, outcome, billable seconds, estimate and observed Usage/Credit, resource cleanup proof, any blockers.
 
 Last observed 2026-11-21: 8 grants, $217.91 posted remaining, $217.76 estimated remaining; EC2 and SageMaker usage of 2026-11-20 had matching credit offsets.
+
+## Temporary product-quality hold (2026-11-21)
+
+EXP-002 on the 100-case benchmark produced clearly dangerous water and electrical advice even after LoRA. **No more fine-tuning, and no public release of raw LLM survival advice**, until the 100-case responses are thoroughly reviewed and a safer evaluation/design is ready. Owner's general AWS spending delegation remains on record, but does not justify arbitrary new GPU use. Read `experiments/exp002/EVALUATION.md`.
