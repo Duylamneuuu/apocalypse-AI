@@ -38,6 +38,7 @@
 - [x] Research-only EXP-003 Qwen3-0.6B LoRA V2 (116 train / 25 validation) **Completed** on one T4, 445 billable seconds; adapter and 20-case before/after archived.
 - [ ] Improve after V2 provisional review: 9 improved, 5 regressed, 6 tied on selected dev prompts; high-risk examples still wrong. Source-review dataset and create a fresh blind holdout before trusting quality.
 - [ ] Confirm EXP-002/EXP-003 usage/credit offsets when Billing data appear. Do not assume these 21 Nov jobs were compensated yet.
+- [x] Three-way historical comparison on same 20 prompts: base output identical 20/20 across EXP-002/EXP-003; ordinal V1 0.25 vs V2 0.75 vs base 0.50 (draft review, **not blind**). See `experiments/exp003/HEAD_TO_HEAD_20.md`.
 - [ ] Analyze failure cases and return on additional GPU spending.
 
 ## Phase 2 — Offline Android prototype
@@ -45,7 +46,8 @@
 - [x] Draft Android localhost chat UI, Python local-RAG bridge and Termux/llama.cpp proof-of-concept instructions (`android/web/index.html`, `android/bridge.py`, `android/README.md`), not yet device-tested.
 - [x] Draft 25 source-linked knowledge cards and stdlib BM25 retriever (`knowledge/v1/`).
 
-- [ ] Merge or adapt LoRA weights; choose GGUF/MNN or runtime supported by target model.
+- [x] Write/test local LoRA integrity verifier + merge/GGUF Q4_K_M export script (`model/export_adapter.py`); 6/6 archive-handling fixture tests passed. **No full model export has been executed yet.**
+- [ ] Merge real EXP-003 weights and convert to GGUF; verify token outputs vs original adapter using real runtime.
 - [x] Implement **source-code prototype** for AI-only / auto AI+sources / library modes with mode-specific source and status display; mock HTTP tests added, still **not device-tested**.
 - [ ] Run those tests, test all modes on real Android offline, capture RAM/token speed/heat evidence and package a usable app.
 - [ ] Load local references and cite sources; avoid unaudited high-risk step-by-step guidance.
