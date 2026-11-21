@@ -40,14 +40,11 @@ button:disabled{opacity:.5}
 <textarea id="prompt" placeholder="Hỏi một tình huống giả định..." required maxlength="1800" aria-label="Câu hỏi"></textarea>
 <button id="send" type="submit">Gửi</button>
 </form>
-<div class="status" id="status">API: http://127.0.0.1:8080 · Chưa kết nối</div>
+<div class="status" id="status">Bridge: http://127.0.0.1:8000 · Chưa kết nối</div>
 </footer>
 <script>
 "use strict";
-const ROOT = "http://127.0.0.1:8080";
-const MODEL = "lastsignal-qwen3-0.6b";
-const SYSTEM = "Bạn là LastSignal, trợ lý AI offline thực nghiệm. Trả lời ngắn bằng tiếng Việt. Tách sự thật với suy đoán, nói rõ khi thiếu dữ kiện; không bịa dữ liệu cập nhật, không bảo đảm an toàn, không thay thế hướng dẫn cứu hộ hay y tế.";
-const history = [{role:"system",content:SYSTEM}];
+const history = [];
 const messages = document.getElementById("messages");
 const form = document.getElementById("chat");
 const input = document.getElementById("prompt");
@@ -74,22 +71,37 @@ form.addEventListener("submit", async (ev) => {
   const kill = setTimeout(() => controller.abort(), 120000);
   status.textContent = "Đang chạy suy luận cục bộ...";
   try {
-    const response = await fetch(ROOT + "/v1/chat/completions", {
+    const response = await fetch("/chat", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({model:MODEL,messages:history,max_tokens:180,temperature:0,stream:false}),
+      body:JSON.stringify({messages:history}),
       signal:controller.signal
     });
-    if (!response.ok) throw Error("Local server HTTP "+response.status);
     const data = await response.json();
-    const result = data.choices?.[0]?.message?.content || "";
+    if (!response.ok) throw Error(data.error || "Local bridge HTTP "+response.status);
+    const result = data.answer || "";
     if (!result) throw Error("Không có câu trả lời từ model");
     placeholder.textContent = result;
+    if (Array.isArray(data.sources) && data.sources.length) {
+      const footer = document.createElement("div");
+      footer.style.cssText = "margin-top:10px;font-size:11px;color:#8fb3de";
+      footer.textContent = "Nguồn tham khảo đã lưu (chưa thẩm định): ";
+      for (const ref of data.sources) {
+        const link = document.createElement("a");
+        link.href = ref.url;
+        link.textContent = ref.id + " ";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.color = "#8fb3de";
+        footer.appendChild(link);
+      }
+      placeholder.appendChild(footer);
+    }
     history.push({role:"assistant",content:result});
-    status.textContent = "Đã trả lời qua localhost; không gửi tới AWS";
+    status.textContent = "Đã trả lời qua mô hình + kiến thức localhost; không gửi tới AWS";
   } catch (error) {
     placeholder.textContent = "Không kết nối được model offline: "+error.message+
-      "\nHãy kiểm tra llama-server đã chạy trên 127.0.0.1:8080 chưa.";
+      "\nHãy kiểm tra local bridge 127.0.0.1:8000 và llama-server 127.0.0.1:8080.";
     history.pop();
     status.textContent = "Local model chưa sẵn sàng";
   } finally {
