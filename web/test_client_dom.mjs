@@ -60,7 +60,9 @@ const URL = {
 const context={document,window,fetch,AbortController,Blob,URL,
   setTimeout:()=>1,clearTimeout:()=>{}};
 vm.runInNewContext(script,context,{timeout:3000,filename:"android/web/index.html"});
-await Promise.resolve(); await Promise.resolve();
+// vm microtasks may settle on a later event-loop turn on Node runners.
+await new Promise(resolve => setImmediate(resolve));
+await new Promise(resolve => setImmediate(resolve));
 assert.match(elements.modelStatus.textContent,/đã sẵn sàng/);
 
 await elements.chat.events.submit({preventDefault(){}});
