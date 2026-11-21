@@ -38,7 +38,7 @@ cd ~/apocalypse-AI
 python android/bridge.py
 ```
 
-Open **http://127.0.0.1:8000/** on the *same phone*. With both local servers running, the UI calls Python `/chat` on localhost:8000. The bridge retrieves up to three local knowledge cards, then calls the `llama-server` `POST /v1/chat/completions` endpoint on localhost:8080. There are **no cloud inference requests**. Do not expose either port to the public Internet. Knowledge cards are agent-draft paraphrases and are NOT reviewed safety instructions.
+Open **http://127.0.0.1:8000/** on the *same phone*. With both local servers running, the UI calls Python `/chat` on localhost:8000. In `auto` mode the bridge retrieves up to three local knowledge cards, then calls the `llama-server` `POST /v1/chat/completions` endpoint on localhost:8080. There are **no cloud inference requests**. Do not expose either port to the public Internet. Knowledge cards are agent-draft paraphrases and are NOT reviewed safety instructions.
 
 **Caveats:** Commands and RAG bridge are scaffolds, not verified on your actual phone. Termux build requirements, Hugging Face file name and server CLI flags can change. The LoRA adapter from EXP-001 is not merged into this GGUF; it tests the **base model** only. For trained model, merge PEFT LoRA with base weights and re-quantize, and evaluate quality first. Mobile RAM, token/s and thermal measurements remain TODO.
 
@@ -66,3 +66,24 @@ python -m unittest android.test_safety_gate -v
 ```
 
 The app must not be offered as actionable emergency/survival guidance until human/domain review and broader tests have passed.
+
+
+## Three offline UI modes — source-code prototype only (2026-11-21)
+
+The local browser UI now includes a mode selector. The frontend sends `mode` with its `POST /chat` request. The Python localhost bridge validates one of:
+
+- **`ai_only`** — Qwen3-0.6B answers with no retrieval context, except recognized high-risk questions may still trigger the experimental fixed safety warning.
+- **`auto` (default)** — retrieves up to three local draft BM25 knowledge cards, then the local Qwen model responds with this context and returns source metadata. Knowledge cards are unreviewed drafts.
+- **`library`** — searches the same locally stored knowledge-card dataset and displays matched claims directly; **does not call the model server**. These are short cards, **not a complete PDF/document library**.
+
+The local model is still the main conversational engine for `ai_only` and `auto`. The `library` option allows manual retrieval without inventing text. High-risk gate logic is a limited external check and not certified as safe or complete.
+
+Source links point to the original public websites and **may require Internet if opened**. Locally cached short claims can be read offline; full third-party handbooks have not yet been redistributed or bundled. No APK has been built and no device inference test has been performed.
+
+Unit test entrypoint (without starting a model):
+
+```sh
+python -m unittest android.test_modes android.test_modes_http android.test_safety_gate -v
+```
+
+**Testing status:** Mode-selection unit tests and HTTP-level mock tests are now in the repo but have **not been executed on a real Android phone**. The complete Android/Termux runtime, GGUF inference and device battery/heat measurements remain unverified.

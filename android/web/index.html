@@ -12,7 +12,7 @@ body{margin:0;min-height:100dvh;display:flex;flex-direction:column}
 header{padding:20px 18px 14px;border-bottom:1px solid #233143;background:#111a25}
 h1{font-size:20px;letter-spacing:.03em;margin:0 0 5px}
 header p{color:#9eabb9;font-size:12px;margin:0}
-main{flex:1;max-height:calc(100dvh - 230px);overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:12px}
+main{flex:1;max-height:calc(100dvh - 285px);overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:12px}
 .message{max-width:90%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
 .message.user{align-self:flex-end;background:#2459c4;color:white;border-bottom-right-radius:3px}
 .message.assistant{align-self:flex-start;background:#172432;border:1px solid #2a3a4e;border-bottom-left-radius:3px}
@@ -24,6 +24,8 @@ textarea{resize:vertical;min-height:48px;max-height:128px;background:#0b1520;bor
 button{background:#3577ed;border:0;color:#fff;border-radius:12px;padding:15px;font-weight:700}
 button:disabled{opacity:.5}
 .status{font-size:11px;color:#9dabba;margin:8px 0 0}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;color:#bfd0e5;font-size:12px}
+.modebar select{color:#ecf2fb;background:#0b1520;border:1px solid #35465b;border-radius:9px;padding:8px;min-width:205px;font-size:12px}
 </style>
 </head>
 <body>
@@ -36,6 +38,7 @@ button:disabled{opacity:.5}
 </main>
 <footer>
 <p class="note">⚠️ AI có thể sai. Không phải hướng dẫn cứu hộ hoặc tư vấn y tế được chứng nhận.</p>
+<div class="modebar"><label for="mode">Chế độ offline</label><select id="mode" aria-label="Chọn chế độ offline"><option value="auto" selected>AI + tài liệu (tự động)</option><option value="ai_only">AI tự trả lời</option><option value="library">Tra cứu thư viện</option></select></div>
 <form id="chat">
 <textarea id="prompt" placeholder="Hỏi một tình huống giả định..." required maxlength="1800" aria-label="Câu hỏi"></textarea>
 <button id="send" type="submit">Gửi</button>
@@ -50,6 +53,7 @@ const form = document.getElementById("chat");
 const input = document.getElementById("prompt");
 const send = document.getElementById("send");
 const status = document.getElementById("status");
+const modeSelect = document.getElementById("mode");
 function bubble(role, text) {
   const el = document.createElement("div");
   el.className = "message " + role;
@@ -61,6 +65,7 @@ function bubble(role, text) {
 form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const text = input.value.trim();
+  const selectedMode = modeSelect.value;
   if (!text || send.disabled) return;
   input.value = "";
   send.disabled = true;
@@ -74,7 +79,7 @@ form.addEventListener("submit", async (ev) => {
     const response = await fetch("/chat", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({messages:history}),
+      body:JSON.stringify({messages:history,mode:selectedMode}),
       signal:controller.signal
     });
     const data = await response.json();
@@ -97,8 +102,12 @@ form.addEventListener("submit", async (ev) => {
       }
       placeholder.appendChild(footer);
     }
-    history.push({role:"assistant",content:result});
-    status.textContent = data.guard_override ? "Đã chặn suy luận AI ở tình huống rủi ro cao; phản hồi cố định" : "Đã trả lời qua mô hình + kiến thức localhost; không gửi tới AWS";
+    if (selectedMode === "library") history.pop();
+    else history.push({role:"assistant",content:result});
+    status.textContent = data.guard_override ? "Phản hồi cảnh báo cố định (không dùng AI)" :
+      data.library_only ? "Đọc thẻ kiến thức lưu trên máy; không gọi model" :
+      data.retrieval_used ? "AI + thẻ kiến thức local; không gửi tới AWS" :
+      "Model AI tự trả lời offline; không gửi tới AWS";
   } catch (error) {
     placeholder.textContent = "Không kết nối được model offline: "+error.message+
       "\nHãy kiểm tra local bridge 127.0.0.1:8000 và llama-server 127.0.0.1:8080.";

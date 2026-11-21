@@ -33,6 +33,21 @@ SYSTEM = (
 )
 
 
+VALID_MODES = frozenset(("ai_only", "auto", "library"))
+
+
+def select_mode(value: str) -> str:
+    if not isinstance(value, str) or value not in VALID_MODES:
+        raise ValueError("Invalid chat mode")
+    return value
+
+
+def source_cards(knowledge: list[dict]) -> list[dict]:
+    return [{"id": card["id"], "url": card["reference_url"],
+             "claim": card["claim"]} for card in knowledge]
+
+
+
 class Handler(BaseHTTPRequestHandler):
     def send_json(self, status: int, data: dict):
         out = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -78,12 +93,28 @@ class Handler(BaseHTTPRequestHandler):
                 sanitized.append({"role": role, "content": content})
             if sanitized[-1]["role"] != "user":
                 raise ValueError("Latest message must be user")
+            mode = select_mode(payload.get("mode", "auto"))
+            knowledge = (KNOWLEDGE.search(sanitized[-1]["content"], limit=3)
+                         if mode != "ai_only" else [])
+            if mode == "library":
+                message = (
+                    "Thư viện hiện chưa có thẻ phù hợp với câu hỏi này."
+                    if not knowledge else
+                    "THẺ KIẾN THỨC OFFLINE (BẢN NHÁP CHƯA THẨM ĐỊNH):\n\n"
+                    + "\n\n".join(
+                        f"{idx}. [{card['id']}] {card['claim']}"
+                        for idx, card in enumerate(knowledge, 1)
+                    )
+                )
+                self.send_json(200, {"answer": message, "mode": mode,
+                                     "local_only": True, "library_only": True,
+                                     "sources": source_cards(knowledge)})
+                return
             guarded = maybe_guard(sanitized[-1]["content"])
             if guarded is not None:
                 self.send_json(200, {**guarded, "local_only": True,
-                                     "guard_override": True})
+                                     "mode": mode, "guard_override": True})
                 return
-            knowledge = KNOWLEDGE.search(sanitized[-1]["content"], limit=3)
             context = "\n".join(
                 f"[{card['id']}] {card['claim']} (source: {card['reference_url']})"
                 for card in knowledge
@@ -105,9 +136,9 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(answer, str) or not answer.strip():
                 raise ValueError("Local model returned an empty answer")
             self.send_json(200, {"answer": answer,
-                                 "sources": [{"id": c["id"], "url": c["reference_url"],
-                                              "claim": c["claim"]} for c in knowledge],
-                                 "local_only": True})
+                                 "sources": source_cards(knowledge),
+                                 "local_only": True, "mode": mode,
+                                 "retrieval_used": bool(knowledge)})
         except (ValueError, KeyError, json.JSONDecodeError) as exc:
             self.send_json(400, {"error": str(exc)})
         except (urllib.error.URLError, TimeoutError) as exc:

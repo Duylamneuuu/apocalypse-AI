@@ -76,3 +76,10 @@ For EVERY meaningful working session:
 - Data remain **candidate synthetic/source-topic-linked**, not expert validated. No model release, no claim of improvement until `exp003_report.json` is inspected and compared.
 
 **Next:** Verify job terminal status and billable seconds, extract 20 before/after answers and training loss, review factual/critical cases, ensure no persistent resources, then update both `experiments/exp003/RUNBOOK.md` and Issue #9. If job failed, do not auto-submit a replacement without investigating.
+
+## 2026-11-21 — Android source-only 3-mode chat update
+
+- Branch `feat/offline-chat-modes-20261121`: modified `android/bridge.py` and `android/web/index.html` to accept `mode=ai_only|auto|library`. Default auto uses model + up to 3 BM25 cards; AI-only runs local model without retrieved cards; library mode shows local cards without calling the model. The existing experimental high-risk gate still runs for chat modes.
+- Added `android/test_modes.py` and `android/test_modes_http.py` (mock localhost HTTP routing). **Do not claim on-device testing**: Termux/llama.cpp, actual phone inference, model LoRA merge and APK not yet verified.
+- This is a functional **code scaffold** for two deliverables, not a released app; public source links require Internet to open, whereas locally stored claim text is offline.
+- Next Work task requiring device/browser access: install/confirm runtime on actual Android, test 3 modes with offline switch, capture logs, RAM, tokens/sec, heat/battery, and commit results.
