@@ -96,3 +96,17 @@ The homepage now has a **Mở thư viện offline** control which reads **all lo
 - Source URLs are external websites and **require Internet to open**; the actual short summary claims are stored locally. This is **not yet full document/PDF offline storage**.
 - HTML uses DOM `textContent`, not `innerHTML`, for untrusted card fields.
 - HTTP tests added for list/detail and unknown card paths. **These tests and all actual Android device behavior need execution/verification before a pass claim.**
+
+## Start both offline processes in one command (new scaffold)
+
+After building `llama-server` and transferring the **trained research** Q4_K_M GGUF to the phone under `~/lastsignal/models/lastsignal-v2-q4_k_m.gguf`, run:
+
+```sh
+bash android/start_offline.sh
+# Or pass an explicit local GGUF path:
+bash android/start_offline.sh ~/lastsignal/models/lastsignal-v2-q4_k_m.gguf
+```
+
+The script verifies the model and executable, starts `llama-server` only on 127.0.0.1:8080, waits for the local health endpoint, and starts the Python library/chat bridge on 127.0.0.1:8000. It shuts down the model subprocess when the bridge terminates. No cloud calls or downloads occur inside this launcher. Port clashes or missing Termux binaries cause a clear error.
+
+**This is source-only and not yet tested on a real Android device.** The GGUF model still needs transfer from private S3 after export; the app remains a localhost/Termux prototype rather than APK. See `model/EXPORT_GUIDE.md` and Issue #13.
