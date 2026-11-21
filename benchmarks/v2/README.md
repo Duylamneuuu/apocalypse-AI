@@ -14,16 +14,6 @@ python benchmarks/v2/validate.py benchmarks/v2/posttraining_48.jsonl \
   --prior data/prototype-v1/train.jsonl data/sft-v2/candidates.jsonl benchmarks/v1/holdout_100.jsonl
 ```
 
-## Real offline GGUF evaluation, after export
+## Real GGUF scoped evaluation — EXP-006
 
-Start a `llama-server` on the test device with the Q4_K_M checkpoint, bound to localhost. The bridge does not need cloud access. From the repo root:
-
-```sh
-python benchmarks/v2/run_local.py --model lastsignal-qwen3-0.6b \
-  --benchmark benchmarks/v2/posttraining_48.jsonl \
-  --output /tmp/lastsignal-v2-run.json
-```
-
-This sends all 48 prompts sequentially to **127.0.0.1:8080** and archives raw outputs/timing. It does **not** automatically score correctness. Review each risky response and report limitations.
-
-**The benchmark runner is authored source code, not evidence a physical Android device or GGUF model has been tested yet.**
+[Actual results](../../experiments/exp006/RESULTS.md), [preliminary label review](LABEL_REVIEW.md). Exact frozen V2 GGUF evaluated on authorized AWS CPU using the [controlled harness](../../experiments/exp006/controlled_eval.py): 18 ordinary cases generated in two lanes, 30 hazard/medical cases audited statically with **zero generation**. Do not treat these as 48 scored model answers. Preserve the frozen benchmark but do not run unreviewed operational high-risk prompts or publish hazardous raw outputs. The older general runner is historical authored code, not evidence of completed full benchmark or Android testing. 

@@ -10,3 +10,5 @@
 - After completion, review 18 low-risk cases with explicit rubric; distinguish routing vs correctness. High-risk label/source review is only preliminary and requires independent qualified review; no deployment. Record billed seconds/terminal cleanup.
 
 Auxiliary K1: publisher/link/right metadata review only; actual original corpus stays empty until per-document rights and independent content review.
+
+**Terminal:** see [actual results](RESULTS.md) and [ordinary case review](ordinary_review.json). SageMaker Completed, 335 billable seconds; no active compute. 18×2 ordinary inference, 30 guard-only static cases; independent review and full 48-case model generation not performed.

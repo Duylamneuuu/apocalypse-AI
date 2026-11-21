@@ -84,3 +84,7 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 ## 2026-11-21 11:22 UTC — bounded AWS CPU-only web experiment (EXP-005)
 
 [EXP-005 final](../experiments/exp005/RESULTS.md): attempts A/B/C on one ml.m5.2xlarge each, sequential and inference-only, terminal Failed/Completed/Completed; 335+330+340 = 1005 billable seconds. No new GPU, training/optimizer, endpoints, or active EC2. Final read-only check: 0 active training/processing/endpoints and EC2 reservations; 8 grants $217.91 posted / $217.39 estimated. Cost Explorer 21 Nov Usage/Credit rows were still absent at 11:14 UTC; reconcile later, no guarantee of offset. Same exact private EXP-004 GGUF; private evidence in job prefixes. No public artifact.
+
+## 2026-11-21 12:40 UTC — bounded CPU evaluation EXP-006
+
+[EXP-006 report](../experiments/exp006/RESULTS.md): `lastsignal-cpu-eval-v2-20261121-a`, ml.m5.2xlarge, Completed, **335 billable seconds** (12:33:58–12:39:33 UTC). Inference / non-generative audit only, no GPU, training, or endpoint. Same verified private V2 model. All local services stopped. Postflight observed zero active training, processing, endpoints or running EC2 in us-east-1. Eight credit grants: $217.91 posted / $217.39 estimated before and after. Preflight Cost Explorer 21 Nov aggregate estimated SageMaker Usage +$0.217391297 and matching Credit -$0.217391297; does not establish individual EXP-002–006 charges/offsets. Retained private S3 evidence and storage only; no new permanent compute.

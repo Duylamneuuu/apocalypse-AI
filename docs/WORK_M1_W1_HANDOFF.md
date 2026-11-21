@@ -8,7 +8,7 @@
 
 ## Owner's current choice: AWS CPU alternative
 
-Owner explicitly chooses cloud-only CPU, no laptop. The [bounded W1.2-CPU experiment](../experiments/exp005/RESULTS.md) **completed**: exact private archive/hash verification, 10/10 real API replies, 9/9 real Chromium checks on AWS CPU. Model factual quality remains weak; no Work/physical desktop result. Next main M2.1/M2.3, auxiliary K1.1/K1.2. Work transfer remains blocked; the following portable desktop fallback remains available only if needed later.
+Owner explicitly chooses cloud-only CPU, no laptop. The [bounded W1.2-CPU experiment](../experiments/exp005/RESULTS.md) **completed**: exact private archive/hash verification, 10/10 real API replies, 9/9 real Chromium checks on AWS CPU. Model factual quality remains weak; no Work/physical desktop result. [EXP-006](../experiments/exp006/RESULTS.md) subsequently completed 18 ordinary paired cases and 30 static guard checks; model quality remains research-only. New link-only 19-source catalog is not an offline approved corpus. Next main M2.2, then ordinary baseline/quality gates; K1.2/K1.6 auxiliary. Work transfer remains blocked; the following portable desktop fallback remains available only if needed later.
 
 ## Portable one-command desktop fallback
 
