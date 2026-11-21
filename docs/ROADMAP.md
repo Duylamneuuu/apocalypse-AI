@@ -44,7 +44,8 @@
 - [x] Draft 25 source-linked knowledge cards and stdlib BM25 retriever (`knowledge/v1/`).
 
 - [ ] Merge or adapt LoRA weights; choose GGUF/MNN or runtime supported by target model.
-- [ ] Build Android AI-only / auto AI+sources / library-only modes (no remote inference dependency), showing clearly whether a response used sources.
+- [x] Implement **source-code prototype** for AI-only / auto AI+sources / library modes with mode-specific source and status display; mock HTTP tests added, still **not device-tested**.
+- [ ] Run those tests, test all modes on real Android offline, capture RAM/token speed/heat evidence and package a usable app.
 - [ ] Load local references and cite sources; avoid unaudited high-risk step-by-step guidance.
 - [ ] Test on real Android device: RAM, speed, storage, battery, thermal behavior, offline mode.
 - [ ] Benchmark Vietnamese negation and uncertainty under adversarial inputs.
