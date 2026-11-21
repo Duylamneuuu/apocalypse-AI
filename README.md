@@ -23,11 +23,11 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 - EC2 `g4dn.xlarge` GPU smoke test succeeded; NVIDIA PCI device detected. Instance terminated; test EBS volume deleted.
 - SageMaker `ml.g4dn.xlarge` pilot `lastsignal-lora-pilot-20261120-a` **Completed**, 320 billable seconds. Qwen3-0.6B LoRA adapter stored in private S3.
 - Cost Explorer showed SageMaker GPU Usage **$0.0655060461** and matching promotional Credit **-$0.0655060461** (estimated November bill): the training charge is credit-offset.
-- The earlier **EC2 compute fee/credit pair was not yet visible** in the last check; recheck 21 Nov.
+- **EC2 GPU billing confirmed 21 Nov:** EC2 compute Usage $0.011835 and matching promotional Credit -$0.011835; EBS gp3 Usage ~$0.0001148148 with matching Credit -$0.0001148152 (tiny reporting precision difference).
 - At the last resource inspection: no active EC2 instances, no SageMaker endpoints, notebooks or running training jobs in `us-east-1`.
 - Persistent S3 versioned bucket and scoped SageMaker execution role exist. Small storage costs are possible.
 
-**Current priority:** verify the last pending EC2 billing entry, inspect existing model artifact and evaluate results **without starting another GPU**.
+**Current priority:** inspect existing model artifact and evaluate results **without starting another GPU**. EC2 and SageMaker GPU promotional credit offsets were both confirmed in estimated daily Billing data.
 
 ## Safety and reproducibility
 
