@@ -32,3 +32,11 @@ Use an authorized desktop/Work runtime with the private archive available locall
 **Cost:** read-only metadata check; no GPU, endpoint, training, or resource creation. No download completed. No new cost estimate or Billing/Usage/Credit reconciliation was performed. Existing billing gate remains pending. Android and public release remain on HOLD.
 
 **Next action:** M1.3 (WORK/owner), arrange sanctioned private archive transfer and a compatible local inference runtime. Then M1.4 and W1.2, with actual recorded outputs and browser evidence.
+
+## Follow-up: direct connector permission confirmed (2026-11-21)
+
+AWS Core `GetObject` with `Range: bytes=0-0` on the same private EXP-004 key succeeded: `ContentLength=1`, `ContentRange=bytes 0-0/386138089`, body present. This confirms actual object-read permission through the connector, not transfer of the archive to Work. The connector and Work local filesystem remain separate; there is no supported full archive handoff in this Work session. No signed URL or credentials were created or recorded.
+
+### Portable desktop fallback
+
+The new [runner](../web/run_desktop.py) uses either an owner-downloaded local archive or an explicitly requested existing authorized AWS CLI. It checks the archive length, runs the existing strict verifier, starts the real llama-server and bridge on loopback, records the 10 Vietnamese API replies privately and opens the browser for manual acceptance. It requires a trusted local official llama-server binary. Five preparation-only unit cases passed in the Work shell (Python 3.12.14); no actual archive, model inference or Windows execution was performed. M1.3/M1.4/W1.2 remain BLOCKED until a compatible authorized desktop runtime completes those steps.

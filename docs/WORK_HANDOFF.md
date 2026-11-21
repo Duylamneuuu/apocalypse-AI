@@ -217,3 +217,9 @@ For EVERY meaningful working session:
 - Work Linux x86_64 had Python/Chromium, 9 logical CPUs, ~9.7 GiB RAM, ~18 GiB free. AWS CLI, cmake, llama-server, boto3 and llama_cpp absent. No new GPU or cloud resource was created; Billing not rechecked.
 - **M1.3 BLOCKED; M1.4 and W1.2 NOT RUN.** No independent GGUF hash, export-report inspection, real model output, latency, or real browser inference screenshot. Existing fake-model evidence is not substituted.
 - **Next:** arrange private archive delivery to an authorized runtime and a trusted pinned/compatible llama-server; resume [M1.3 → M1.4 → W1.2](WORK_M1_W1_HANDOFF.md) with the verifier and actual 10-case runner. Android/training/public release remain HOLD; no model weights or credentials committed.
+
+## 2026-11-21 — M1.3 desktop fallback prepared
+
+- AWS Core `GetObject` on the private EXP-004 archive with byte range 0–0 **succeeded**, returning 1 byte of the exact 386,138,089-byte object. The connector has read authorization. The full file did not reach Work; no presigned URL was generated.
+- [Portable desktop runner](../web/run_desktop.py) coordinates an already-authorized AWS CLI or owner-provided private archive, exact archive size and GGUF verifier, existing loopback launcher, actual 10-question smoke and browser opening. Raw outputs and weights remain outside Git. Existing trusted official llama-server required. Unit preparation tests: **5/5 PASS** (Python 3.12.14); real model and Windows end-to-end tests NOT RUN.
+- **Next M1.3:** use the owner's Windows laptop/local Codex (or another authorized desktop), or obtain a private archive and compatible runtime in Work. No new AWS compute was launched. Detailed command in [Work handoff](WORK_M1_W1_HANDOFF.md).

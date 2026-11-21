@@ -41,7 +41,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
 | W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real model pending W1.2** |
-| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **BLOCKED on M1.3/M1.4 and local runtime; smoke runner READY** | [Work handoff](WORK_M1_W1_HANDOFF.md), [10-question real web runner](../web/real_model_smoke.py); [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md); no real output yet |
+| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **BLOCKED on M1.3/M1.4 and local runtime; smoke runner READY** | [Work handoff](WORK_M1_W1_HANDOFF.md), [10-question real web runner](../web/real_model_smoke.py); [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md); portable desktop runner prep tests 5/5 PASS; no real output yet |
 | W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **IN_PROGRESS — REAL CHROMIUM WITH STUB MODEL PASS** | [CI run 44889181735](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735) real browser UI screenshots and E2E; **real GGUF not tested** |
 | W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: approved-only auto retrieval, mock verified** | Draft AI cards explicitly separate; live GGUF/real source corpus pending |
 | W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — manual JSON export/clear only** | No durable persistence; privacy and restore tests still TODO |
@@ -65,7 +65,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **G0.4** | Maintain single plan, task IDs and handoff habit | CHAT / WORK | IN_PROGRESS | This board + [Master Plan](MASTER_PLAN.md) |
 | **M1.1** | Fine-tuned LoRA merged and exported to GGUF | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
 | **M1.2** | AWS real-GGUF llama-cli smoke and 3/3 HF merge probes | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
-| **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | **BLOCKED — Work transfer unavailable** | [Issue #13](https://github.com/Duylamneuuu/apocalypse-AI/issues/13), [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md): S3 metadata OK, no bytes transferred |
+| **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | **BLOCKED — Work transfer unavailable** | [Issue #13](https://github.com/Duylamneuuu/apocalypse-AI/issues/13), [Work attempt](WORK_LOCAL_ATTEMPT_2026-11-21.md): S3 metadata + 1-byte GetObject OK; no complete archive transferred; [portable runner](../web/run_desktop.py) ready |
 | **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | **BLOCKED — verifier fixture-tested, real artifact NOT RUN** | Expected SHA256 from [manifest](../model/EXP004_CHECKPOINT.md); no observed local checksum |
 | **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | **BLOCKED on M1.3/M1.4 and local llama-server** | No second-runtime outputs or timings |
 | **M1.6** | Fresh-device standalone setup and model import documentation | WORK | TODO | No hardcoded S3 URL/secret |

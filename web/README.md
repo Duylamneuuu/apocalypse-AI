@@ -107,3 +107,7 @@ node web/test_browser_e2e.mjs
 Use the [Work-specific private GGUF transfer, hash verification and real localhost inference runbook](../docs/WORK_M1_W1_HANDOFF.md). It includes step-by-step commands and explicitly prohibits sharing S3 access credentials/presigned URLs publicly.
 
 Code added 2026-11-21: [safe EXP-004 verifier](verify_exp004_archive.py), [synthetic-only unit tests](test_verify_exp004_archive.py), [10-question real web smoke recorder](real_model_smoke.py). [CI #44892614980](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44892614980): 47 Python tests and actual Chromium-with-stub E2E PASS. **The private GGUF is still not downloaded or independently executed in this session**; those require authorized Work/local runtime access.
+
+### Portable desktop fallback (M1.3–W1.2)
+
+Use `python -m web.run_desktop --archive <private-model.tar.gz> --llama-server <trusted-official-binary>` from repo root, or replace the archive argument with `--download-s3` only on a machine with an already-authorized AWS CLI. The runner checks the exact archive length, independently verifies the GGUF/report, starts the existing local app, runs the actual ten-question smoke and opens localhost in a browser. Keep it running for manual UI checks, then Ctrl+C. Private per-run files stay outside the repository; the model/outputs are not committed. See [Work handoff](../docs/WORK_M1_W1_HANDOFF.md). **5 preparation-only unit tests pass; real Windows/Work inference remains untested.**
