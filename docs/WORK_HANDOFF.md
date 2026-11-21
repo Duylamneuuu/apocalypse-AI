@@ -57,3 +57,10 @@ For EVERY meaningful working session:
 - Model-focused EXP-003 **planning only** in `model/TRAINING_V2_PLAN.md`. Continue making genuinely new, referenced Vietnamese SFT data and a fresh hidden holdout. Do not train directly on the V1 benchmark.
 - Latest AWS read checked 2026-11-21T04:42Z: 8 credits, posted **$217.91**, estimated **$217.76**; EXP-002 job `Completed`, 873 billable seconds; billing Usage/Credit for EXP-002 had not populated yet. No new paid job was created during this review.
 - Next practical change: improve 0.6B SFT data/evaluator and work toward model packaging, then Android integration. Avoid presenting provisional review counts as publishable correctness metrics.
+
+## 2026-11-21 — candidate SFT-v2 data & validator
+
+- `data/sft-v2/candidates.jsonl`: **141 fresh Vietnamese candidate Q/A pairs** for 0.6B, 72 linked to official topic sources, 39 unsourced general logic/limitations, 30 arithmetic-generated answers. Zero normalized exact question overlap with the first 55 Q/A or V1 100 evaluation questions. This is **NOT** enough to claim semantic independence or expert-reviewed facts.
+- `tools/validate_sft_v2.py` and `tests/test_validate_sft_v2.py`: source/domain and duplication/arithmetics checks. **5/5 smoke unit tests executed and passed locally**, not a complete CI run. Current dataset is marked `candidate_train` and `training_ready=false`; do not silently treat it as approved training data.
+- Next work: review high-risk answers against cited source pages; improve diversity and coherence of responses, create a separate blind holdout and supervised train/val split without paraphrase leakage; then launch bounded LoRA EXP-003 if AWS credit coverage remains sane.
+- No new GPU job or endpoint was started for this dataset work.
