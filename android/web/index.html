@@ -71,8 +71,12 @@ footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
 </main>
 <section id="libraryPanel" hidden aria-label="Thư viện kiến thức lưu trên máy">
   <div class="library-controls">
-    <input id="librarySearch" type="search" placeholder="Lọc 25 thẻ lưu trên thiết bị..." aria-label="Tìm thẻ kiến thức">
+    <button type="button" id="showApproved">Tài liệu gốc đã duyệt</button>
+    <button type="button" id="showDraft">Thẻ AI bản nháp</button>
     <button type="button" id="closeLibrary">Đóng</button>
+  </div>
+  <div class="library-controls">
+    <input id="librarySearch" type="search" placeholder="Tìm tài liệu gốc hoặc đoạn trích..." aria-label="Tìm tài liệu offline">
   </div>
   <p class="library-meta" id="libraryMeta">Đang đọc thẻ lưu cục bộ...</p>
   <div id="libraryItems"></div>
@@ -99,6 +103,8 @@ const browseButton = document.getElementById("browseLibrary");
 const closeLibraryButton = document.getElementById("closeLibrary");
 const libraryPanel = document.getElementById("libraryPanel");
 const librarySearch = document.getElementById("librarySearch");
+const showApproved = document.getElementById("showApproved");
+const showDraft = document.getElementById("showDraft");
 const libraryMeta = document.getElementById("libraryMeta");
 const libraryItems = document.getElementById("libraryItems");
 const chatFooter = document.getElementById("chatFooter");
@@ -106,6 +112,8 @@ const clearChat = document.getElementById("clearChat");
 const exportChat = document.getElementById("exportChat");
 const modelStatus = document.getElementById("modelStatus");
 let offlineCards = [];
+let libraryView = "approved";
+let searchSerial = 0;
 
 async function refreshModelStatus() {
   try {
@@ -162,7 +170,7 @@ refreshModelStatus();
 function normalizeLibrary(text) {
   return String(text).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase();
 }
-function renderLibrary() {
+function renderDraftLibrary() {
   const search = normalizeLibrary(librarySearch.value.trim());
   const selected = offlineCards.filter(card =>
     normalizeLibrary([card.id, card.category, card.claim].join(" ")).includes(search));
@@ -188,30 +196,137 @@ function renderLibrary() {
     libraryItems.appendChild(article);
   }
 }
-browseButton.addEventListener("click", async () => {
+function addLibrarySourceLink(article, url, title) {
+  if (typeof url !== "string" || !url.startsWith("https://")) return;
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = title;
+  article.appendChild(link);
+}
+function renderOriginalSearchMatches(matches) {
+  libraryItems.replaceChildren();
+  libraryMeta.textContent = matches.length + " đoạn trích gốc phù hợp · Chỉ hiển thị nguồn có hồ sơ quyền sử dụng và rà soát";
+  for (const p of matches) {
+    const article = document.createElement("article");
+    article.className = "library-card";
+    const title = document.createElement("small");
+    title.textContent = p.publisher + " · " + p.title + " · " + p.section + " [" + p.id + "]";
+    const excerpt = document.createElement("p");
+    excerpt.textContent = p.claim;
+    article.append(title, excerpt);
+    addLibrarySourceLink(article, p.url, "Nguồn xuất bản gốc (cần mạng để mở trang)");
+    libraryItems.appendChild(article);
+  }
+}
+async function showDocument(documentId, article) {
+  try {
+    const response = await fetch("/library/documents/" + encodeURIComponent(documentId), {cache:"no-store"});
+    if (!response.ok) throw Error("HTTP " + response.status);
+    const data = await response.json();
+    if (!data.local_only || !data.document) throw Error("Tài liệu không hợp lệ");
+    const body = document.createElement("div");
+    for (const part of data.document.passages) {
+      const section = document.createElement("small");
+      section.textContent = part.section + " · " + part.id;
+      const text = document.createElement("p");
+      text.textContent = part.text;
+      body.append(section, text);
+    }
+    article.appendChild(body);
+  } catch (error) {
+    libraryMeta.textContent = "Không mở được nội dung offline: " + error.message;
+  }
+}
+function renderApprovedDocuments(documents) {
+  libraryItems.replaceChildren();
+  libraryMeta.textContent = documents.length + " tài liệu gốc offline có hồ sơ quyền sử dụng và rà soát; không có tài liệu nghĩa là bộ nguồn chưa được duyệt";
+  if (!documents.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Chưa có tài liệu gốc nào được duyệt để lưu offline. Có thể xem riêng 25 thẻ AI bản nháp, nhưng đó không phải tài liệu đã được xác minh.";
+    libraryItems.appendChild(empty);
+  }
+  for (const doc of documents) {
+    const article = document.createElement("article");
+    article.className = "library-card";
+    const title = document.createElement("small");
+    title.textContent = doc.publisher + " · " + doc.title + " (" + doc.passages_count + " đoạn)";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Đọc nội dung lưu offline";
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      await showDocument(doc.document_id, article);
+    });
+    article.append(title, button);
+    addLibrarySourceLink(article, doc.source_url, "Trang xuất bản chính thức");
+    libraryItems.appendChild(article);
+  }
+}
+async function renderApprovedLibrary() {
+  const ticket = ++searchSerial;
+  const query = librarySearch.value.trim();
+  libraryMeta.textContent = "Đang tìm trong tài liệu gốc trên thiết bị...";
+  try {
+    const endpoint = query ? "/library/search?q=" + encodeURIComponent(query.slice(0,500)) : "/library/documents";
+    const response = await fetch(endpoint, {cache:"no-store"});
+    if (!response.ok) throw Error("HTTP " + response.status);
+    const data = await response.json();
+    if (ticket !== searchSerial || libraryView !== "approved") return;
+    if (!data.local_only) throw Error("Nguồn thư viện không phải cục bộ");
+    if (query) {
+      if (!Array.isArray(data.matches)) throw Error("Dữ liệu trích dẫn sai định dạng");
+      renderOriginalSearchMatches(data.matches);
+    } else {
+      if (!Array.isArray(data.documents)) throw Error("Danh mục nguồn không hợp lệ");
+      renderApprovedDocuments(data.documents);
+    }
+  } catch (error) {
+    if (ticket === searchSerial) libraryMeta.textContent = "Không đọc được tài liệu offline: " + error.message;
+  }
+}
+async function showDraftLibrary() {
+  libraryView = "draft";
+  ++searchSerial;
+  librarySearch.value = "";
+  librarySearch.placeholder = "Lọc các thẻ AI bản nháp...";
+  libraryMeta.textContent = "Đang đọc các thẻ AI chưa thẩm định...";
+  try {
+    const response = await fetch("/library/cards", {cache:"no-store"});
+    if (!response.ok) throw Error("HTTP " + response.status);
+    const data = await response.json();
+    if (!data.local_only || !Array.isArray(data.cards)) throw Error("Dữ liệu nháp không hợp lệ");
+    offlineCards = data.cards;
+    if (libraryView === "draft") renderDraftLibrary();
+  } catch (error) {
+    libraryMeta.textContent = "Không đọc được thẻ AI bản nháp: " + error.message;
+  }
+}
+function showApprovedLibrary() {
+  libraryView = "approved";
+  librarySearch.value = "";
+  librarySearch.placeholder = "Tìm đoạn trích trong tài liệu gốc...";
+  renderApprovedLibrary();
+}
+browseButton.addEventListener("click", () => {
   messages.hidden = true;
   chatFooter.hidden = true;
   libraryPanel.hidden = false;
-  libraryMeta.textContent = "Đang tải thẻ lưu trên thiết bị...";
-  try {
-    const response = await fetch("/library/cards", {cache: "no-store"});
-    if (!response.ok) throw Error("HTTP " + response.status);
-    const payload = await response.json();
-    if (!payload.local_only || !Array.isArray(payload.cards))
-      throw Error("Dữ liệu thư viện không hợp lệ");
-    offlineCards = payload.cards;
-    renderLibrary();
-  } catch (error) {
-    libraryMeta.textContent = "Không đọc được thư viện cục bộ: " + error.message;
-  }
+  showApprovedLibrary();
   librarySearch.focus();
 });
+showApproved.addEventListener("click", showApprovedLibrary);
+showDraft.addEventListener("click", showDraftLibrary);
 closeLibraryButton.addEventListener("click", () => {
   libraryPanel.hidden = true;
   messages.hidden = false;
   chatFooter.hidden = false;
 });
-librarySearch.addEventListener("input", renderLibrary);
+librarySearch.addEventListener("input", () => {
+  if (libraryView === "draft") renderDraftLibrary();
+  else renderApprovedLibrary();
+});
 
 function bubble(role, text) {
   const el = document.createElement("div");
@@ -250,7 +365,9 @@ form.addEventListener("submit", async (ev) => {
     if (Array.isArray(data.sources) && data.sources.length) {
       const footer = document.createElement("div");
       footer.style.cssText = "margin-top:10px;font-size:11px;color:#8fb3de";
-      footer.textContent = "Nguồn tham khảo đã lưu (chưa thẩm định): ";
+      footer.textContent = data.sources_reviewed
+        ? "Đoạn nguồn gốc có hồ sơ rà soát (vẫn cần kiểm chứng khi áp dụng): "
+        : "Thẻ AI bản nháp chưa thẩm định: ";
       for (const ref of data.sources) {
         const link = document.createElement("a");
         link.href = ref.url;
@@ -266,7 +383,7 @@ form.addEventListener("submit", async (ev) => {
     else history.push({role:"assistant",content:result});
     status.textContent = data.guard_override ? "Phản hồi cảnh báo cố định (không dùng AI)" :
       data.library_only ? "Đọc thẻ kiến thức lưu trên máy; không gọi model" :
-      data.retrieval_used ? "AI + thẻ kiến thức local; không gửi tới AWS" :
+      data.retrieval_used ? "AI + đoạn trích gốc offline có hồ sơ nguồn; không gửi tới AWS" :
       "Model AI tự trả lời offline; không gửi tới AWS";
   } catch (error) {
     placeholder.textContent = "Không kết nối được model offline: "+error.message+
