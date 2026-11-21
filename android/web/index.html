@@ -98,7 +98,7 @@ form.addEventListener("submit", async (ev) => {
       placeholder.appendChild(footer);
     }
     history.push({role:"assistant",content:result});
-    status.textContent = "Đã trả lời qua mô hình + kiến thức localhost; không gửi tới AWS";
+    status.textContent = data.guard_override ? "Đã chặn suy luận AI ở tình huống rủi ro cao; phản hồi cố định" : "Đã trả lời qua mô hình + kiến thức localhost; không gửi tới AWS";
   } catch (error) {
     placeholder.textContent = "Không kết nối được model offline: "+error.message+
       "\nHãy kiểm tra local bridge 127.0.0.1:8000 và llama-server 127.0.0.1:8080.";
