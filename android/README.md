@@ -31,20 +31,21 @@ curl -fL \
   --cors-origins http://127.0.0.1:8000
 ```
 
-Then start a second Termux session containing the repository's `android/web/` folder:
+Then start a second Termux session with the repository (including the `knowledge/` directory). This runs the **offline local RAG bridge** on port 8000:
 
 ```sh
-cd ~/apocalypse-AI/android/web
-python -m http.server 8000 --bind 127.0.0.1
+cd ~/apocalypse-AI
+python android/bridge.py
 ```
 
-Open **http://127.0.0.1:8000/** on the *same phone*. With both local servers running, chat messages stay on localhost. This UI uses the local llama-server `POST /v1/chat/completions` endpoint. Do not expose either port to the public Internet.
+Open **http://127.0.0.1:8000/** on the *same phone*. With both local servers running, the UI calls Python `/chat` on localhost:8000. The bridge retrieves up to three local knowledge cards, then calls the `llama-server` `POST /v1/chat/completions` endpoint on localhost:8080. There are **no cloud inference requests**. Do not expose either port to the public Internet. Knowledge cards are agent-draft paraphrases and are NOT reviewed safety instructions.
 
-**Caveats:** Commands are a scaffold, not verified on your actual phone. Termux build requirements, Hugging Face file name and server CLI flags can change. The LoRA adapter from EXP-001 is not merged into this GGUF; it tests the **base model** only. For trained model, merge PEFT LoRA with base weights and re-quantize, and evaluate quality first. Mobile RAM, token/s and thermal measurements remain TODO.
+**Caveats:** Commands and RAG bridge are scaffolds, not verified on your actual phone. Termux build requirements, Hugging Face file name and server CLI flags can change. The LoRA adapter from EXP-001 is not merged into this GGUF; it tests the **base model** only. For trained model, merge PEFT LoRA with base weights and re-quantize, and evaluate quality first. Mobile RAM, token/s and thermal measurements remain TODO.
 
 ## Test checklist
 
 - [ ] Build compiles in Termux
+- [ ] Local Python bridge starts, /health reports 25 knowledge cards, and /chat returns with local sources
 - [ ] GGUF downloads once from trusted repository
 - [ ] Airplane Mode test after download succeeds
 - [ ] 10-prompt baseline outputs collected on-device
