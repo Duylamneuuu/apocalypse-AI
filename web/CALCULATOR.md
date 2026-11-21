@@ -16,5 +16,9 @@ Open **Máy tính offline** from the local web app. It opens a separate tab so u
 - `node --test web/test_calculator.mjs`: **8/8 PASS** (including 400 deterministic integer-pair checks and additional decimal/fraction/error cases).
 - `node web/test_client_dom.mjs`: PASS existing DOM smoke.
 - Existing full Python CI test list with added calculator asset check: **88/88 PASS**, local Python 3.12.14, Node 24.22.3. HTTP regression ensures assets respond without calling model or outside network.
-- Local Chromium attempt blocked at process startup by environment permission (socket EPERM); no local real-browser PASS claimed. Added exact-path browser scenario to `web/test_browser_e2e.mjs` in existing GitHub Actions Chromium job; verifies new tab, decimal/fraction/error/reset and no requests/model calls after browser goes offline following local asset load. CI result pending at this commit.
+- Local Chromium attempt blocked at process startup by environment permission (socket EPERM); no local real-browser PASS claimed. Added exact-path browser scenario to `web/test_browser_e2e.mjs` in existing GitHub Actions Chromium job; verifies new tab, decimal/fraction/error/reset and no requests/model calls after browser goes offline following local asset load. CI completed SUCCESS; see below.
 - No AWS compute, no model weights/training, no Android device work. M2.6/M2.7 independent model holdout/gates remain open. Entire calculator is explicit/manual, not plugged into generation or document retrieval.
+
+## Hosted browser acceptance
+
+[Hosted CI #44952799894](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44952799894) **SUCCESS** on source commit `b9d82454e51fd11e742e9539d4755c9cc775103a`: local-web regression and real Chromium job both PASS, including standalone calculator new-tab, offline-after-load decimal/fraction/division-by-zero/reset and no model calls/network after asset load (chat model in other scenarios is a stub). This is an actual browser integration result, not model inference or Android.
