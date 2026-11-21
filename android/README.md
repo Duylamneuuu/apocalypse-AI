@@ -38,7 +38,7 @@ cd ~/apocalypse-AI
 python android/bridge.py
 ```
 
-Open **http://127.0.0.1:8000/** on the *same phone*. With both local servers running, the UI calls Python `/chat` on localhost:8000. The bridge retrieves up to three local knowledge cards, then calls the `llama-server` `POST /v1/chat/completions` endpoint on localhost:8080. There are **no cloud inference requests**. Do not expose either port to the public Internet. Knowledge cards are agent-draft paraphrases and are NOT reviewed safety instructions.
+Open **http://127.0.0.1:8000/** on the *same phone*. With both local servers running, the UI calls Python `/chat` on localhost:8000. In `auto` mode the bridge retrieves up to three local knowledge cards, then calls the `llama-server` `POST /v1/chat/completions` endpoint on localhost:8080. There are **no cloud inference requests**. Do not expose either port to the public Internet. Knowledge cards are agent-draft paraphrases and are NOT reviewed safety instructions.
 
 **Caveats:** Commands and RAG bridge are scaffolds, not verified on your actual phone. Termux build requirements, Hugging Face file name and server CLI flags can change. The LoRA adapter from EXP-001 is not merged into this GGUF; it tests the **base model** only. For trained model, merge PEFT LoRA with base weights and re-quantize, and evaluate quality first. Mobile RAM, token/s and thermal measurements remain TODO.
 
@@ -83,7 +83,7 @@ Source links point to the original public websites and **may require Internet if
 Unit test entrypoint (without starting a model):
 
 ```sh
-python -m unittest android.test_modes android.test_safety_gate -v
+python -m unittest android.test_modes android.test_modes_http android.test_safety_gate -v
 ```
 
-**Testing status:** The three-mode source changes are committed; the complete Android/Termux runtime and on-device workflow remain unverified.
+**Testing status:** Mode-selection unit tests and HTTP-level mock tests are now in the repo but have **not been executed on a real Android phone**. The complete Android/Termux runtime, GGUF inference and device battery/heat measurements remain unverified.
