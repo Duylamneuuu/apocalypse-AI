@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "created_date": "2026-11-21",
+  "purpose": "K1.1 web-first rights/coverage scoping; NOT an offline content corpus.",
+  "status": "CANDIDATES_ONLY_NOT_COMPLETE",
+  "language_plan": [
+    "vi",
+    "en"
+  ],
+  "required_review": "source_rights_localization_and_high_risk_fact_check",
+  "topics": [
+    {
+      "id": "water",
+      "title_vi": "Nước uống, xử lý và ô nhiễm",
+      "source_organizations_to_research": [
+        "CDC",
+        "EPA"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "food",
+      "title_vi": "Thực phẩm, bảo quản và nhiễm bẩn",
+      "source_organizations_to_research": [
+        "CDC"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "first_aid",
+      "title_vi": "Sơ cứu, dấu hiệu khẩn cấp",
+      "source_organizations_to_research": [
+        "CDC",
+        "WHO",
+        "Red Cross"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "fire_co",
+      "title_vi": "Cháy, khói, CO và nhiên liệu",
+      "source_organizations_to_research": [
+        "CDC"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "electric_power",
+      "title_vi": "Điện, máy phát và nguồn điện dự phòng",
+      "source_organizations_to_research": [
+        "CDC"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "weather_disasters",
+      "title_vi": "Lũ, bão, động đất, nguy cơ môi trường",
+      "source_organizations_to_research": [
+        "NOAA/NWS",
+        "CDC"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "shelter_temperature",
+      "title_vi": "Trú ẩn, sưởi ấm và thời tiết cực đoan",
+      "source_organizations_to_research": [
+        "CDC",
+        "FEMA/Ready.gov"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "hygiene",
+      "title_vi": "Vệ sinh, khử khuẩn và chất thải",
+      "source_organizations_to_research": [
+        "CDC"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "navigation",
+      "title_vi": "GPS, bản đồ offline và an toàn đường đi",
+      "source_organizations_to_research": [
+        "Google Maps Help",
+        "NOAA/NWS"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "communications",
+      "title_vi": "Liên lạc, cảnh báo và giới hạn thiết bị offline",
+      "source_organizations_to_research": [
+        "FEMA/Ready.gov"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "supplies_planning",
+      "title_vi": "Dự trữ, chuẩn bị và kế hoạch tài nguyên",
+      "source_organizations_to_research": [
+        "FEMA/Ready.gov",
+        "CDC"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    },
+    {
+      "id": "vulnerable_people",
+      "title_vi": "Trẻ em, người già, người khuyết tật, vật nuôi",
+      "source_organizations_to_research": [
+        "CDC",
+        "FEMA/Ready.gov"
+      ],
+      "source_review_status": "NOT_STARTED",
+      "rights_clearance_status": "NOT_CLEARED",
+      "original_offline_passages": 0,
+      "expert_or_independent_reviewed_passages": 0,
+      "missing_content": "All original source passages still to be sourced and rights-cleared",
+      "readiness": "NOT_READY"
+    }
+  ],
+  "rights_policies": {
+    "CDC": {
+      "policy_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "candidate_policy": "most_website_content_us_public_domain_but_exceptions_and_terms",
+      "redistribution": "PER_DOCUMENT_REVIEW_REQUIRED",
+      "notes": "CDC requires attribution, nonendorsement disclaimer, no substantive alteration, and statement that original is free on agency site. Third-party/media exclusions, revision tracking and non-US jurisdiction rights require per-file review."
+    },
+    "EPA": {
+      "policy_url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "candidate_policy": "individual_document_licensing_varies_noncommercial_research_may_be_permitted",
+      "redistribution": "PER_DOCUMENT_REVIEW_REQUIRED",
+      "notes": "EPA says individual documents may have differing conditions; commercial use may require extra rights. Do not presume all EPA PDFs are reusable."
+    },
+    "WHO": {
+      "policy_url": "https://www.who.int/about/policies/publishing/copyright",
+      "candidate_policy": "publication_specific_CC_BY_NC_SA_3_0_IGO_often",
+      "redistribution": "PER_PUBLICATION_REVIEW_REQUIRED",
+      "notes": "Usually noncommercial restrictions, adaptation/translation and attribution duties, third-party materials may require separate consent; owner may want public release later."
+    },
+    "Red Cross": {
+      "policy_url": "https://www.redcross.org/terms-of-use.html",
+      "candidate_policy": "copyrighted_scraping_and_republishing_restricted",
+      "redistribution": "LINK_ONLY_UNTIL_EXPLICIT_WRITTEN_PERMISSION",
+      "notes": "Do not scrape, reproduce or embed Red Cross guides/PDF text without permission; use a link-only index or find an alternative licensed source."
+    },
+    "FEMA/Ready.gov": {
+      "policy_url": null,
+      "candidate_policy": "unverified",
+      "redistribution": "PER_DOCUMENT_REVIEW_REQUIRED",
+      "notes": "U.S. federal ownership cannot automatically be assumed for all materials; inspect rights and embedded media."
+    },
+    "NOAA/NWS": {
+      "policy_url": null,
+      "candidate_policy": "unverified",
+      "redistribution": "PER_DOCUMENT_REVIEW_REQUIRED",
+      "notes": "Check page ownership/third-party embeds, attribution and reuse before redistribution."
+    },
+    "Google Maps Help": {
+      "policy_url": "https://support.google.com/",
+      "candidate_policy": "proprietary_help_content",
+      "redistribution": "LINK_ONLY_UNTIL_PERMISSION",
+      "notes": "Do not offline-bundle provider help pages without verifying rights; map downloads have separate terms."
+    }
+  },
+  "notes": [
+    "Authority of a source is not a copyright license. Do not copy full web pages/PDFs blindly.",
+    "Most CDC materials may be public domain in US but exceptions and terms exist; review each artifact and non-US law, attribution, currentness.",
+    "Original English emergency materials require Vietnamese localization and contextual assessment before practical guidance.",
+    "No specific document has yet been approved for redistribution; current 25 knowledge cards are unreviewed AI paraphrases."
+  ]
+}
