@@ -34,3 +34,10 @@
 - [EXP-003 checkpoint SHA256](EXP003_CHECKPOINT.md): private S3 artifact gzip/TAR parsed read-only, adapter model identity and contents confirmed.
 - [Three-way 20-case comparison](../experiments/exp003/HEAD_TO_HEAD_20.md): Qwen base, LoRA V1, LoRA V2; identical baseline outputs on all 20 cases; ordinal means 0.50, 0.25 and 0.75 respectively. **Not blind, not expert certified.**
 - 10/10 fixture unit tests for exporter/comparator passed in local Python; **no real weight merge or Android run claimed**.
+
+## Exported standalone Q4_K_M checkpoint (2026-11-21)
+
+- `lastsignal-v2-q4_k_m.gguf` generated from the actual EXP-003 LoRA V2 + pinned Qwen3-0.6B base; **396,704,608 bytes (~378 MiB)**; SHA256 `29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353`.
+- `llama-cli` opened the Q4_K_M GGUF and exited successfully in the SageMaker export job, **not on Android**. Private S3 archive verified.
+- [Exact manifest](EXP004_CHECKPOINT.md), [job results](../experiments/exp004/RESULTS.md) and [offline runbook](../android/README.md). Keep large weights out of Git; separate Hugging Face model repo only if/when public release is appropriate.
+- Known serious incorrect responses in EXP-003 remain. No real-world emergency/survival reliability claim or independent 48-case benchmark result is established by exporting.
