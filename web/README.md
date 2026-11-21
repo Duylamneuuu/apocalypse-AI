@@ -101,3 +101,9 @@ node web/test_browser_e2e.mjs
 
 - You can point the local bridge to your **separately rights-cleared document pack**, stored outside the source repo, with `LASTSIGNAL_APPROVED_CORPUS_DIR=/path/to/approved-corpus`. The same metadata and checksum gates still apply; this never downloads or grants licensing.
 - Remaining WEB product acceptance: **actual GGUF V2 private transfer/hash, real model inference, real reviewed offline documents and performance measurement**; W1.2/W1.7 remain open. Android remains HOLD.
+
+## Work handoff for real model transfer — M1.3/M1.4/W1.2
+
+Use the [Work-specific private GGUF transfer, hash verification and real localhost inference runbook](../docs/WORK_M1_W1_HANDOFF.md). It includes step-by-step commands and explicitly prohibits sharing S3 access credentials/presigned URLs publicly.
+
+Code added 2026-11-21: [safe EXP-004 verifier](verify_exp004_archive.py), [synthetic-only unit tests](test_verify_exp004_archive.py), [10-question real web smoke recorder](real_model_smoke.py). [CI #44892614980](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44892614980): 47 Python tests and actual Chromium-with-stub E2E PASS. **The private GGUF is still not downloaded or independently executed in this session**; those require authorized Work/local runtime access.

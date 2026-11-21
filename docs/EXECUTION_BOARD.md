@@ -26,10 +26,10 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | --- | --- | --- | --- | --- | --- | --- |
 | **1 (completed)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **DONE — MOCK TESTED** | `web/launch.py`, `web/test_launch.py`, `web/test_launch_process.py`; **7/7 local tests PASS (fake services)**. Real GGUF pending M1.4/W1.2 |
 | **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **IN_PROGRESS / 13 CANDIDATES, 12/12 TOPICS** | `knowledge/sources/candidates_v1.jsonl`: 13 candidates; cardiac arrest first-aid candidate added; **0 offline documents rights-cleared**, first-aid breadth incomplete |
-| **3 (now main blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: file transfer not demonstrated** | Actual GGUF hash, real extracted report |
+| **3 (now main blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: transfer; verifier + Work runbook READY** | [Offline verifier](../web/verify_exp004_archive.py) + [Work runbook](WORK_M1_W1_HANDOFF.md) checked in CI with synthetic archives; actual GGUF hash + export report still pending |
 | **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | TODO | 5+ actual inference outputs and timing |
 | **5 (in progress)** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | **SCHEMA/SEARCH MOCK-TESTED; REAL CORPUS 0** | `knowledge/document_library.py`, `knowledge/approved/README.md`; 35 Python tests + Node mock CI PASS; **0 source-approved offline passages** |
-| **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL CHROMIUM STUB-MODEL E2E PASS; PRODUCT STILL TODO** | 7 real-browser E2E scenarios and screenshot artifact; real model/corpus and web acceptance missing |
+| **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL CHROMIUM STUB-MODEL E2E PASS; PRIVATE GGUF VERIFIER TESTED; PRODUCT STILL TODO** | 7 real-browser E2E scenarios and screenshot artifact; real model/corpus and web acceptance missing |
 | Parallel audit | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | TODO | One rubric + reproducible script/errata |
 | Billing | **G0.1** | EXP-002/003/004 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | BLOCKED (provider lag) | Exact Usage/Credit when posted |
 | **DEFERRED** | **M4/M5** | Android device, Termux performance, APK | WORK / OWNER | **W1.7 + K1.6/K1.7** | **HOLD — DO NOT START** | No Android activities before web/library signoff |
@@ -41,7 +41,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
 | W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real model pending W1.2** |
-| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | BLOCKED M1.4 | Actual model transcript and performance |
+| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **BLOCKED on M1.4; smoke runner READY** | [Work handoff](WORK_M1_W1_HANDOFF.md), [10-question real web runner](../web/real_model_smoke.py); no real output yet |
 | W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **IN_PROGRESS — REAL CHROMIUM WITH STUB MODEL PASS** | [CI run 44889181735](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735) real browser UI screenshots and E2E; **real GGUF not tested** |
 | W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: approved-only auto retrieval, mock verified** | Draft AI cards explicitly separate; live GGUF/real source corpus pending |
 | W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — manual JSON export/clear only** | No durable persistence; privacy and restore tests still TODO |
@@ -66,7 +66,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **M1.1** | Fine-tuned LoRA merged and exported to GGUF | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
 | **M1.2** | AWS real-GGUF llama-cli smoke and 3/3 HF merge probes | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
 | **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | BLOCKED | [Issue #13](https://github.com/Duylamneuuu/apocalypse-AI/issues/13) |
-| **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | TODO | SHA256 from [manifest](../model/EXP004_CHECKPOINT.md) |
+| **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | **TESTED VERIFIER, REAL ARTIFACT PENDING** | SHA256 from [manifest](../model/EXP004_CHECKPOINT.md) |
 | **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | TODO | Log + exact commands |
 | **M1.6** | Fresh-device standalone setup and model import documentation | WORK | TODO | No hardcoded S3 URL/secret |
 | **M2.1** | Review and fix 48-case draft factual labels/sources | CHAT / reviewer | TODO | [V2 cases](../benchmarks/v2/posttraining_48.jsonl) |
