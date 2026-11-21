@@ -1,5 +1,7 @@
 # AWS experiment operating policy — user delegation 2026-11-21
 
+**Research focus:** Qwen3-0.6B independent model first; Android with optional offline reference library in parallel. See `docs/DUAL_TRACK_ARCHITECTURE.md`. Do not spend credit without a measurable hypothesis or just because funding exists. Keep `docs/WORK_HANDOFF.md` updated.
+
 ## Current authorization
 
 The owner authorizes the agent to operate the Apocalypse AI project, including bounded AWS GPU experiments, without seeking per-run permission **while estimated remaining promotional credits are above USD $50**, and asks to be notified about problems. Earlier per-job approval text was superseded on this date.
@@ -29,4 +31,4 @@ Last observed 2026-11-21: 8 grants, $217.91 posted remaining, $217.76 estimated 
 
 ## Temporary product-quality hold (2026-11-21)
 
-EXP-002 on the 100-case benchmark produced clearly dangerous water and electrical advice even after LoRA. **No more fine-tuning, and no public release of raw LLM survival advice**, until the 100-case responses are thoroughly reviewed and a safer evaluation/design is ready. Owner's general AWS spending delegation remains on record, but does not justify arbitrary new GPU use. Read `experiments/exp002/EVALUATION.md`.
+EXP-002 on the 100-case benchmark produced clearly dangerous water and electrical advice even after LoRA. **No unreviewed model release marketed as reliable survival advice.** After documenting failure classes, confirming source-backed data and designing independent evaluation, measured experimental fine-tuning may continue under the user's bounded AWS delegation. Do not claim perfect safety from training or heuristic guard rules. Owner's general AWS spending delegation remains on record, but does not justify arbitrary new GPU use. Read `experiments/exp002/EVALUATION.md`.
