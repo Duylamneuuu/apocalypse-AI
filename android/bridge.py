@@ -10,7 +10,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import os
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 import sys
 import urllib.error
 import urllib.request
@@ -132,7 +132,9 @@ class Handler(BaseHTTPRequestHandler):
                 ),
             })
         elif self.path.startswith("/library/documents/"):
-            document_id = self.path[len("/library/documents/"):]
+            # UI sends encodeURIComponent(document ID), including ':' in stable IDs.
+            # Decode exactly once; DocumentLibrary matches only IDs in the corpus.
+            document_id = unquote(self.path[len("/library/documents/"):])
             document = LIBRARY.get_document(document_id)
             if document is None:
                 self.send_json(404, {"error": "Unknown approved offline document"})
