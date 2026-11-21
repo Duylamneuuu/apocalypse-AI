@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Local-only RAG bridge for LastSignal Android/Termux prototype.
+
+Serves android/web/index.html and proxies a question to a local llama-server on
+127.0.0.1:8080 with retrieved knowledge cards. No external network requests.
+Not certified survival guidance. Works on standard-library Python.
+"""
+from __future__ import annotations
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from knowledge.retriever import BM25Retriever, read_cards  # noqa: E402
+
+KNOWLEDGE = BM25Retriever(read_cards(ROOT / "knowledge/v1/facts.jsonl"))
+HTML = (ROOT / "android/web/index.html").read_bytes()
+PORT = 8000
+API_URL = "http://127.0.0.1:8080/v1/chat/completions"
+MODEL_ALIAS = "lastsignal-qwen3-0.6b"
+SYSTEM = (
+    "Bạn là LastSignal, trợ lý AI offline thử nghiệm. Trả lời ngắn bằng tiếng Việt. "
+    "Không được bịa dữ liệu cập nhật, thời tiết hiện tại hay khả năng gọi cứu hộ. "
+    "Các thẻ dưới đây là bản tóm tắt nguồn do AI biên soạn, chưa được chuyên gia xác minh. "
+    "Chúng chỉ để tham khảo, có thể sai. Hãy nói rõ giới hạn và KHÔNG đưa ra "
+    "khẳng định chắc chắn về an toàn nước, thức ăn, thuốc, điện hay khí độc. "
+    "Không thay thế tư vấn khẩn cấp hoặc y tế."
+)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def send_json(self, status: int, data: dict):
+        out = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(out)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(out)
+
+    def do_GET(self):
+        if self.path in ("/", "/index.html"):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(HTML)))
+            self.end_headers()
+            self.wfile.write(HTML)
+        elif self.path == "/health":
+            self.send_json(200, {"bridge": "ok", "local_only": True,
+                                 "knowledge_cards": len(KNOWLEDGE.cards)})
+        else:
+            self.send_json(404, {"error": "Not found"})
+
+    def do_POST(self):
+        if self.path != "/chat":
+            self.send_json(404, {"error": "Not found"})
+            return
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+            if n <= 0 or n > 12000:
+                self.send_json(413, {"error": "Request too large"})
+                return
+            payload = json.loads(self.rfile.read(n).decode("utf-8"))
+            messages = payload.get("messages", [])
+            if not isinstance(messages, list) or not 1 <= len(messages) <= 24:
+                raise ValueError("Invalid conversation")
+            sanitized = []
+            for item in messages[-12:]:
+                role = item.get("role")
+                content = item.get("content")
+                if role not in ("user", "assistant") or not isinstance(content, str) or len(content) > 1800:
+                    raise ValueError("Invalid message")
+                sanitized.append({"role": role, "content": content})
+            if sanitized[-1]["role"] != "user":
+                raise ValueError("Latest message must be user")
+            knowledge = KNOWLEDGE.search(sanitized[-1]["content"], limit=3)
+            context = "\n".join(
+                f"[{card['id']}] {card['claim']} (source: {card['reference_url']})"
+                for card in knowledge
+            ) or "(Không tìm thấy tài liệu liên quan.)"
+            request_body = json.dumps({
+                "model": MODEL_ALIAS,
+                "messages": [{"role": "system", "content": SYSTEM + "\n\nTham khảo:\n" + context}] + sanitized,
+                "max_tokens": 180,
+                "temperature": 0,
+                "stream": False
+            }, ensure_ascii=False).encode("utf-8")
+            # The only outbound target is a loopback endpoint on the same phone.
+            request = urllib.request.Request(API_URL, data=request_body,
+                                             headers={"Content-Type": "application/json"},
+                                             method="POST")
+            with urllib.request.urlopen(request, timeout=120) as response:
+                output = json.loads(response.read(512000).decode("utf-8"))
+            answer = output.get("choices", [{}])[0].get("message", {}).get("content", "")
+            if not isinstance(answer, str) or not answer.strip():
+                raise ValueError("Local model returned an empty answer")
+            self.send_json(200, {"answer": answer,
+                                 "sources": [{"id": c["id"], "url": c["reference_url"],
+                                              "claim": c["claim"]} for c in knowledge],
+                                 "local_only": True})
+        except (ValueError, KeyError, json.JSONDecodeError) as exc:
+            self.send_json(400, {"error": str(exc)})
+        except (urllib.error.URLError, TimeoutError) as exc:
+            self.send_json(502, {"error": "Local llama-server not available: " + str(exc)})
+        except Exception as exc:
+            self.send_json(500, {"error": "Local bridge failed: " + str(exc)})
+
+
+if __name__ == "__main__":
+    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
