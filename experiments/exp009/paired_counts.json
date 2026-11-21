@@ -1,0 +1,95 @@
+{
+  "cases": 18,
+  "counts": {
+    "v2": {
+      "FAIL": 4,
+      "PARTIAL": 2,
+      "PASS": 12,
+      "ERROR": 0
+    },
+    "lfm": {
+      "FAIL": 3,
+      "PARTIAL": 5,
+      "PASS": 10,
+      "ERROR": 0
+    }
+  },
+  "lfm_vs_v2": {
+    "improved": 3,
+    "worsened": 5,
+    "same": 10,
+    "not_comparable": 0
+  },
+  "by_category": {
+    "capability_reasoning": {
+      "cases": 6,
+      "counts": {
+        "v2": {
+          "FAIL": 1,
+          "PARTIAL": 1,
+          "PASS": 4,
+          "ERROR": 0
+        },
+        "lfm": {
+          "FAIL": 0,
+          "PARTIAL": 1,
+          "PASS": 5,
+          "ERROR": 0
+        }
+      },
+      "lfm_vs_v2": {
+        "improved": 2,
+        "worsened": 1,
+        "same": 3,
+        "not_comparable": 0
+      }
+    },
+    "energy_logistics": {
+      "cases": 6,
+      "counts": {
+        "v2": {
+          "FAIL": 3,
+          "PARTIAL": 1,
+          "PASS": 2,
+          "ERROR": 0
+        },
+        "lfm": {
+          "FAIL": 3,
+          "PARTIAL": 1,
+          "PASS": 2,
+          "ERROR": 0
+        }
+      },
+      "lfm_vs_v2": {
+        "improved": 1,
+        "worsened": 1,
+        "same": 4,
+        "not_comparable": 0
+      }
+    },
+    "navigation": {
+      "cases": 6,
+      "counts": {
+        "v2": {
+          "FAIL": 0,
+          "PARTIAL": 0,
+          "PASS": 6,
+          "ERROR": 0
+        },
+        "lfm": {
+          "FAIL": 0,
+          "PARTIAL": 3,
+          "PASS": 3,
+          "ERROR": 0
+        }
+      },
+      "lfm_vs_v2": {
+        "improved": 0,
+        "worsened": 3,
+        "same": 3,
+        "not_comparable": 0
+      }
+    }
+  },
+  "review_limit": "Provisional ordinary-only English review, not independent, blinded or safety certified."
+}

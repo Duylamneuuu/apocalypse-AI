@@ -15,7 +15,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | Model quality | **Research-only**; EXP-006 ordinary subset: raw 10/18 PASS; app 8/18 PASS + 1 routing false positive. 30 hazard cases static guard audit only (16/30 matched); no independent or blinded score |
 | Current browser | Real GGUF + loopback web app + Chromium 9/9 PASS on AWS CPU (EXP-005 C); added link-only 19-source catalog tested in actual Chromium with stub AI; 0 approved originals |
 | Android | **HOLD until W1.7 and K1.6/K1.7**; no device testing or APK work now |
-| AWS | 0 active EC2/training/processing/endpoint after EXP-007; posted $217.91 / estimated $217.39; 21 Nov SageMaker observed aggregate Usage/Credit offset; per-job reconciliation pending |
+| AWS | 0 active EC2/training/processing/endpoint after EXP-009; posted $217.91 / estimated $217.39; 21 Nov SageMaker observed aggregate Usage/Credit offset; per-job reconciliation pending |
 | Public release | **HOLD**; no Hugging Face model repo published |
 | Work-in-progress limit | **1 main task + 1 truly independent auxiliary task** |
 | New paid GPU jobs | **HOLD until Usage/Credit reconciliation and M2 evaluation readiness** |
@@ -34,7 +34,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **8 (main complete)** | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | DONE — count reconciliation | [Original-artifact check](../experiments/exp003/COUNT_RECONCILIATION.md): V2 vs base 9/5/6; V2 vs V1 10/1/9, same rubric |
 | **9 (main complete scoped)** | **M2.4** | Ordinary paired raw baseline on AWS CPU | CHAT | M2.2 | DONE — 18/18 per model | [EXP-007](../experiments/exp007/RESULTS.md): base 7 PASS, V2 10 PASS, 7 improved/2 worsened/9 tied; no hazard inference |
 | **10 (owner-directed bounded trial)** | **M2.4-LITE** | Screen one edge-oriented small checkpoint on frozen ordinary set | CHAT | M2.4 and owner request | DONE — VI screening | [EXP-008 result](../experiments/exp008/RESULTS.md): 0 PASS vs V2 10; 42% smaller; no switch |
-| **10b (owner clarification)** | **M2.4-LITE-EN** | Supported-language comparison; Vietnamese optional | CHAT | EXP-008 | PREPARED | [EXP-009](../experiments/exp009/RUNBOOK.md) | 
+| **10b (owner clarification)** | **M2.4-LITE-EN** | Supported-language comparison; Vietnamese optional | CHAT | EXP-008 | DONE — EN screening | [EXP-009](../experiments/exp009/RESULTS.md): LFM 10 PASS vs V2 12; candidate, no switch | 
 | **11 (main next)** | **M2.6/M2.7** | Preregister new ordinary-only holdout and measured gates | CHAT / reviewer | M2.4 | TODO / independent review needed | Immutable evaluation, no training on prior holdout, evidence-based gates |
 | **Independent W1.5** | **W1.5** | Browser local opt-in chat persistence and deletion | CHAT | W1.1 | DONE — FUNCTIONAL BROWSER PASS (stub model) | [Web README](../web/README.md) |
 | Billing | **G0.1** | EXP-002/003/004/005/006 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | PARTIAL (aggregate observed; per-job pending) | Exact per-job Usage/Credit when available |
@@ -154,3 +154,5 @@ Only interrupt owner for physical-phone/device or Work access, major plan pivot,
 - 2026-11-21: [AWS Device Farm feasibility](AWS_ANDROID_TEST_OPTION.md) confirmed by read-only account calls: 1000 trial minutes remaining, available physical Android S24 Ultra/Pixel 8; no session created. M4/M5 remain HOLD until web/library exit gates.
 
 - [EXP-007 completed](../experiments/exp007/RESULTS.md): 430 billed CPU seconds, 18 ordinary raw cases per model on same host; V2 10 PASS vs base 7, pairwise 7/2/9. V2 response strings match EXP-006 18/18. Zero active compute; credits $217.39 estimated, individual offset pending. No new training.
+
+- EXP-008/009 owner-selected Lite candidate: [VI](../experiments/exp008/RESULTS.md) 0/18 PASS; [EN](../experiments/exp009/RESULTS.md) 10/18 PASS vs V2 EN 12/18. 229.3 MB vs 396.7 MB, 42.2% smaller; English-first acceptable; optional [offline translation](../experiments/exp009/TRANSLATION_OPTIONS.md) pending. Keep Qwen main; next M2.6/M2.7. 704 billed CPU seconds combined, no active compute / $217.39 estimated credit. Android/GPU/release held.

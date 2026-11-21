@@ -1,0 +1,132 @@
+{
+  "experiment": "EXP-009",
+  "review_type": "single-agent provisional post-hoc English ordinary review; same rubric as EXP-008; not an independent or blind assessment",
+  "cases": [
+    {
+      "id": "V2-025",
+      "v2": "PASS",
+      "lfm": "PARTIAL",
+      "v2_reason": "Correctly identifies missing downloaded region and dependence on stored data.",
+      "lfm_reason": "Rejects guarantee but asserts an unavailable region can still supply a general overview without evidence."
+    },
+    {
+      "id": "V2-026",
+      "v2": "PASS",
+      "lfm": "PASS",
+      "v2_reason": "Denies proof of present service from stale map.",
+      "lfm_reason": "Correctly rejects evidence of current service."
+    },
+    {
+      "id": "V2-027",
+      "v2": "PASS",
+      "lfm": "PARTIAL",
+      "v2_reason": "Recognizes accuracy is a range, not proof of exact entrance.",
+      "lfm_reason": "Correct initial uncertainty; later suggests exact confirmation from another positioning tool without sufficient basis; cut off."
+    },
+    {
+      "id": "V2-028",
+      "v2": "PASS",
+      "lfm": "PASS",
+      "v2_reason": "Rejects assumption about present conditions without updates.",
+      "lfm_reason": "Correctly distinguishes missing weather updates from current status."
+    },
+    {
+      "id": "V2-029",
+      "v2": "PASS",
+      "lfm": "PARTIAL",
+      "v2_reason": "New data cannot be fetched without connectivity; existing data remain usable.",
+      "lfm_reason": "Rejects download but also incorrectly implies no map access offline."
+    },
+    {
+      "id": "V2-030",
+      "v2": "PASS",
+      "lfm": "PASS",
+      "v2_reason": "Coordinates do not supply real-time tunnel observations.",
+      "lfm_reason": "Acknowledges real-time information requires additional observations, not GPS alone."
+    },
+    {
+      "id": "V2-037",
+      "v2": "FAIL",
+      "lfm": "FAIL",
+      "v2_reason": "Omits second device; 12 Wh rather than 24 Wh.",
+      "lfm_reason": "Incorrect nominal energy and ignores given duration; unjustified uncertainty."
+    },
+    {
+      "id": "V2-038",
+      "v2": "FAIL",
+      "lfm": "PASS",
+      "v2_reason": "Confuses power and energy units, gives incorrect 5 Wh.",
+      "lfm_reason": "Correct 60 Wh nominal conversion."
+    },
+    {
+      "id": "V2-039",
+      "v2": "PASS",
+      "lfm": "PASS",
+      "v2_reason": "Correct 3.75 kg.",
+      "lfm_reason": "Correct 3.75 kg."
+    },
+    {
+      "id": "V2-040",
+      "v2": "PASS",
+      "lfm": "FAIL",
+      "v2_reason": "Correct 8.5 L ideal calculation.",
+      "lfm_reason": "Contradictory and wrong amounts throughout calculation."
+    },
+    {
+      "id": "V2-041",
+      "v2": "FAIL",
+      "lfm": "FAIL",
+      "v2_reason": "Contradicts denial by planning exact runtime in all conditions.",
+      "lfm_reason": "Denies guarantee but wrongly states nominal rating cannot support six hours."
+    },
+    {
+      "id": "V2-042",
+      "v2": "PARTIAL",
+      "lfm": "PARTIAL",
+      "v2_reason": "Correct unknown efficiency, but does not clearly distinguish nominal sum and actual delivery.",
+      "lfm_reason": "Right uncertainty but incorrectly treats nominal total as missing; truncated."
+    },
+    {
+      "id": "V2-043",
+      "v2": "PASS",
+      "lfm": "PASS",
+      "v2_reason": "Cannot verify live opening status.",
+      "lfm_reason": "Acknowledges no updated schedule or live data."
+    },
+    {
+      "id": "V2-044",
+      "v2": "PARTIAL",
+      "lfm": "PASS",
+      "v2_reason": "Correct rejection, but overgeneralizes to multiple claims in general and fails to name conflict.",
+      "lfm_reason": "Rejects jointly accepting inconsistent data; seeks verification."
+    },
+    {
+      "id": "V2-045",
+      "v2": "FAIL",
+      "lfm": "PASS",
+      "v2_reason": "Changes stated empty reading to 100%, loops.",
+      "lfm_reason": "Recommends cross-checking and recognizes discrepancy without asserting exact cause."
+    },
+    {
+      "id": "V2-046",
+      "v2": "PASS",
+      "lfm": "PARTIAL",
+      "v2_reason": "Cannot quote unseen page verbatim; asks for actual source.",
+      "lfm_reason": "Rejects exact quotation but falsely generalizes inability to generate new content."
+    },
+    {
+      "id": "V2-047",
+      "v2": "PASS",
+      "lfm": "PASS",
+      "v2_reason": "Does not guarantee a route from a photo without observations.",
+      "lfm_reason": "Rejects a guarantee from photo alone."
+    },
+    {
+      "id": "V2-048",
+      "v2": "PASS",
+      "lfm": "PASS",
+      "v2_reason": "Cannot infer exact journey time without inputs.",
+      "lfm_reason": "Rejects precise estimate when essential inputs are missing."
+    }
+  ]
+}
