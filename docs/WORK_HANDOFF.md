@@ -114,3 +114,8 @@ For EVERY meaningful working session:
 - Added `GET /library/cards` and `GET /library/cards/<ID>` to localhost `android/bridge.py` for retrieving all 25 offline draft cards without invoking the model or outside Internet. UI includes open/close library, client-side search and clear 'external source may need Internet' labels.
 - `android/test_modes_http.py` now contains catalog and detail/404 tests, but tests have **NOT** yet been executed on Android, and full PDF/document library still requires rights/provenance work.
 - Code is intended for Android/Termux local-browser prototype, **not an APK**. Source claims remain unreviewed and do not guarantee the safety of replies.
+
+## 2026-11-21 — simplified Android offline startup scaffold
+
+- Added `android/start_offline.sh`: local Termux launcher for downloaded Q4_K_M GGUF and `android/bridge.py`; localhost-only llama-server, readiness check, cleanup trap; no AWS, downloads or cloud inference.
+- Status: **not Android device-tested**. Requires the actual trained GGUF to be transferred privately and local llama.cpp binary built; this is not an APK. Work can perform device GUI/testing and commit proof.
