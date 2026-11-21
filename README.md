@@ -2,9 +2,15 @@
 
 **Status:** Experimental research — not a certified emergency or survival system.
 
-A small **offline Android AI assistant** for practical hypothetical survival and lost-connectivity questions. This is **not a game, roleplay character, or cloud chatbot**. The aim is to evaluate whether a lightweight language model (about 300–600M parameters), optional offline VI↔EN translation, and locally stored reference materials can produce useful answers without Internet access.
+**Two deliverables, model-first:** (1) an independently downloadable, Vietnamese-oriented **Qwen3-0.6B** fine-tune for offline hypothetical survival/resource questions, with a longer-term open-source release; (2) an offline **Android app** using that model as its primary AI, supplemented by an optional local reference library. The app can explain retrieved sources or answer on its own when appropriate. This is a fun research experiment, **not** a rescue-grade tool or roleplay game.
 
-> **Operating rule:** Do **not** start, restart or provision paid GPU compute (EC2 or SageMaker), endpoints, or other costly cloud resources without explicit per-run approval from the owner. The first SageMaker pilot was started earlier than intended; do not repeat that mistake.
+> **Current operating rule:** Owner authorized bounded autonomous GPU experiments while estimated AWS promotional credit remains above $50; see [AWS operations policy](docs/OPERATIONS.md). This is not a guarantee of zero real-money charges. No always-on endpoints. Suspend new spending on uncovered charges, resource anomalies or insufficient balance.
+
+## Current product structure
+
+- [Dual-track architecture](docs/DUAL_TRACK_ARCHITECTURE.md) — independent 0.6B model + Android app with optional offline library
+- [Model track](model/README.md) and [draft model card](model/MODEL_CARD_DRAFT.md) — future Hugging Face release, not yet published
+- [ChatGPT Work handoff](docs/WORK_HANDOFF.md) — current priorities and agent-to-agent continuity
 
 ## Where to start
 
@@ -35,7 +41,7 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 - At the last resource inspection: no active EC2 instances, no SageMaker endpoints, notebooks or running training jobs in `us-east-1`.
 - Persistent S3 versioned bucket and scoped SageMaker execution role exist. Small storage costs are possible.
 
-**Current priority:** source-review and freeze the 100-question benchmark, then prove offline Android inference before approving another GPU experiment. Existing pilot output reviewed 21 Nov: adapter is valid, three saved answers show partial improvements but quality remains inconclusive. EC2 and SageMaker GPU promotional credit offsets were both confirmed in estimated daily Billing data.
+**Current priority:** model-focused error analysis of EXP-002 and improved Vietnamese 0.6B training data, with the Android runtime and optional offline document library developed in parallel. Existing full 100-question benchmark still needs systematic source-reviewed grading. See [Work handoff](docs/WORK_HANDOFF.md) and [architecture](docs/DUAL_TRACK_ARCHITECTURE.md).
 
 ## Safety and reproducibility
 
@@ -47,4 +53,4 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 This repository is the planning, source and AI handoff home; AWS S3 stores training artifacts.
 ## Safety release blocker
 
-The 2026-11-21 100-case evaluation identified **dangerous responses** from both base and LoRA models regarding floodwater, seawater filtration and other hazards. The raw model **must not be used for real survival decisions**. A deterministic high-risk guard exists only as an unverified prototype. See [EXP-002 evaluation](experiments/exp002/EVALUATION.md). Further training is paused while critical failures are addressed.
+The 2026-11-21 100-case evaluation identified **dangerous responses** from both base and LoRA models regarding floodwater, seawater filtration and other hazards. The raw model **must not be used for real survival decisions**. A deterministic high-risk guard exists only as an unverified prototype. See [EXP-002 evaluation](experiments/exp002/EVALUATION.md). Public deployment as trusted survival advice is blocked; **research, model iteration and bounded experiments may continue** under the documented policy once failure causes, evaluation design and data improvements are clear.

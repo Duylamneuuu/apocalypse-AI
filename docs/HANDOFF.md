@@ -1,5 +1,7 @@
 # AI handoff — read before making changes
 
+**Latest product clarification (2026-11-21):** Read `docs/WORK_HANDOFF.md` and `docs/DUAL_TRACK_ARCHITECTURE.md` first. **The independent 0.6B model is the main output**, with an eventual open-source/Hugging Face model release. The Android app runs it and optionally retrieves reputable offline references. Owner wants model improvement, not a document-only app. Commit meaningful changes and update `docs/WORK_HANDOFF.md` every session so ChatGPT Work can take over.
+
 The owner wants **agent-operated workflows through connected plugins**, with minimal manual SSH/Console work. This is a hobby/research proof of concept, **not a survival roleplay game**.
 
 ## Goal

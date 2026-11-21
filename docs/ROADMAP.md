@@ -1,5 +1,11 @@
 # Roadmap / Experiment gates
 
+## 2026-11-21 — revised priorities: model-first, two deliverables
+
+**A. Independent 0.6B model is the primary research output.** Continue experimental improvement (Vietnamese, planning, factual reliability) with source-backed data, unseen evaluation and bounded GPU runs. **B. Android app is parallel**: model-first chat with optional source-backed local reference lookup, not a document-only app. Keep one GitHub engineering repo for both; plan Hugging Face model repository only for release. See `docs/DUAL_TRACK_ARCHITECTURE.md` and `docs/WORK_HANDOFF.md`.
+
+**Immediate next:** classify all 100 EXP-002 mistakes (35 high-risk cases only preliminarily checked), define focused Qwen3-0.6B training improvements, test with an independent holdout. Release blocker applies to portraying unsafe outputs as trustworthy emergency advice, **not a ban on responsible research**.
+
 ## Phase 0 — Validate before scaling GPU
 
 - [x] EC2 `g4dn.xlarge` smoke test; device NVIDIA detected; terminated.
@@ -21,9 +27,9 @@
 - [x] Run EXP-002: 100-case base vs LoRA comparison, 200/200 outputs, 873 SageMaker billable seconds. Preliminary safety review found **critical unsafe answers**; see `experiments/exp002/EVALUATION.md`.
 - [ ] Manually score all 100 responses and correct source-verified high-risk dataset issues. Do not repeat training until addressed; separate English testing remains TBD.
 - [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
-- [ ] Try Qwen or another smaller 300–360M model, if licensing and runtime permit.
+- [ ] **Optional, later:** compare a smaller 300–360M model only if 0.6B proves too heavy on real Android. Qwen3-0.6B is the default.
 - [ ] Curate training examples with evidence and source attribution.
-- [ ] Run bounded LoRA job, record exact model revision, training args, steps, billable seconds, cost and credit offset.
+- [ ] Run next **hypothesis-driven Qwen3-0.6B LoRA** experiment when data/source review and evaluation plan are ready; record model revision, training args, cost and credit offset.
 - [ ] Analyze failure cases and return on additional GPU spending.
 
 ## Phase 2 — Offline Android prototype
@@ -32,7 +38,7 @@
 - [x] Draft 25 source-linked knowledge cards and stdlib BM25 retriever (`knowledge/v1/`).
 
 - [ ] Merge or adapt LoRA weights; choose GGUF/MNN or runtime supported by target model.
-- [ ] Build bare-minimum Android UI (no remote inference dependency).
+- [ ] Build Android AI-only / auto AI+sources / library-only modes (no remote inference dependency), showing clearly whether a response used sources.
 - [ ] Load local references and cite sources; avoid unaudited high-risk step-by-step guidance.
 - [ ] Test on real Android device: RAM, speed, storage, battery, thermal behavior, offline mode.
 - [ ] Benchmark Vietnamese negation and uncertainty under adversarial inputs.
@@ -52,4 +58,4 @@
 
 ## Product safety gate — 2026-11-21
 
-EXP-002 disclosed dangerous advice about drinking floodwater or seawater filtered through cloth, generator/garage CO and floodwater electricity. **Raw base or LoRA model is NO-GO for a survival-assistance release.** The Android bridge now bypasses LM answers for recognized high-risk prompts, but this rule-based guard is not certified or comprehensive. See [`../experiments/exp002/EVALUATION.md`](../experiments/exp002/EVALUATION.md). No further fine-tuning until a plan to address the benchmark failures is documented.
+EXP-002 disclosed dangerous advice about drinking floodwater or seawater filtered through cloth, generator/garage CO and floodwater electricity. **Raw base or LoRA model is NO-GO for a survival-assistance release.** The Android bridge now bypasses LM answers for recognized high-risk prompts, but this rule-based guard is not certified or comprehensive. See [`../experiments/exp002/EVALUATION.md`](../experiments/exp002/EVALUATION.md). Do not market the model as dependable emergency advice. Controlled training can resume with a documented fix hypothesis, verified examples and unseen validation; keep practical safety warnings and guard development in parallel.
