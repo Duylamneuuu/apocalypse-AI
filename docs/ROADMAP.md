@@ -10,14 +10,15 @@
 - [x] Version the exact training script and dataset snapshot from S3 in this repository (`experiments/exp001/`, `data/prototype-v1/`).
 - [ ] Audit synthetic examples for factual accuracy with authoritative references.
 - [x] Specify 100-question benchmark categories and grading rubric in `docs/BENCHMARK_PLAN.md`.
-- [ ] Author, source-review and freeze the 100 genuinely unseen benchmark questions.
+- [x] Author 100 distinct draft benchmark questions with no exact overlap with 55 training questions (`benchmarks/v1/holdout_100.jsonl`).
+- [ ] Source-review safety-critical expected facts, freeze dataset revision and score all 100 cases (draft is **not yet certified**).
 - [ ] Compare baseline and trained outputs without contaminating evaluation.
 
 **Updated delegation 2026-11-21:** Owner permits autonomous **bounded** GPU experiments while promotional credits remain >$50. Follow `docs/OPERATIONS.md`: check balance/offsets, one GPU job at a time, finite runtime, stop on un-offset costs or anomalies. No always-on paid endpoints.
 
 ## Phase 1 — Controlled research with delegated bounded compute
 
-- [ ] Establish baseline Qwen3-0.6B Vietnamese / English score.
+- [ ] Run EXP-002 Qwen3-0.6B base vs LoRA 100-case comparison and manually grade; job `lastsignal-benchmark100-20261121-a` submitted (2026-11-21). Separate English testing remains TBD.
 - [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
 - [ ] Try Qwen or another smaller 300–360M model, if licensing and runtime permit.
 - [ ] Curate training examples with evidence and source attribution.
@@ -25,6 +26,9 @@
 - [ ] Analyze failure cases and return on additional GPU spending.
 
 ## Phase 2 — Offline Android prototype
+
+- [x] Draft Android localhost chat UI and Termux/llama.cpp proof-of-concept instructions (`android/web/index.html`, `android/README.md`), not yet device-tested.
+- [x] Draft 25 source-linked knowledge cards and stdlib BM25 retriever (`knowledge/v1/`).
 
 - [ ] Merge or adapt LoRA weights; choose GGUF/MNN or runtime supported by target model.
 - [ ] Build bare-minimum Android UI (no remote inference dependency).
