@@ -1,8 +1,8 @@
 # K1.1 — Source coverage and offline redistribution rights (web-first)
 
-**Status (2026-11-21): STARTED AS SOURCE/RIGHTS INVENTORY, NOT A COMPLETE LIBRARY.** The 25 existing \`knowledge/v1/facts.jsonl\` cards are unreviewed AI-written summaries; they are NOT original or independently source-reviewed offline documents.
+**Status (2026-11-21): STARTED AS SOURCE/RIGHTS INVENTORY, NOT A COMPLETE LIBRARY.** The 25 existing `knowledge/v1/facts.jsonl` cards are unreviewed AI-written summaries; they are NOT original or independently source-reviewed offline documents.
 
-The machine-readable [coverage_v1.json](coverage_v1.json) enumerates 12 domains required for LastSignal's first meaningful offline reference pack. Every domain is deliberately \`NOT_READY\` until real original passages, rights, citations and review evidence exist. It does not claim that copyright/source verification has been completed.
+The machine-readable [coverage_v1.json](coverage_v1.json) enumerates 12 domains required for LastSignal's first meaningful offline reference pack. Every domain is deliberately `NOT_READY` until real original passages, rights, citations and review evidence exist. It does not claim that copyright/source verification has been completed.
 
 ## Initial source-rights findings (from publisher policies)
 
@@ -20,7 +20,7 @@ A link to a publisher does **not** certify that individual text is accurate for 
 
 Each approved source should eventually have records with these fields:
 
-\`\`\`json
+```json
 {
   "document_id": "publisher-unique-revision",
   "publisher": "Official organization",
@@ -39,14 +39,14 @@ Each approved source should eventually have records with these fields:
   "topics": ["water"],
   "notes": "Do not store copyrighted content before permission."
 }
-\`\`\`
+```
 
-For every offline passage, store \`document_id\`, \`section_id\`, original page/heading, source revision and SHA256. Retrieval must cite these **actual retained source passages**, not merely arbitrary summary URLs. Human/source review must distinguish verified factual meaning from interpretation or AI paraphrase.
+For every offline passage, store `document_id`, `section_id`, original page/heading, source revision and SHA256. Retrieval must cite these **actual retained source passages**, not merely arbitrary summary URLs. Human/source review must distinguish verified factual meaning from interpretation or AI paraphrase.
 
 ## Work order
 
 1. From each of the 12 domains, identify authoritative current source documents and check license/copyright **for each exact document**. Prefer Vietnam-applicable materials; localize from English responsibly.
-2. Mark status \`CLEARED_FOR_OFFLINE\` **only with exact rights basis and any obligations**; otherwise \`LINK_ONLY\` or \`PENDING\`.
+2. Mark status `CLEARED_FOR_OFFLINE` **only with exact rights basis and any obligations**; otherwise `LINK_ONLY` or `PENDING`.
 3. Download and parse cleared documents/text; do not commit binary assets or entire copyrighted manuals without verified permission.
 4. Review high-risk facts against source sections, preserve original claims and dates, and record coverage gaps.
 5. Implement source/section retrieval and browser library; test absence, wrong citations and outdated materials. Track W1 and K1 in [Execution Board](../../docs/EXECUTION_BOARD.md).
