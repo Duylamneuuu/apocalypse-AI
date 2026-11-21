@@ -84,3 +84,20 @@ Two earlier failed CI attempts detected (and fixed) a pre-existing malformed moc
 - The library UI first opens original approved documents; users may explicitly open the separate **25 unreviewed AI summary cards**. An empty original-documents pane is correct because **0 approved documents/0 approved passages** currently exist.
 - Auto AI mode uses only approved local passage text for model context and returns verified-provenance metadata only when the corpus actually contains appropriate records. It does not treat the legacy AI-summary cards as reviewed references.
 - [CI #44887071958](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44887071958): **35 Python tests PASS** (rights/checksum/index/HTTP/launch/source catalog) and Node mock DOM smoke PASS. These are **synthetic data/mocks**, NOT real verified source content, physical browser screenshots, or actual GGUF inference.
+
+## Actual Chromium browser integration regression (W1.6; 2026-11-21)
+
+- [GitHub Actions run #44889181735](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735) **SUCCESS**, including existing Python unit/HTTP tests and Node stub tests plus a **real headless Chromium run** of the actual localhost Python bridge. [Mock-only screenshot artifact](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735/artifacts/14701477092) was created; this is a browser UI screenshot, not a real AI or approved reference source screenshot.
+- The test uses pinned Playwright 1.56.1 and Ubuntu 24.04 (not `ubuntu-latest` whose Ubuntu 26.04 currently breaks that Playwright version); it runs with **fake HTTP model** and **ephemeral synthetic reviewed-document fixture**. It did **not** download EXP-004 weights or infer from the actual GGUF.
+- Seven browser scenarios passed: (1) chat over real local HTTP, (2) export/delete session, (3) empty approved corpus + 25 separate draft cards, (4) draft browse with model unavailable, (5) synthetic approved document read and accent-insensitive search, (6) auto model call with correct synthetic passage citation, (7) no browser requests outside 127.0.0.1:8000.
+- A real defect was caught and fixed: `/library/documents/<id>` did not decode percent-encoded stable IDs (e.g., `TEST%3ADOC-1`); Python HTTP regression test now protects it.
+- To run locally in a clone (requires Node 22, Python 3.11 and Playwright Chromium download):
+
+```sh
+npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
+npx playwright install chromium
+node web/test_browser_e2e.mjs
+```
+
+- You can point the local bridge to your **separately rights-cleared document pack**, stored outside the source repo, with `LASTSIGNAL_APPROVED_CORPUS_DIR=/path/to/approved-corpus`. The same metadata and checksum gates still apply; this never downloads or grants licensing.
+- Remaining WEB product acceptance: **actual GGUF V2 private transfer/hash, real model inference, real reviewed offline documents and performance measurement**; W1.2/W1.7 remain open. Android remains HOLD.
