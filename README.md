@@ -6,6 +6,11 @@
 
 > **Current operating rule:** Owner authorized bounded autonomous GPU experiments while estimated AWS promotional credit remains above $50; see [AWS operations policy](docs/OPERATIONS.md). This is not a guarantee of zero real-money charges. No always-on endpoints. Suspend new spending on uncovered charges, resource anomalies or insufficient balance.
 
+## Current model checkpoint (research-only)
+
+- [EXP-004 verified LoRA V2 GGUF export](experiments/exp004/RESULTS.md): Qwen3-0.6B V2 adapter merged and quantized to Q4_K_M; **396.7 MB raw GGUF**, successful local llama.cpp smoke within AWS, in **private S3** (not public/Android-tested). [Model checksum and instructions](model/EXP004_CHECKPOINT.md).
+- 48 new, post-training draft evaluation prompts and local model runner: [benchmarks/v2](benchmarks/v2/README.md).
+
 ## Current product structure
 
 - [Dual-track architecture](docs/DUAL_TRACK_ARCHITECTURE.md) — independent 0.6B model + Android app with optional offline library
