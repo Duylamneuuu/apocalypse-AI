@@ -72,3 +72,11 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 - Base model Qwen3-0.6B, LoRA on 116 candidate training pairs, 25 validation; development probe outcomes are mixed, see `experiments/exp003/EVALUATION.md`.
 - AWS inventory: **no active EC2**, no SageMaker endpoints/notebooks; all three listed training jobs Completed. No new compute needs shutdown.
 - Billing 21 Nov Cost Explorer SageMaker Usage/Credit not yet visible as of 05:06 UTC. Credit posted $217.91, estimated $217.76. Historical 20 Nov credits covered previous EC2/SageMaker jobs. This **does not confirm** credit offset of the 21 Nov jobs.
+
+## 2026-11-21 EXP-004 exported research checkpoint
+
+- Training job `lastsignal-gguf-export-20261121-a` — `Completed`, 740 billable seconds, 1x `ml.g4dn.xlarge`; **0 active compute/endpoint** after completion.
+- Standalone V2 GGUF Q4_K_M `lastsignal-v2-q4_k_m.gguf` 396,704,608 bytes, SHA256 `29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353`. Script verified loaded by `llama-cli` in AWS.
+- Private S3 compressed artifact: `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-gguf-export-20261121-a/output/model.tar.gz`, 386,138,089 bytes.
+- S3 Public Access Block: all 4 settings true. Credit posted $217.91, estimated $217.76 (8 grants), as of 05:38 UTC. **SageMaker 21 Nov Usage/Credit rows for EXP-002/003/004 still pending** in Cost Explorer. No blanket zero-charge assurance.
+- Full provenance/limits: `experiments/exp004/RESULTS.md`.
