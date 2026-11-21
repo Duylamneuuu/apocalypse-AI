@@ -1,6 +1,6 @@
 # EXP-002 — 100-question baseline vs LoRA evaluation
 
-**Status:** SUBMITTED — `lastsignal-benchmark100-20261121-a`.
+**Status:** COMPLETED (safety review: NO-GO for use as survival advice) — `lastsignal-benchmark100-20261121-a`.
 
 ## Hypothesis
 
@@ -34,7 +34,8 @@ Owner delegated autonomous bounded experiments on 2026-11-21 while estimated pro
 
 ## Pending
 
-- [ ] Job terminal status and output artifact
-- [ ] Actual score, by category, with high-risk review
+- [x] Job terminal status: Completed, 873 billable seconds; output `eval_100.json` saved, 100 base + 100 LoRA responses.
+- [x] Preliminary high-risk error audit in [`EVALUATION.md`](EVALUATION.md): several critical wrong/unsafe answers; release BLOCKED.
+- [ ] Source/domain-reviewed full 100-case scoring. Preliminary 35 water/food/hazards cases inspected; clearly dangerous errors present.
 - [ ] Billable seconds and Usage/Credit offset after billing arrives
 - [ ] Validate Android inference path; no APK built yet
