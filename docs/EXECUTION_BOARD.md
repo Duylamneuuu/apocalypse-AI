@@ -24,8 +24,8 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 | Order | ID | Action | Owner | Dependency | Status | Done evidence required |
 | --- | --- | --- | --- | --- | --- | --- |
-| **1 (main)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **TODO / CURRENT PRIORITY** | Source, test command/output, no cloud inference |
-| **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **TODO / PARALLEL** | Coverage+rights matrix, statuses and original URLs |
+| **1 (main)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **IN_PROGRESS / SOURCE ONLY** | `web/launch.py`, `web/test_launch.py`; unit/mock and real runtime tests **NOT YET RUN** |
+| **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **IN_PROGRESS / PARTIAL INVENTORY** | `knowledge/sources/coverage_v1.json` + `README.md`; **no individual document cleared yet** |
 | **3 (web blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: file transfer not demonstrated** | Actual GGUF hash, real extracted report |
 | **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | TODO | 5+ actual inference outputs and timing |
 | **5** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | TODO | Actual text files, manifest, provenance and retrieval QA |
@@ -40,14 +40,14 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
-| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **TODO — MAIN** | [Web-first spec](WEB_FIRST_PLAN.md) |
+| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **IN_PROGRESS — SOURCE ONLY** | [Launcher](../web/launch.py), [tests not yet executed](../web/test_launch.py), [spec](WEB_FIRST_PLAN.md) |
 | W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | BLOCKED M1.4 | Actual model transcript and performance |
 | W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | TODO | Browser and accessibility evidence |
 | W1.4 | Three modes with truthful source use | CHAT | TODO | Real model and library integration tests |
 | W1.5 | Local chat history persistence/export/delete | CHAT | TODO | Tested privacy behavior |
 | W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | TODO | Real test run logs |
 | W1.7 | Full web MVP demo acceptance | CHAT / WORK | HOLD until W1.2–W1.6 and K1 integration | Demonstrated usable local app |
-| K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT | **TODO — AUXILIARY** | Versioned registry and rights audit |
+| K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT | **IN_PROGRESS — rights policies checked, docs pending** | [12-domain inventory](../knowledge/sources/coverage_v1.json) + [publisher policy notes](../knowledge/sources/README.md) |
 | K1.2 | Rights-cleared original offline source texts | CHAT / reviewer | TODO | Exact rights, files/checksums |
 | K1.3 | Extract stable source/document/section passages | CHAT | TODO | Parser/metadata tests |
 | K1.4 | Accent-insensitive passage search and document browsing | CHAT | TODO | Retrieval QA |
