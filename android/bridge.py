@@ -100,8 +100,8 @@ class Handler(BaseHTTPRequestHandler):
                 message = (
                     "Thư viện hiện chưa có thẻ phù hợp với câu hỏi này."
                     if not knowledge else
-                    "THẺ KIẾN THỨC OFFLINE (BẢN NHÁP CHƯA THẨM ĐỊNH):\\n\\n"
-                    + "\\n\\n".join(
+                    "THẺ KIẾN THỨC OFFLINE (BẢN NHÁP CHƯA THẨM ĐỊNH):\n\n"
+                    + "\n\n".join(
                         f"{idx}. [{card['id']}] {card['claim']}"
                         for idx, card in enumerate(knowledge, 1)
                     )
