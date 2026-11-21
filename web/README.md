@@ -4,35 +4,35 @@
 
 ## What already exists
 
-The browser UI is the existing \`android/web/index.html\`, served by the existing Python \`android.bridge\` on \`http://127.0.0.1:8000\`. The name \`android\` is historical. On a desktop it is still a web app. It already supports AI-only, AI+local cards and library modes; **the 25 cards are draft AI paraphrases, NOT a complete source-reviewed reference library**.
+The browser UI is the existing `android/web/index.html`, served by the existing Python `android.bridge` on `http://127.0.0.1:8000`. The name `android` is historical. On a desktop it is still a web app. It already supports AI-only, AI+local cards and library modes; **the 25 cards are draft AI paraphrases, NOT a complete source-reviewed reference library**.
 
-\`web/launch.py\` is the desktop-specific startup wrapper, **not another copy of the bridge**. It starts \`llama-server\` locally with the real fine-tuned GGUF and waits for its health endpoint, then launches \`android.bridge\`. No permanent AWS endpoint, account or remote inference. Both ports bind only to 127.0.0.1.
+`web/launch.py` is the desktop-specific startup wrapper, **not another copy of the bridge**. It starts `llama-server` locally with the real fine-tuned GGUF and waits for its health endpoint, then launches `android.bridge`. No permanent AWS endpoint, account or remote inference. Both ports bind only to 127.0.0.1.
 
 ## Requirements
 
 - Python 3.10+ (stdlib only for launcher/bridge).
-- A locally built official \`llama.cpp\` **llama-server** binary suitable for your computer (may be \`llama-server.exe\` on Windows); it is NOT automatically downloaded by this script.
-- The actual **EXP-004 Qwen3-0.6B LoRA V2 GGUF**, transferred legally/privately from \`s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-gguf-export-20261121-a/output/model.tar.gz\`. Extract \`lastsignal-v2-q4_k_m.gguf\`.
-- GGUF SHA256 **\`29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353\`**; expected size 396,704,608 bytes.
+- A locally built official `llama.cpp` **llama-server** binary suitable for your computer (may be `llama-server.exe` on Windows); it is NOT automatically downloaded by this script.
+- The actual **EXP-004 Qwen3-0.6B LoRA V2 GGUF**, transferred legally/privately from `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-gguf-export-20261121-a/output/model.tar.gz`. Extract `lastsignal-v2-q4_k_m.gguf`.
+- GGUF SHA256 **`29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353`**; expected size 396,704,608 bytes.
 - Enough free memory/CPU for Qwen3-0.6B inference. Performance is **not yet measured on desktop**.
 
 ## Run
 
 On Windows (PowerShell) from the repo root, adjust paths:
 
-\`\`\`powershell
+```powershell
 python web/launch.py --model "C:\Models\lastsignal-v2-q4_k_m.gguf" --llama-server "C:\llama.cpp\build\bin\Release\llama-server.exe"
-\`\`\`
+```
 
 On Linux/macOS:
 
-\`\`\`sh
+```sh
 python3 web/launch.py --model "$HOME/models/lastsignal-v2-q4_k_m.gguf" --llama-server "$HOME/llama.cpp/build/bin/llama-server"
-\`\`\`
+```
 
-Then open **http://127.0.0.1:8000/** in the browser **on the same computer**. Startup verifies the GGUF checksum, checks that local ports 8000 and 8080 are free, launches both local services and stops both on Ctrl+C. Local logs are written under \`~/.lastsignal/logs\`. Do not commit logs if they contain private conversations.
+Then open **http://127.0.0.1:8000/** in the browser **on the same computer**. Startup verifies the GGUF checksum, checks that local ports 8000 and 8080 are free, launches both local services and stops both on Ctrl+C. Local logs are written under `~/.lastsignal/logs`. Do not commit logs if they contain private conversations.
 
-For a later model version, explicitly override \`--expected-sha256\` with the new independently verified hash. This must never be an excuse to skip artifact integrity checks.
+For a later model version, explicitly override `--expected-sha256` with the new independently verified hash. This must never be an excuse to skip artifact integrity checks.
 
 ## Acceptance status
 
@@ -62,3 +62,11 @@ python -m unittest web.test_launch web.test_launch_process -v
 ```
 
 The process-integration test starts a **fake** localhost model service on port 18080 and a fake Python bridge on 18000, verifies both HTTP health checks, sends SIGINT to the launcher, and verifies both ports become reusable. Tests **do not** use the real EXP-004 GGUF, original Python bridge, Android, AWS or outside networking. The test revealed and fixed a restart regression: `is_port_free` now uses `SO_REUSEADDR` to avoid reporting recently closed HTTP sockets in `TIME_WAIT` as active listeners. On Windows this POSIX-only integration case is skipped; the six pure-Python tests remain applicable.
+
+## W1.3 desktop UX/source-only patch — 2026-11-21
+
+- Existing `android/web/index.html` (shared browser UI) now uses a centered desktop-friendly chat layout, with localhost model readiness display, a **clear current session** action, **JSON export to a local file**, and Ctrl+Enter keyboard submit. No external LLM calls or server-side conversation storage were introduced.
+- The bridge has a new `GET /model/status` endpoint. It consults **only** `http://127.0.0.1:8080/health` with a 2-second timeout; returns `model_ready: false` if no local model responds. It does not trigger inference or AWS usage.
+- **Mock smoke executed** against the exact revised inline JavaScript in an isolated JavaScript VM: script syntax parsed; simulated model-status, chat reply, JSON export and clear all passed; observed only relative local API paths. This is NOT a full Chromium/desktop integration or actual GGUF test.
+- Two Python HTTP regression cases for ready/unavailable local model status were **added** to `android/test_modes_http.py`. They still need real CPython test execution before a PASS claim. Node smoke runner: `node web/test_client_dom.mjs` (new file, to be rerun on a local checkout).
+- Privacy: JSON export is a **user-initiated file download**. No automatic persistent conversation history yet; W1.5 remains open.
