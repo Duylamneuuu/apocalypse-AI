@@ -42,10 +42,10 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | --- | --- | --- | --- | --- |
 | W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real model pending W1.2** |
 | W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | BLOCKED M1.4 | Actual model transcript and performance |
-| W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **IN_PROGRESS — JS mock smoke PASS** | Desktop CSS, model status, clear/export, Ctrl+Enter; [mock VM](../web/test_client_dom.mjs) added, **real browser not yet tested** |
+| W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **IN_PROGRESS — CI MOCK TEST PASS** | Desktop CSS, readiness, clear/export, Ctrl+Enter; [CI run 44885954004](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44885954004) (20 Python tests + Node smoke PASS); **real GUI/model not tested** |
 | W1.4 | Three modes with truthful source use | CHAT | TODO | Real model and library integration tests |
 | W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — manual JSON export/clear only** | No durable persistence; privacy and restore tests still TODO |
-| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **IN_PROGRESS — 2 HTTP tests authored, JS mock passed** | Model-ready/unavailable tests in `android/test_modes_http.py` **NOT executed**; need real browser/HTTP run |
+| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **IN_PROGRESS — CI HTTP & NODE PASS** | [CI run 44885954004](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44885954004): Python 20/20, Node DOM smoke PASS; **real browser/GGUF acceptance remains TODO** |
 | W1.7 | Full web MVP demo acceptance | CHAT / WORK | HOLD until W1.2–W1.6 and K1 integration | Demonstrated usable local app |
 | K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT | **IN_PROGRESS — 13 candidates across 12/12 topics, not licensed yet** | [12-domain inventory](../knowledge/sources/coverage_v1.json), [13 candidates](../knowledge/sources/candidates_v1.jsonl), validator previously 5/5 PASS; newly added candidate only structurally checked |
 | K1.2 | Rights-cleared original offline source texts | CHAT / reviewer | TODO | Exact rights, files/checksums |
