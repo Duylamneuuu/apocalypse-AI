@@ -18,6 +18,12 @@ from android import bridge
 class FakeKnowledge:
     def __init__(self):
         self.queries = []
+        self.cards = [{
+            "id": "DEMO1", "category": "demo",
+            "claim": "Thẻ tài liệu thử nghiệm.",
+            "reference_url": "https://example.org/reference",
+            "status": "agent_paraphrase_needs_review",
+        }]
 
     def search(self, query, limit=3):
         self.queries.append((query, limit))
@@ -66,6 +72,36 @@ class ModeHttpTests(unittest.TestCase):
         data = json.loads(response.read().decode("utf-8"))
         connection.close()
         return status, data
+
+    def read_get(self, path):
+        connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        connection.request("GET", path)
+        response = connection.getresponse()
+        status = response.status
+        payload = json.loads(response.read().decode("utf-8"))
+        connection.close()
+        return status, payload
+
+    def test_offline_library_catalog_without_model(self):
+        knowledge = FakeKnowledge()
+        with patch.object(bridge, "KNOWLEDGE", knowledge), \
+             patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("Must not use Internet/LLM")):
+            code, payload = self.read_get("/library/cards")
+        self.assertEqual(code, 200)
+        self.assertTrue(payload["local_only"])
+        self.assertTrue(payload["library_only"])
+        self.assertEqual(payload["count"], 1)
+        self.assertEqual(payload["cards"][0]["id"], "DEMO1")
+
+    def test_offline_library_card_detail(self):
+        with patch.object(bridge, "KNOWLEDGE", FakeKnowledge()):
+            code, payload = self.read_get("/library/cards/DEMO1")
+            missing, error = self.read_get("/library/cards/../../etc/passwd")
+        self.assertEqual(code, 200)
+        self.assertEqual(payload["card"]["claim"], "Thẻ tài liệu thử nghiệm.")
+        self.assertEqual(missing, 404)
+        self.assertIn("Unknown", error["error"])
 
     def test_library_never_invokes_model(self):
         knowledge = FakeKnowledge()
