@@ -6,9 +6,9 @@ Read `README.md`, `docs/HANDOFF.md`, `docs/STATE.md`, `docs/ROADMAP.md` and `doc
 
 The owner wants to delegate implementation, AWS administration and debugging to connected tools as much as possible. This is a hobby experiment: a compact offline **Android survival-scenario question-answering assistant**, not a game or roleplay bot.
 
-## Stop condition: do not start paid AWS resources
+## Delegated AWS compute authorization — updated 2026-11-21
 
-**Do not start any paid GPU, SageMaker training job, model endpoint, notebook, EC2 instance, scheduled paid service or new paid workload without explicit user approval for that particular run.** A previous training job was run prematurely. Billing credits do not make spending risk zero.
+**The owner has explicitly delegated autonomy for bounded experiments while AWS estimated promotional credit remains above $50**, superseding the earlier per-run approval rule. This does not guarantee that credits offset every charge. Read `docs/OPERATIONS.md` before new resource creation. Check current credits, current services and EC2/SageMaker billing; allow only one GPU job at a time; cap each initial new GPU job to at most 3600 training seconds and roughly $2 compute until more empirical evidence is collected. Avoid persistent endpoints/notebooks and clean up every run. Immediately pause *new* jobs and alert the owner if estimated remaining credits <=$50, if a GPU charge appears without credit offset after billing updates, or if unusual cost/resource behavior is detected. Do not auto-spend the $167 headroom as a target.
 
 Read-only AWS checks, source edits and analysis may proceed when relevant and authorized. Distinguish ongoing minor S3 storage charges from GPU usage. Do not configure GitHub Actions to automatically run cloud training.
 
