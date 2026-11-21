@@ -62,3 +62,7 @@ These positive changes do **not** cancel critical unsafe advice.
 5. Run real Android inference/latency tests when available; use model for lower-risk planning and arithmetic only while experimental.
 
 **Release gate: BLOCKED.** Infrastructure evaluation is PASS, but factual safety of model is FAIL.
+
+## Addendum — all 100 outputs preserved and provisionally reviewed
+
+On 2026-11-21 the full original `eval_100.json` (100 base + 100 LoRA answers) was copied read-only from S3 into this repo. The full preliminary 100-case text triage is at [`FULL_REVIEW.md`](FULL_REVIEW.md), with machine-readable ratings at [`triage_100_provisional.json`](triage_100_provisional.json). **These are tentative human-readable AI assessments, not expert-reviewed benchmark accuracy.** The first LoRA does not demonstrate general correctness gains; it scores 1.08 versus 1.13 base on this preliminary rubric. No new inference was run to create the review.
