@@ -24,9 +24,9 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 | Order | ID | Action | Owner | Dependency | Status | Done evidence required |
 | --- | --- | --- | --- | --- | --- | --- |
-| **1 (main)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **IN_PROGRESS / SOURCE ONLY** | `web/launch.py`, `web/test_launch.py`; unit/mock and real runtime tests **NOT YET RUN** |
+| **1 (completed)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **DONE — MOCK TESTED** | `web/launch.py`, `web/test_launch.py`, `web/test_launch_process.py`; **7/7 local tests PASS (fake services)**. Real GGUF pending M1.4/W1.2 |
 | **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **IN_PROGRESS / PARTIAL INVENTORY** | `knowledge/sources/coverage_v1.json` + `README.md`; **no individual document cleared yet** |
-| **3 (web blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: file transfer not demonstrated** | Actual GGUF hash, real extracted report |
+| **3 (now main blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: file transfer not demonstrated** | Actual GGUF hash, real extracted report |
 | **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | TODO | 5+ actual inference outputs and timing |
 | **5** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | TODO | Actual text files, manifest, provenance and retrieval QA |
 | **6** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | TODO | Recorded functional desktop test and source/gap review |
@@ -40,7 +40,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
-| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **IN_PROGRESS — SOURCE ONLY** | [Launcher](../web/launch.py), [tests not yet executed](../web/test_launch.py), [spec](WEB_FIRST_PLAN.md) |
+| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real model pending W1.2** |
 | W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | BLOCKED M1.4 | Actual model transcript and performance |
 | W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | TODO | Browser and accessibility evidence |
 | W1.4 | Three modes with truthful source use | CHAT | TODO | Real model and library integration tests |
