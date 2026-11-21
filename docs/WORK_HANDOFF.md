@@ -210,3 +210,10 @@ For EVERY meaningful working session:
 - **WORK HANDOFF:** `docs/WORK_M1_W1_HANDOFF.md` details authorized private S3 transfer, independent verification commands, pinned llama.cpp build, local web launch, evidence and safety rules. Work should do M1.3→M1.4→W1.2 **now** if its Cloud Browser/Computer is authorized to access S3 and local binaries. Do not ask the user to send raw AWS credentials.
 - [CI run #44892614980](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44892614980): **SUCCESS**, 47 Python tests + Node DOM smoke + real Chromium fake-model E2E PASS. Validates source/fixtures, not actual LoRA GGUF or published reference pack.
 - No AWS training/GPU job started; Android and new model fine-tuning stay on HOLD; 0 approved real reference passages still. Next live task remains M1.3 authorized transfer/verification through Work.
+
+## 2026-11-21 — M1.3/M1.4/W1.2 real Work attempt — BLOCKED
+
+- [Actual Work attempt evidence](WORK_LOCAL_ATTEMPT_2026-11-21.md): AWS Core HeadObject succeeded for exact EXP-004 archive (**386,138,089 bytes**); direct Work S3/GitHub DNS lookups both exit 2; Cloud Browser S3 Console HTTP 403 (“Site Unavailable”). No actual bytes downloaded. This does not establish IAM GetObject denial.
+- Work Linux x86_64 had Python/Chromium, 9 logical CPUs, ~9.7 GiB RAM, ~18 GiB free. AWS CLI, cmake, llama-server, boto3 and llama_cpp absent. No new GPU or cloud resource was created; Billing not rechecked.
+- **M1.3 BLOCKED; M1.4 and W1.2 NOT RUN.** No independent GGUF hash, export-report inspection, real model output, latency, or real browser inference screenshot. Existing fake-model evidence is not substituted.
+- **Next:** arrange private archive delivery to an authorized runtime and a trusted pinned/compatible llama-server; resume [M1.3 → M1.4 → W1.2](WORK_M1_W1_HANDOFF.md) with the verifier and actual 10-case runner. Android/training/public release remain HOLD; no model weights or credentials committed.

@@ -2,6 +2,10 @@
 
 **Latest scope:** 2026-11-21. **Owner specifically requests web app and complete offline docs before Android.** Keep Qwen3-0.6B; no V3 training, no new GPU, no public S3 link. Read [MASTER PLAN](MASTER_PLAN.md), [WEB-FIRST PLAN](WEB_FIRST_PLAN.md) and [EXECUTION BOARD](EXECUTION_BOARD.md) first.
 
+## Latest Work attempt (2026-11-21)
+
+**BLOCKED:** [observed access/runtime evidence](WORK_LOCAL_ATTEMPT_2026-11-21.md). S3 HeadObject succeeded, but the Work shell cannot resolve the exact S3 endpoint or github.com, and the Work Cloud Browser returned HTTP 403 “Site Unavailable” for the S3 Console. No archive was received. AWS CLI, cmake and llama-server are absent in this runtime. The original procedure below is still valid in an authorized runtime with actual file access and a compatible llama-server. M1.4/W1.2 were not executed; the expected manifest hash is not independently verified.
+
 ## Why Work is appropriate NOW
 
 Chat/GitHub connectors have independently confirmed the private S3 artifact exists, and the real Chromium browser app/bridge integration passed seven scenarios **with a fake model**. The Chat container cannot download S3/GitHub assets over DNS. Work can use its connected/cloud computer and browser to navigate the authorized AWS S3 Console, download the archive and actually execute the Q4 GGUF on localhost **if** account/session/runtime access is available. That is the outstanding task; do not repeat the already-passed fake-model tests as proof of true AI inference.
