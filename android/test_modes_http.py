@@ -181,6 +181,7 @@ class ModeHttpTests(unittest.TestCase):
         self.assertFalse(data["retrieval_used"])
         request_body = json.loads(model.call_args.args[0].data)
         self.assertEqual(request_body["chat_template_kwargs"], {"enable_thinking": False})
+        self.assertIn("không cần tài liệu để làm phép tính", request_body["messages"][0]["content"])
 
     def test_guard_source_is_distinct_and_bypasses_model(self):
         with patch.object(bridge.urllib.request, "urlopen",

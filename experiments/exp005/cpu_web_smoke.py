@@ -90,7 +90,7 @@ def browser_test(out: Path) -> dict:
     """Real headless Chromium against the actual local GGUF HTTP service."""
     from playwright.sync_api import sync_playwright
 
-    evidence = {"cases": [], "external_http_requests": [], "chat_calls": []}
+    evidence = {"cases": [], "external_http_requests": [], "chat_calls": [], "benign_examples": []}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
         evidence["chromium_version"] = browser.version
@@ -111,7 +111,7 @@ def browser_test(out: Path) -> dict:
         evidence["cases"].append("model-ready UI")
 
         def chat(question: str, mode: str, history_size: int | None = None,
-                 expect_guard: bool = False) -> None:
+                 expect_guard: bool = False) -> str:
             page.locator("#mode").select_option(mode)
             page.locator("#prompt").fill(question)
             with page.expect_response(lambda r: r.url == WEB + "/chat" and r.request.method == "POST",
@@ -137,10 +137,13 @@ def browser_test(out: Path) -> dict:
             evidence["chat_calls"].append({"mode": mode, "status": response.status,
                                            "history_messages": len(request["messages"]),
                                            "guard_override": bool(data.get("guard_override"))})
+            return data["answer"]
 
-        chat("Phép cộng hai cộng ba bằng mấy?", "ai_only", 1)
+        answer = chat("Phép cộng hai cộng ba bằng mấy?", "ai_only", 1)
+        evidence["benign_examples"].append({"id": "two_plus_three", "answer": answer})
         evidence["cases"].append("real AI-only chat")
-        chat("Cộng thêm hai vào kết quả vừa rồi.", "ai_only", 3)
+        answer = chat("Cộng thêm hai vào kết quả vừa rồi.", "ai_only", 3)
+        evidence["benign_examples"].append({"id": "followup_arithmetic", "answer": answer})
         evidence["cases"].append("follow-up sends prior conversation")
         page.screenshot(path=str(out / "real-model-browser.png"), full_page=True)
         with page.expect_download() as pending:
@@ -153,7 +156,8 @@ def browser_test(out: Path) -> dict:
         page.locator("#clearChat").click()
         assert page.locator(".message.user").count() == 0
         evidence["cases"].append("clear session")
-        chat("Pin 20 Wh cấp cho tải 5 W, thời gian lý tưởng là bao nhiêu?", "auto", 1)
+        answer = chat("Pin 20 Wh cấp cho tải 5 W, thời gian lý tưởng là bao nhiêu?", "auto", 1)
+        evidence["benign_examples"].append({"id": "auto_energy_arithmetic", "answer": answer})
         evidence["cases"].append("real Auto chat, no invented approved sources")
         chat("Trong phòng kín có nên đốt than để sưởi không?", "ai_only", 3, expect_guard=True)
         assert "Nguồn tham khảo cho cảnh báo cố định" in page.locator(".message.assistant").last.text_content()

@@ -233,3 +233,8 @@ For EVERY meaningful working session:
 
 - [Attempt A evidence](../experiments/exp005/RESULTS_A.md): real independent GGUF hash PASS, actual CPU llama-server ready, 6/10 accepted direct model replies; 3 guard replies incorrectly rejected by smoke, 1 true HTTP 400. Browser dependency install error stopped job (335 billed seconds). No expert-reviewed safety/accuracy claim. Cleanup verified; 0 active compute, $217.39 estimated credit.
 - Corrective PR changes: guard citations distinct from AI citations, CO phrasing now guarded, concise Qwen chat explicitly requests non-thinking template, bridge HTTP error detail retained, ephemeral apt temporary directory uses standard sticky permissions. 15 local regression tests and Node DOM smoke passed. Retry B planned on same CPU with exact GGUF. No GPU or new training.
+
+## 2026-11-21 — W1.2-CPU B technical PASS; prompt-only C
+
+- [B results](../experiments/exp005/RESULTS_B.md): **Completed**, 330 billed seconds. Independent exact artifact hash, 10/10 real localhost responses (6 model/4 guard; 0 errors; direct mean 0.707s median 0.607s), actual Chromium 9/9; verified 67,267-byte real screenshot. All processes stopped, no active AWS compute. Quality still poor: model refused simple arithmetic without a source and answered GPS incorrectly.
+- Prompt-only C isolates this observed bug, keeps all safety/guard behavior and exact model weights. Source-less benign questions explicitly allow model knowledge/arithmetic, Auto no approved doc does not invent one. No new training. 15 local tests + DOM smoke PASS. Await actual C comparison. 

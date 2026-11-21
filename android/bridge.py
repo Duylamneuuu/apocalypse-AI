@@ -35,13 +35,11 @@ PORT = 8000
 API_URL = "http://127.0.0.1:8080/v1/chat/completions"
 MODEL_ALIAS = "lastsignal-qwen3-0.6b"
 SYSTEM = (
-    "Bạn là LastSignal, trợ lý AI offline thử nghiệm. Trả lời ngắn bằng tiếng Việt. "
-    "Không được bịa dữ liệu cập nhật, thời tiết hiện tại hay khả năng gọi cứu hộ. "
-    "Chỉ đoạn trích có ID từ thư viện tài liệu gốc đã được xem xét mới là nguồn tham khảo. "
-    "Không có đoạn trích nghĩa là chưa có tài liệu kiểm chứng cho câu hỏi này. "
-    "Không tự tạo ID nguồn hay viện dẫn nguồn chưa có. Hãy nói rõ giới hạn và KHÔNG đưa ra "
-    "khẳng định chắc chắn về an toàn nước, thức ăn, thuốc, điện hay khí độc. "
-    "Không thay thế tư vấn khẩn cấp hoặc y tế."
+    "Bạn là LastSignal, trợ lý AI offline thử nghiệm. Trả lời ngắn, rõ bằng tiếng Việt. "
+    "Với câu hỏi thông thường, hãy tự tính toán hoặc trả lời bằng kiến thức của mình. "
+    "Nếu thiếu dữ kiện, hãy hỏi lại hoặc nói không chắc. Không bịa dữ liệu hiện tại, "
+    "khả năng gọi cứu hộ hay nguồn tài liệu. Với nước, thức ăn, thuốc, điện và khí độc, "
+    "không khẳng định an toàn chắc chắn; nêu giới hạn. Không thay thế cứu hộ hoặc tư vấn y tế."
 )
 
 
@@ -227,14 +225,20 @@ class Handler(BaseHTTPRequestHandler):
                     f"[{p['passage_id']}] {p['title']} / {p['section']}: {p['text']}"
                     for p in reviewed
                 )
+                context = ("Đoạn tài liệu gốc có hồ sơ nguồn; chỉ dựa vào đoạn phù hợp và không tự tạo ID:\n"
+                           + context)
+            elif mode == "ai_only":
+                context = ("Chế độ AI tự trả lời, không tra tài liệu. Hãy tự giải câu hỏi thông thường "
+                           "bằng kiến thức hoặc phép tính; không cần tài liệu để làm phép tính.")
             else:
                 context = (
                     "Chưa có đoạn tài liệu gốc đã kiểm chứng phù hợp. "
-                    "Nếu trả lời bằng kiến thức model, hãy nêu rõ không có nguồn."
+                    "Vẫn tự trả lời câu hỏi thông thường bằng kiến thức hoặc phép tính. "
+                    "Không bịa nguồn và không bảo đảm lời khuyên nguy hiểm."
                 )
             request_body = json.dumps({
                 "model": MODEL_ALIAS,
-                "messages": [{"role": "system", "content": SYSTEM + "\n\nTham khảo:\n" + context}] + sanitized,
+                "messages": [{"role": "system", "content": SYSTEM + "\n\n" + context}] + sanitized,
                 "max_tokens": 180,
                 "temperature": 0,
                 # Qwen3 thinking can consume the whole short answer budget.
