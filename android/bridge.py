@@ -214,11 +214,16 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(200, {**guarded, "local_only": True,
                                      "mode": mode, "guard_override": True})
                 return
-            context = "\n".join(
-                f"[{p['passage_id']}] {p['title']} / {p['section']}: {p['text']}"
-                for p in reviewed
-            ) or "(Chưa có đoạn tài liệu gốc đã kiểm chứng phù hợp. "
-                  "Nếu trả lời bằng kiến thức model, hãy nêu rõ không có nguồn.)"
+            if reviewed:
+                context = "\n".join(
+                    f"[{p['passage_id']}] {p['title']} / {p['section']}: {p['text']}"
+                    for p in reviewed
+                )
+            else:
+                context = (
+                    "Chưa có đoạn tài liệu gốc đã kiểm chứng phù hợp. "
+                    "Nếu trả lời bằng kiến thức model, hãy nêu rõ không có nguồn."
+                )
             request_body = json.dumps({
                 "model": MODEL_ALIAS,
                 "messages": [{"role": "system", "content": SYSTEM + "\n\nTham khảo:\n" + context}] + sanitized,
