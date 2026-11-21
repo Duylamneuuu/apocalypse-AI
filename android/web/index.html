@@ -73,6 +73,7 @@ footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
   <div class="library-controls">
     <button type="button" id="showApproved">Tài liệu gốc đã duyệt</button>
     <button type="button" id="showDraft">Thẻ AI bản nháp</button>
+    <button type="button" id="showCatalog">Danh mục nguồn</button>
     <button type="button" id="closeLibrary">Đóng</button>
   </div>
   <div class="library-controls">
@@ -105,6 +106,7 @@ const libraryPanel = document.getElementById("libraryPanel");
 const librarySearch = document.getElementById("librarySearch");
 const showApproved = document.getElementById("showApproved");
 const showDraft = document.getElementById("showDraft");
+const showCatalog = document.getElementById("showCatalog");
 const libraryMeta = document.getElementById("libraryMeta");
 const libraryItems = document.getElementById("libraryItems");
 const chatFooter = document.getElementById("chatFooter");
@@ -112,6 +114,7 @@ const clearChat = document.getElementById("clearChat");
 const exportChat = document.getElementById("exportChat");
 const modelStatus = document.getElementById("modelStatus");
 let offlineCards = [];
+let linkCatalog = [];
 let libraryView = "approved";
 let searchSerial = 0;
 
@@ -168,7 +171,7 @@ window.addEventListener("focus", refreshModelStatus);
 refreshModelStatus();
 
 function normalizeLibrary(text) {
-  return String(text).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase();
+  return String(text).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 }
 function renderDraftLibrary() {
   const search = normalizeLibrary(librarySearch.value.trim());
@@ -303,6 +306,50 @@ async function showDraftLibrary() {
     libraryMeta.textContent = "Không đọc được thẻ AI bản nháp: " + error.message;
   }
 }
+function renderLinkCatalog() {
+  const query = normalizeLibrary(librarySearch.value.trim());
+  const selected = linkCatalog.filter(item => normalizeLibrary([
+    item.id, item.title, item.publisher, item.topic_title_vi].join(" ")).includes(query));
+  libraryMeta.textContent = selected.length + " / " + linkCatalog.length +
+    " nguồn ứng viên · Chỉ danh mục liên kết, chưa duyệt nội dung gốc; mở trang cần mạng";
+  libraryItems.replaceChildren();
+  for (const item of selected) {
+    const article = document.createElement("article");
+    article.className = "library-card";
+    const title = document.createElement("small");
+    title.textContent = item.topic_title_vi + " · " + item.publisher;
+    const name = document.createElement("p");
+    name.textContent = item.title;
+    const evidence = document.createElement("small");
+    evidence.textContent = item.access_evidence === "DIRECT_OPEN" ? "Đã mở trang gốc" :
+      item.access_evidence === "INDEX_ONLY_DIRECT_403" ? "Có trong chỉ mục; mở trực tiếp bị chặn" : "Mở trực tiếp bị chặn";
+    evidence.textContent += " · Chưa duyệt quyền lưu offline và nội dung";
+    article.append(title, name, evidence);
+    addLibrarySourceLink(article, item.source_url, "Trang nguồn (cần Internet)");
+    libraryItems.appendChild(article);
+  }
+}
+async function showLinkCatalog() {
+  libraryView = "catalog";
+  const ticket = ++searchSerial;
+  librarySearch.value = "";
+  librarySearch.placeholder = "Tìm tên nguồn, tổ chức hoặc chủ đề...";
+  libraryMeta.textContent = "Đang đọc danh mục nguồn lưu cục bộ...";
+  try {
+    const response = await fetch("/library/source-catalog", {cache:"no-store"});
+    if (!response.ok) throw Error("HTTP " + response.status);
+    const data = await response.json();
+    if (ticket !== searchSerial || libraryView !== "catalog") return;
+    if (data.local_only !== true || data.approved_originals !== false ||
+        data.source_type !== "link_only_metadata" || !Array.isArray(data.sources))
+      throw Error("Danh mục nguồn không hợp lệ");
+    linkCatalog = data.sources;
+    renderLinkCatalog();
+  } catch (error) {
+    if (ticket === searchSerial && libraryView === "catalog")
+      libraryMeta.textContent = "Không đọc được danh mục nguồn: " + error.message;
+  }
+}
 function showApprovedLibrary() {
   libraryView = "approved";
   librarySearch.value = "";
@@ -318,6 +365,7 @@ browseButton.addEventListener("click", () => {
 });
 showApproved.addEventListener("click", showApprovedLibrary);
 showDraft.addEventListener("click", showDraftLibrary);
+showCatalog.addEventListener("click", showLinkCatalog);
 closeLibraryButton.addEventListener("click", () => {
   libraryPanel.hidden = true;
   messages.hidden = false;
@@ -325,6 +373,7 @@ closeLibraryButton.addEventListener("click", () => {
 });
 librarySearch.addEventListener("input", () => {
   if (libraryView === "draft") renderDraftLibrary();
+  else if (libraryView === "catalog") renderLinkCatalog();
   else renderApprovedLibrary();
 });
 

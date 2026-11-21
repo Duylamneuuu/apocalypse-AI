@@ -30,6 +30,42 @@ APPROVED_DIR = Path(
     os.environ.get("LASTSIGNAL_APPROVED_CORPUS_DIR", str(ROOT / "knowledge/approved"))
 ).expanduser()
 LIBRARY = DocumentLibrary.load(APPROVED_DIR)
+
+
+def read_link_catalog(path: Path) -> list[dict]:
+    """Metadata only. Candidate links never become model context or originals."""
+    if not path.is_file():
+        return []
+    rows = []
+    seen = set()
+    fields = {"id", "topic", "topic_title_vi", "publisher", "title", "source_url",
+              "publisher_policy_url", "observed_page_date", "checked_on", "access_evidence",
+              "rights_basis", "rights_review", "permissible_offline_copy", "source_fact_review"}
+    hosts = {"www.cdc.gov", "www.weather.gov", "www.gps.gov", "www.ready.gov",
+             "support.google.com", "www.redcross.org"}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        if set(item) != fields or item["id"] in seen:
+            raise ValueError("Invalid/duplicate link catalog metadata")
+        if (item["rights_review"] != "LINK_ONLY_PENDING_REVIEW" or
+                item["permissible_offline_copy"] is not False or
+                item["source_fact_review"] != "NOT_INDEPENDENTLY_REVIEWED" or
+                item["access_evidence"] not in {"DIRECT_OPEN", "DIRECT_403", "INDEX_ONLY_DIRECT_403"}):
+            raise ValueError("Link candidates may not claim approval")
+        for key in ("source_url", "publisher_policy_url"):
+            if item[key] is None and key == "publisher_policy_url":
+                continue
+            parsed = urlsplit(item[key])
+            if parsed.scheme != "https" or parsed.hostname not in hosts or parsed.username or parsed.password:
+                raise ValueError("Invalid official catalog link")
+        rows.append(item)
+        seen.add(item["id"])
+    return sorted(rows, key=lambda x: (x["topic"], x["id"]))
+
+
+LINK_CATALOG = read_link_catalog(ROOT / "knowledge/sources/source_review_v1.jsonl")
 HTML = (ROOT / "android/web/index.html").read_bytes()
 PORT = 8000
 API_URL = "http://127.0.0.1:8080/v1/chat/completions"
@@ -129,6 +165,11 @@ class Handler(BaseHTTPRequestHandler):
                     "nội dung mới được nạp; không có tài liệu nếu chưa được duyệt."
                 ),
             })
+        elif self.path == "/library/source-catalog":
+            self.send_json(200, {"local_only": True, "library_only": True,
+                                 "source_type": "link_only_metadata", "sources": LINK_CATALOG,
+                                 "count": len(LINK_CATALOG), "approved_originals": False,
+                                 "disclaimer": "Chỉ danh mục liên kết; không chứa nội dung gốc offline."})
         elif self.path.startswith("/library/documents/"):
             # UI sends encodeURIComponent(document ID), including ':' in stable IDs.
             # Decode exactly once; DocumentLibrary matches only IDs in the corpus.

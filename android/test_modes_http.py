@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import http.client
 import json
+from pathlib import Path
+import tempfile
 import threading
 import unittest
 from unittest.mock import patch
@@ -149,6 +151,27 @@ class ModeHttpTests(unittest.TestCase):
         self.assertTrue(payload["library_only"])
         self.assertEqual(payload["count"], 1)
         self.assertEqual(payload["cards"][0]["id"], "DEMO1")
+
+    def test_link_catalog_is_metadata_only_without_model(self):
+        with patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("Catalog must not use model or Internet")):
+            code, payload = self.read_get("/library/source-catalog")
+        self.assertEqual(code, 200)
+        self.assertTrue(payload["local_only"])
+        self.assertFalse(payload["approved_originals"])
+        self.assertEqual(payload["source_type"], "link_only_metadata")
+        self.assertEqual(payload["count"], 19)
+        self.assertEqual(len({x["topic"] for x in payload["sources"]}), 12)
+        self.assertTrue(all(x["permissible_offline_copy"] is False and "text" not in x
+                            for x in payload["sources"]))
+
+    def test_catalog_rejects_false_offline_approval(self):
+        row = dict(bridge.LINK_CATALOG[0], permissible_offline_copy=True)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "catalog.jsonl"
+            path.write_text(json.dumps(row), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bridge.read_link_catalog(path)
 
     def test_offline_library_card_detail(self):
         with patch.object(bridge, "KNOWLEDGE", FakeKnowledge()):

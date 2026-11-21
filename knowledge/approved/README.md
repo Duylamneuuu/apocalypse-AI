@@ -67,3 +67,7 @@ Unit tests only. Actual desktop/browser and real Qwen3-0.6B GGUF inference remai
 The Python bridge accepts `LASTSIGNAL_APPROVED_CORPUS_DIR=/absolute/local/folder` to load your explicitly selected approved JSONL manifest and passages at process start. This avoids committing publisher materials or sensitive access links to the engineering repo. It does **not** bypass the permission, evidence and SHA256 validations.
 
 The Chromium E2E suite sets this variable to a short-lived **synthetic fixture** directory to test actual UI/HTTP behavior; its fake reviewer names are not legal or medical approval of any real document. [CI evidence](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735).
+
+## Separate link-only source catalog (K1.1)
+
+The web app also browses `knowledge/sources/source_review_v1.jsonl` through `/library/source-catalog`. It contains 19 publisher link metadata records across 12 topics, not original texts or model context. The catalog works locally, but opening source links requires Internet. All candidates are pending exact rights and independent factual review. [Review evidence](../sources/SOURCE_REVIEW_2026-11-21.md). The approved corpus remains 0 documents/0 passages until the original gate above is met.

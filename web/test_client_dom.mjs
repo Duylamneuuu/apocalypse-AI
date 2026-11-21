@@ -26,7 +26,7 @@ function el(name) {
 
 const ids=["messages","chat","prompt","send","status","mode","browseLibrary",
   "closeLibrary","libraryPanel","librarySearch","libraryMeta","libraryItems",
-  "chatFooter","clearChat","exportChat","modelStatus","showApproved","showDraft"];
+  "chatFooter","clearChat","exportChat","modelStatus","showApproved","showDraft","showCatalog"];
 const elements=Object.fromEntries(ids.map(id=>[id,el(id)]));
 elements.mode.value="ai_only";
 elements.prompt.value="Kiểm tra AI tiếng Việt";
@@ -47,6 +47,9 @@ async function fetch(path) {
       if(path==="/chat")return {answer:"Kết quả mô phỏng",sources:[],retrieval_used:false};
       if(path==="/library/cards")return {local_only:true,cards:[]};
       if(path==="/library/documents")return {local_only:true,documents:[],count:0};
+      if(path==="/library/source-catalog")return {local_only:true,approved_originals:false,
+        source_type:"link_only_metadata",sources:[{id:"DEMO",title:"Nguồn mẫu",
+        topic_title_vi:"Định vị",publisher:"GPS.gov",access_evidence:"DIRECT_OPEN",source_url:"https://www.gps.gov/faq"}]};
       if(path.startsWith("/library/search?q="))return {local_only:true,matches:[],count:0};
       throw Error("Unexpected API path: "+path);
     }
@@ -93,6 +96,18 @@ elements.showDraft.events.click();
 await new Promise(resolve => setImmediate(resolve));
 await new Promise(resolve => setImmediate(resolve));
 assert.ok(requests.includes("/library/cards"), "Draft cards must have separate view");
+elements.showCatalog.events.click();
+await new Promise(resolve => setImmediate(resolve));
+await new Promise(resolve => setImmediate(resolve));
+assert.ok(requests.includes("/library/source-catalog"));
+assert.match(elements.libraryMeta.textContent,/Chỉ danh mục liên kết/);
+elements.librarySearch.value="dinh vi";
+elements.librarySearch.events.input();
+assert.match(elements.libraryMeta.textContent,/1 \/ 1 nguồn ứng viên/);
+elements.librarySearch.value="unmatched";
+elements.librarySearch.events.input();
+assert.match(elements.libraryMeta.textContent,/0 \/ 1 nguồn ứng viên/);
 elements.closeLibrary.events.click();
 assert.equal(elements.libraryPanel.hidden, true);
 console.log("PASS: model status, local chat, JSON export, clear, separated offline-original and draft library, local paths");
+

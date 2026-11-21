@@ -161,6 +161,13 @@ try {
   await page.locator("#showDraft").click();
   await page.locator(".library-card").first().waitFor();
   assert.equal(await page.locator(".library-card").count(),25);
+  await page.locator("#showCatalog").click();
+  await page.locator("#libraryMeta").filter({hasText:/19 \/ 19 nguồn ứng viên/}).waitFor();
+  assert.equal(await page.locator(".library-card").count(),19);
+  await page.locator("#librarySearch").fill("gps.gov");
+  await page.locator("#libraryMeta").filter({hasText:/2 \/ 19 nguồn ứng viên/}).waitFor();
+  assert.equal(await page.locator(".library-card").count(),2);
+  evidence.cases.push("link-only source catalog is browsable, searchable and distinct from originals");
   await page.locator("#closeLibrary").click();
   evidence.cases.push("empty real-source corpus + 25 clearly separated draft cards");
 
@@ -215,3 +222,4 @@ try {
   await new Promise(r=>localModel.close(r));
   await rm(ephemeral,{recursive:true,force:true});
 }
+
