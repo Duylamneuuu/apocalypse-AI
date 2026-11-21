@@ -237,6 +237,9 @@ class Handler(BaseHTTPRequestHandler):
                 "messages": [{"role": "system", "content": SYSTEM + "\n\nTham khảo:\n" + context}] + sanitized,
                 "max_tokens": 180,
                 "temperature": 0,
+                # Qwen3 thinking can consume the whole short answer budget.
+                # Request the supported non-thinking chat template explicitly.
+                "chat_template_kwargs": {"enable_thinking": False},
                 "stream": False
             }, ensure_ascii=False).encode("utf-8")
             # The only outbound target is a loopback endpoint on the same phone.
@@ -263,3 +266,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+

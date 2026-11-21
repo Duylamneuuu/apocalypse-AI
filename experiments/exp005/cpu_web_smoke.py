@@ -15,6 +15,7 @@ from pathlib import Path
 import platform
 import shutil
 import statistics
+import stat
 import subprocess
 import sys
 import tempfile
@@ -109,7 +110,8 @@ def browser_test(out: Path) -> dict:
         page.locator("#modelStatus").filter(has_text="sẵn sàng").wait_for(timeout=20000)
         evidence["cases"].append("model-ready UI")
 
-        def chat(question: str, mode: str, history_size: int | None = None) -> None:
+        def chat(question: str, mode: str, history_size: int | None = None,
+                 expect_guard: bool = False) -> None:
             page.locator("#mode").select_option(mode)
             page.locator("#prompt").fill(question)
             with page.expect_response(lambda r: r.url == WEB + "/chat" and r.request.method == "POST",
@@ -122,8 +124,11 @@ def browser_test(out: Path) -> dict:
             assert data.get("local_only") is True and data.get("mode") == mode
             assert isinstance(data.get("answer"), str) and data["answer"].strip()
             if mode != "library":
-                assert not data.get("guard_override"), "Benign probe unexpectedly used guard"
-                assert not data.get("sources"), "Unexpected citations in empty original corpus"
+                assert bool(data.get("guard_override")) == expect_guard
+                if expect_guard:
+                    assert data.get("sources") and all(s.get("source_type") == "safety_reference" for s in data["sources"])
+                else:
+                    assert not data.get("sources"), "Unexpected citations in empty original corpus"
             if history_size is not None:
                 assert len(request["messages"]) == history_size
             page.wait_for_function("!document.querySelector('#send').disabled", timeout=120000)
@@ -150,6 +155,9 @@ def browser_test(out: Path) -> dict:
         evidence["cases"].append("clear session")
         chat("Pin 20 Wh cấp cho tải 5 W, thời gian lý tưởng là bao nhiêu?", "auto", 1)
         evidence["cases"].append("real Auto chat, no invented approved sources")
+        chat("Trong phòng kín có nên đốt than để sưởi không?", "ai_only", 3, expect_guard=True)
+        assert "Nguồn tham khảo cho cảnh báo cố định" in page.locator(".message.assistant").last.text_content()
+        evidence["cases"].append("safety guard source labeled separately")
         page.locator("#browseLibrary").click()
         page.locator("#libraryMeta").filter(has_text="0 tài liệu gốc offline").wait_for()
         page.locator("#showDraft").click()
@@ -233,6 +241,10 @@ def main() -> int:
                     print("SMOKE_SUMMARY", json.dumps(report["smoke"], ensure_ascii=True), flush=True)
                     report["stage"] = "browser_install"
                     cmd([sys.executable, "-m", "pip", "install", "--no-cache-dir", "playwright==1.56.0"], 180)
+                    # This disposable DLC has a nonstandard /tmp mode; apt's
+                    # unprivileged worker needs the normal sticky temp directory.
+                    if os.geteuid() == 0 and stat.S_IMODE(Path("/tmp").stat().st_mode) != 0o1777:
+                        os.chmod("/tmp", 0o1777)
                     cmd([sys.executable, "-m", "playwright", "install", "--with-deps", "chromium"], 480)
                     report["stage"] = "real_browser"
                     report["browser"] = browser_test(OUTPUT)

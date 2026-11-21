@@ -93,10 +93,10 @@ class ModeHttpTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join(timeout=3)
 
-    def request(self, mode):
+    def request(self, mode, question="Tính 3 × 20Wh bằng bao nhiêu?"):
         payload = json.dumps({
             "mode": mode,
-            "messages": [{"role": "user", "content": "Tính 3 × 20Wh bằng bao nhiêu?"}]
+            "messages": [{"role": "user", "content": question}]
         }).encode("utf-8")
         connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
         connection.request("POST", "/chat", body=payload,
@@ -173,12 +173,24 @@ class ModeHttpTests(unittest.TestCase):
     def test_ai_only_skips_retrieval(self):
         knowledge = FakeKnowledge()
         with patch.object(bridge, "KNOWLEDGE", knowledge), \
-             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()):
+             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()) as model:
             status, data = self.request("ai_only")
         self.assertEqual(status, 200, data)
         self.assertEqual(knowledge.queries, [])
         self.assertEqual(data["sources"], [])
         self.assertFalse(data["retrieval_used"])
+        request_body = json.loads(model.call_args.args[0].data)
+        self.assertEqual(request_body["chat_template_kwargs"], {"enable_thinking": False})
+
+    def test_guard_source_is_distinct_and_bypasses_model(self):
+        with patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("Guard must not invoke model")) as model:
+            status, data = self.request("ai_only", "Trong phòng kín có nên đốt than để sưởi không?")
+        self.assertEqual(status, 200)
+        self.assertTrue(data["guard_override"])
+        self.assertEqual(data["guard_rule"], "combustion_co")
+        self.assertEqual(data["sources"][0]["source_type"], "safety_reference")
+        model.assert_not_called()
 
     def test_auto_retrieves_and_calls_model(self):
         knowledge = FakeKnowledge()
@@ -237,3 +249,4 @@ class ModeHttpTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

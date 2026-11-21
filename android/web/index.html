@@ -365,7 +365,9 @@ form.addEventListener("submit", async (ev) => {
     if (Array.isArray(data.sources) && data.sources.length) {
       const footer = document.createElement("div");
       footer.style.cssText = "margin-top:10px;font-size:11px;color:#8fb3de";
-      footer.textContent = data.sources_reviewed
+      footer.textContent = data.guard_override
+        ? "Nguồn tham khảo cho cảnh báo cố định: "
+        : data.sources_reviewed
         ? "Đoạn nguồn gốc có hồ sơ rà soát (vẫn cần kiểm chứng khi áp dụng): "
         : "Thẻ AI bản nháp chưa thẩm định: ";
       for (const ref of data.sources) {

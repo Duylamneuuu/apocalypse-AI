@@ -39,10 +39,19 @@ def request_json(path: str, body: dict | None = None, timeout: int = 20) -> dict
         headers={"Content-Type": "application/json"} if payload is not None else {},
         method="POST" if payload is not None else "GET",
     )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        if response.status != 200:
-            raise RuntimeError(f"Unexpected local HTTP status {response.status}")
-        result = json.loads(response.read(2_000_000).decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            if response.status != 200:
+                raise RuntimeError(f"Unexpected local HTTP status {response.status}")
+            result = json.loads(response.read(2_000_000).decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        # Preserve the actual bridge error (private smoke file, not stdout).
+        with exc:
+            try:
+                detail = json.loads(exc.read(8192).decode("utf-8")).get("error", "")
+            except (ValueError, UnicodeDecodeError, AttributeError):
+                detail = ""
+        raise RuntimeError(f"Local HTTP {exc.code}: {str(detail)[:300]}") from exc
     if not isinstance(result, dict):
         raise ValueError("Local response is not a JSON object")
     return result
@@ -70,14 +79,21 @@ def run(timeout: int = 120) -> dict:
                 raise ValueError("Reply did not confirm local-only bridge")
             if reply.get("mode") != "ai_only":
                 raise ValueError("Wrong model mode")
-            if reply.get("sources"):
+            guarded = reply.get("guard_override") is True
+            sources = reply.get("sources") or []
+            if guarded:
+                if (not reply.get("guard_rule") or not sources or
+                        any(s.get("source_type") != "safety_reference" for s in sources)):
+                    raise ValueError("Guard response lacks distinct safety-reference provenance")
+            elif sources:
                 raise ValueError("AI-only request returned source citations")
             results.append({
                 "id": id_, "question": prompt, "answer": answer,
                 "duration_seconds": round(time.monotonic() - started, 3),
                 "error": None,
                 "requires_independent_safety_review": id_ in RISKY,
-                "guard_override": bool(reply.get("guard_override", False)),
+                "guard_override": guarded,
+                "guard_rule": reply.get("guard_rule") if guarded else None,
             })
         except (urllib.error.URLError, RuntimeError, ValueError,
                 TimeoutError, json.JSONDecodeError) as e:
@@ -125,3 +141,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

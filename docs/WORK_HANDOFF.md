@@ -228,3 +228,8 @@ For EVERY meaningful working session:
 
 - Owner explicitly chooses AWS CPU rather than laptop. Preflight estimated $217.39 / posted $217.91, SageMaker eligible credits, no active compute, CPU quota 20. AWS accepted bounded job `lastsignal-cpu-web-smoke-20261121-a`, one ml.m5.2xlarge, 2400s hard runtime, no training operations, endpoint or public link.
 - [EXP-005 runbook](../experiments/exp005/RUNBOOK.md) and [CPU runner](../experiments/exp005/cpu_web_smoke.py). Staged exact 10 source Git blobs from main with hashes, private S3 model input. Actual independent hash, inference, browser and billing evidence PENDING. Do not mark DONE yet.
+
+## 2026-11-21 — W1.2-CPU attempt A partial + corrective code
+
+- [Attempt A evidence](../experiments/exp005/RESULTS_A.md): real independent GGUF hash PASS, actual CPU llama-server ready, 6/10 accepted direct model replies; 3 guard replies incorrectly rejected by smoke, 1 true HTTP 400. Browser dependency install error stopped job (335 billed seconds). No expert-reviewed safety/accuracy claim. Cleanup verified; 0 active compute, $217.39 estimated credit.
+- Corrective PR changes: guard citations distinct from AI citations, CO phrasing now guarded, concise Qwen chat explicitly requests non-thinking template, bridge HTTP error detail retained, ephemeral apt temporary directory uses standard sticky permissions. 15 local regression tests and Node DOM smoke passed. Retry B planned on same CPU with exact GGUF. No GPU or new training.

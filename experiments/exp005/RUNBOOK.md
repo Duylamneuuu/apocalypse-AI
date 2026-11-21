@@ -28,3 +28,9 @@
 ## Completion gate
 
 Record terminal job/billed seconds and absence of residual compute; compare exact archive verification, real inference and actual browser evidence. Update Execution Board/Handoff with limitations. CPU smoke is a technical compatibility step; no public release or safety certification.
+
+## Attempt A (terminal) and retry B
+
+Attempt A independently verified the archive and ran the real CPU model/bridge; see [observed results](RESULTS_A.md). Browser dependency install failed due the container's nonstandard /tmp permissions. The app's smoke incorrectly rejected three guard references, and one direct arithmetic request returned HTTP 400; the CO phrasing also missed the keyword rule. The retry explicitly disables Qwen thinking through the pinned server's documented chat-template option, separates guard source labels and classification, covers the observed CO phrasing, retains actual HTTP error detail privately, and normalizes /tmp to the standard sticky mode only in the disposable root container before signed apt install. No security certificate or package verification is disabled. 15 local Python tests plus DOM smoke passed; real retry pending.
+
+Retry name: `lastsignal-cpu-web-smoke-20261121-b`, same one CPU instance, max 2400 seconds, input code staged separately under `exp005/retry-b/code/`. Preserve A evidence; never overwrite it.
