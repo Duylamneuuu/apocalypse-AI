@@ -18,8 +18,9 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 - [Benchmark plan](docs/BENCHMARK_PLAN.md): design for 100 unseen questions, scoring, hard failures
 - [Draft benchmark 100](benchmarks/v1/holdout_100.jsonl) and [validation script](tools/validate_benchmark.py)
 - [Source registry](docs/SOURCES.md) and [offline 25-card knowledge pack](knowledge/v1/README.md)
-- [EXP-002 batch comparison](experiments/exp002/RUNBOOK.md) — bounded GPU evaluation (not training)
-- [Android offline prototype](android/README.md) and [local chat UI](android/web/index.html), not yet device-tested
+- [EXP-002 report](experiments/exp002/EVALUATION.md) — 200 generated responses; **critical safety failures, NO-GO for actual survival advice**
+- [EXP-002 runbook](experiments/exp002/RUNBOOK.md) — bounded GPU evaluation (not training)
+- [Android offline prototype](android/README.md), [local chat UI](android/web/index.html) and [experimental high-risk safety gate](android/safety_gate.py), not yet device-tested
 - [AWS autonomous experiment safeguards](docs/OPERATIONS.md)
 - [AWS state](docs/STATE.md): deployed resources, training history, billing status
 - [Experiments](docs/EXPERIMENTS.md): factual lab notes and test results
@@ -44,3 +45,6 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 - Never commit API keys, credentials, presigned URLs, private customer data or generated model weights.
 
 This repository is the planning, source and AI handoff home; AWS S3 stores training artifacts.
+## Safety release blocker
+
+The 2026-11-21 100-case evaluation identified **dangerous responses** from both base and LoRA models regarding floodwater, seawater filtration and other hazards. The raw model **must not be used for real survival decisions**. A deterministic high-risk guard exists only as an unverified prototype. See [EXP-002 evaluation](experiments/exp002/EVALUATION.md). Further training is paused while critical failures are addressed.
