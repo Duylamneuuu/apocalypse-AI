@@ -6,10 +6,11 @@
 - [x] SageMaker pilot Qwen3-0.6B LoRA `lastsignal-lora-pilot-20261120-a` completed.
 - [x] Verify SageMaker compute cost offset by promotional credit in Cost Explorer.
 - [x] Verify EC2 compute + EBS gp3 fees were offset by Credit in Cost Explorer (confirmed 21 Nov 2026; estimated bill).
-- [ ] Inspect existing `model.tar.gz` and `pilot_eval.json`; distinguish job success from model quality.
+- [x] Inspect existing `model.tar.gz` and `pilot_eval.json` (11 files, LoRA adapter confirmed; three baseline/after generations reviewed). Results: pipeline PASS; model quality INCONCLUSIVE. See `experiments/exp001/EVALUATION.md`.
 - [x] Version the exact training script and dataset snapshot from S3 in this repository (`experiments/exp001/`, `data/prototype-v1/`).
 - [ ] Audit synthetic examples for factual accuracy with authoritative references.
-- [ ] Build 50–100 unseen evaluation questions and human scoring rubric.
+- [x] Specify 100-question benchmark categories and grading rubric in `docs/BENCHMARK_PLAN.md`.
+- [ ] Author, source-review and freeze the 100 genuinely unseen benchmark questions.
 - [ ] Compare baseline and trained outputs without contaminating evaluation.
 
 **Gate:** No new EC2, SageMaker training, endpoint or notebook until **user explicitly approves that specific billable experiment**.
