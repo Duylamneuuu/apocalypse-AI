@@ -51,3 +51,12 @@ Upstream Qwen3-0.6B lists **Apache-2.0**, see https://huggingface.co/Qwen/Qwen3-
 ## Model files
 
 Not attached here. The current LoRA weights are stored privately in the project's S3 artifact archive; keep binary weights out of Git history. A Hugging Face model repository will be created when the experiment is ready to share.
+
+
+## Additional checkpoint — EXP-003 (2026-11-21)
+
+- Continued with the same upstream **Qwen3-0.6B** base; exact experiment base revision `c1899de289a04d12100db370d81485cdf75e47ca`.
+- Experimental LoRA V2 trained on 116 candidate Vietnamese pairs (25 validation). Training run `Completed` on SageMaker T4 with 445 billable seconds; private adapter + tokenizer artifact exists in S3. No Hugging Face release yet.
+- Source and research results: [EXP-003 evaluation](../experiments/exp003/EVALUATION.md), [original output report](../experiments/exp003/exp003_report.json), [20-case review](../experiments/exp003/provisional_review_20.json).
+- A selected, **previously analyzed** 20-prompt development probe saw mixed changes (9 improved, 5 worsened, 6 comparable under provisional scoring). This **cannot** be advertised as general benchmark improvement. Critical hazardous factual errors still occur, notably candle/fire and contaminated water/CO.
+- Dataset is not independently reviewed and model remains **research-only, unreleased**. Further work needs diverse source-checked data, a truly blind evaluation and license audit before publishing model weights.
