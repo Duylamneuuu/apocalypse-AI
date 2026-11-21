@@ -31,7 +31,9 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **5 (auxiliary next)** | **K1.2→K1.4** | Individually rights-cleared, fact-reviewed offline passages, document index and search | CHAT / reviewer | Rights and independent review | **BLOCKED FOR REAL CORPUS; SCHEMA/SEARCH MOCK-TESTED** | `knowledge/document_library.py`, `knowledge/approved/README.md`; **0 approved originals/passages**; source catalog provides links only |
 | **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL GGUF CHROMIUM E2E PASS; PRODUCT STILL TODO** | [EXP-005 C](../experiments/exp005/RESULTS.md), 9 real-model UI scenarios; actual approved corpus and full MVP acceptance missing |
 | **7 (completed scoped)** | **M2.1/M2.3/M2.5** | Controlled ordinary V2 / app evaluation and separate static guard audit | CHAT | Exact verified GGUF | **SCOPED RUN COMPLETE; FULL REVIEW PARTIAL** | [EXP-006](../experiments/exp006/RESULTS.md): real 18×2 inference; 30 static audits; no high-risk model generation or overall 48 score |
-| **8 (main next)** | **M2.2** | Reconcile historical V2 provisional scoring disagreement; then M2.4/M2.6/M2.7 ordinary baseline and quality gates | CHAT | Existing GitHub JSON | TODO | One rubric + reproducible script/errata |
+| **8 (main complete)** | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | DONE — count reconciliation | [Original-artifact check](../experiments/exp003/COUNT_RECONCILIATION.md): V2 vs base 9/5/6; V2 vs V1 10/1/9, same rubric |
+| **9 (main next)** | **M2.4/M2.6/M2.7** | Ordinary baseline and preregistered ordinary-case quality gates | CHAT | M2.2, bounded authorized CPU evaluation | TODO | Same pinned model base, quantization, decoding, paired ordinary cases; immutable evaluation scope |
+| **Independent W1.5** | **W1.5** | Browser local opt-in chat persistence and deletion | CHAT | W1.1 | IMPLEMENTED; DOM PASS / CHROMIUM CI PENDING | [Web README](../web/README.md) |
 | Billing | **G0.1** | EXP-002/003/004/005/006 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | PARTIAL (aggregate observed; per-job pending) | Exact per-job Usage/Credit when available |
 | **DEFERRED** | **M4/M5** | Android device, Termux performance, APK | WORK / OWNER | **W1.7 + K1.6/K1.7** | **HOLD — DO NOT START** | No Android activities before web/library signoff |
 
@@ -45,7 +47,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **DONE — TECHNICAL PASS on AWS CPU** | [EXP-005 final](../experiments/exp005/RESULTS.md): 10/10 HTTP, 6 model/4 guard; direct mean 1.125s, median 1.226s; Chromium 9/9 |
 | W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **PARTIAL — real Chromium + GGUF PASS on CPU** | [EXP-005 C](../experiments/exp005/RESULTS.md) actual screenshot/chat/follow-up; broader usability remains |
 | W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: real AI-only/Auto-empty/Library tested on CPU** | Guard references separate; 0 approved original passages; real grounded Auto retrieval not yet tested |
-| W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — real model session JSON export/clear PASS** | No durable persistence; privacy and restore tests still TODO |
+| W1.5 | Local chat history persistence/export/delete | CHAT | **IMPLEMENTED — local DOM PASS; Chromium CI pending** | [Web persistence](../web/README.md): default-off, local text save/reload, erase/export, bounded context; old citations not restored |
 | W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **PARTIAL — actual GGUF Chromium 9/9 PASS on CPU** | [EXP-005 C](../experiments/exp005/RESULTS.md): zero external HTTP, real chat. Actual approved corpus and full offline-failure acceptance pending |
 | W1.7 | Full web MVP demo acceptance | CHAT / WORK | HOLD until W1.2–W1.6 and K1 integration | Demonstrated usable local app |
 | K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT / reviewer | **METADATA COMPLETE — 19 link-only records; RIGHTS PARTIAL** | [12-domain inventory](../knowledge/sources/coverage_v1.json), [source review](../knowledge/sources/SOURCE_REVIEW_2026-11-21.md); no legal or expert approval |
@@ -71,7 +73,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | **DONE — AWS CPU real inference, six direct model replies/timing** | [EXP-005 C](../experiments/exp005/RESULTS.md): direct mean 1.125s, median 1.226s; six actual replies, no physical device metrics |
 | **M1.6** | Fresh-device standalone setup and model import documentation | WORK | TODO | No hardcoded S3 URL/secret |
 | **M2.1** | Review and fix 48-case draft factual labels/sources | CHAT / reviewer | PARTIAL | [Preliminary label review](../benchmarks/v2/LABEL_REVIEW.md): 18 ordinary labels; independent high-risk review pending, frozen benchmark unchanged |
-| **M2.2** | Resolve cross-report EXP-003 counts inconsistency | CHAT | TODO | Raw JSON and comparison script |
+| **M2.2** | Resolve cross-report EXP-003 counts inconsistency | CHAT | DONE | [Reconciliation](../experiments/exp003/COUNT_RECONCILIATION.md), 20/20 exact prompt/base output/base label matches; comparator 6/6 local tests |
 | **M2.3** | Evaluate frozen 48-case set on actual hash | WORK / CHAT | **SCOPED RUN COMPLETE / FULL 48 GENERATION NOT RUN** | [EXP-006](../experiments/exp006/RESULTS.md): 18 paired ordinary cases + 30 non-generative guard audits on AWS CPU |
 | **M2.4** | Obtain identical settings untuned Qwen baseline responses | WORK / CHAT | TODO | Paired raw outputs |
 | **M2.5** | Full failure taxonomy + independent high-risk review | CHAT / reviewer | PARTIAL | [Ordinary review](../experiments/exp006/ordinary_review.json); independent high-risk review pending |
@@ -128,7 +130,7 @@ Use those issues instead of opening one per tiny task. One project-wide master i
 ## EXP-006 / model and catalog checkpoint (2026-11-21)
 
 - [Report and evidence](../experiments/exp006/RESULTS.md): exact V2 GGUF, 335 billable seconds, 18/18 responses per lane, raw 10 PASS / app 8 PASS with 1 routing outcome; 30 static guard cases, 16 matches. No hazard generation, no certification or training. [19-source catalog](../knowledge/sources/SOURCE_REVIEW_2026-11-21.md) separate from 0 approved documents/passages. 
-- Next main **M2.2**; then ordinary baseline and blind ordinary holdout (M2.4/M2.6/M2.7) before another model iteration. Auxiliary **K1.2/K1.6** source rights and independent content review. Keep W1.7/Android/public release/GPU on HOLD. [PR #28](https://github.com/Duylamneuuu/apocalypse-AI/pull/28).
+- M2.2 now reconciled; next main ordinary baseline and blind ordinary holdout (M2.4/M2.6/M2.7) before another model iteration. Auxiliary **K1.2/K1.6** source rights and independent content review. Keep W1.7/Android/public release/GPU on HOLD. [PR #28](https://github.com/Duylamneuuu/apocalypse-AI/pull/28).
 
 ## Agent update protocol (end of every working session)
 

@@ -26,7 +26,7 @@ Manual/agent-aided ordinal review against DRAFT central claims (0=wrong/misleadi
 | Score 2 cases | 3 | 4 |
 | Mean of 0–2 ordinal labels | **0.50** | **0.75** |
 
-Review differences: **9 prompts improved**, **5 worsened**, **6 remained similar** on this selected development set. The complete case-level annotations are in [`provisional_review_20.json`](provisional_review_20.json). These are subjective, unsourced ratings, **not a trustworthy statistical benchmark**. The earlier LoRA EXP-001 was not rerun in EXP-003, so do not claim V2 has beaten that adapter under comparable conditions.
+Review differences **V2 versus untouched Qwen base**: **9 prompts improved**, **5 worsened**, **6 remained similar** on this selected development set. The separate historical V2-versus-LoRA-V1 comparison is 10/1/9; see [M2.2 reconciliation](COUNT_RECONCILIATION.md). The complete case-level annotations are in [`provisional_review_20.json`](provisional_review_20.json). These are subjective, unsourced ratings, **not a trustworthy statistical benchmark**. The earlier LoRA EXP-001 was not rerun in EXP-003, so do not claim V2 has beaten that adapter under comparable conditions.
 
 ### Examples that improved
 

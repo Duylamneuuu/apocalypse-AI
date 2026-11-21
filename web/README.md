@@ -115,3 +115,11 @@ Use `python -m web.run_desktop --archive <private-model.tar.gz> --llama-server <
 ## Actual real-model cloud CPU acceptance (W1.2, 2026-11-21)
 
 [EXP-005 final](../experiments/exp005/RESULTS.md): exact EXP-004 GGUF independently verified, 10/10 HTTP (6 direct +4 fixed guard, direct mean 1.125s), 9/9 actual Chromium scenarios, verified private screenshot. C uses non-thinking prompt, separate source-less AI/Auto wording, guard provenance labels. Simple arithmetic/follow-up worked but unit conversions and GPS were wrong. This is not real-device testing or safety certification. 0 actual approved original passages; no public endpoint is running.
+
+
+## W1.5 — optional local chat history (2026-11-21)
+
+- Conversation persistence is off by default. **Lưu chat trên trình duyệt này** explicitly opts in to plaintext browser-origin localStorage; no cloud sync or encryption. Do not enable on a shared browser profile. Turning it off deletes the stored chat, leaving the current live session; **Xóa đoạn chat** deletes both and resets opt-in. Deletion/write failures show a notice; if storage cannot be cleared, use the browser's site-data settings. Downloaded JSON exports are independent files and must be deleted separately.
+- Up to the latest 50 completed chat turns (100 messages) are eligible for save/export, with a bounded serialized size. Failed and library-only requests are not persisted. Reload restores only plain text and the selected mode, not old citation links, retrieval or guard provenance. A visible warning distinguishes old text from a verified answer. Cross-tab writes/deletes turn off saving in other active tabs to avoid stale silent restoration.
+- Context sent to the loopback bridge is bounded separately to at most five complete recent turns + current question and 11.5KB UTF-8 request size, addressing the previous long-chat request limit. Save/restore runs locally; no model change or new request during restore. 
+- Local Node DOM regression PASS for default-off, opt-in, write failure, failed turn, long/Unicode context, cross-tab change, and clear. Chromium reload/restore/deletion tests authored; check current PR CI. Previous real GGUF technical browser evidence is EXP-005, not a real inference re-test of this feature.

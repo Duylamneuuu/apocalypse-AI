@@ -43,6 +43,9 @@ footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
 .header-tools button{padding:9px 13px;background:#203853;font-size:12px;cursor:pointer}
 .header-tools button:hover{background:#2e4e73}
 .model-indicator{font-size:12px;color:#acc6df;margin-top:11px}
+.history-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:1100px;margin:10px auto 0;color:#bfd0e5;font-size:12px}
+.history-tools label{display:flex;align-items:center;gap:6px}
+.history-tools p{flex:1;min-width:200px;color:#9eabb9;line-height:1.45}
 .message a{color:#a9c9ff}
 @media(min-width:800px){
   h1{font-size:24px}
@@ -63,6 +66,10 @@ footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
   <button type="button" id="clearChat">Xóa đoạn chat</button>
   <button type="button" id="exportChat">Xuất JSON</button>
   <button type="button" class="library-button" id="browseLibrary">Mở thư viện offline</button>
+</div>
+<div class="history-tools">
+  <label><input type="checkbox" id="saveChat"> Lưu chat trên trình duyệt này</label>
+  <p id="historyStatus" role="status">Mặc định chỉ lưu trong phiên. Không bật trên máy dùng chung. Lưu/xuất tối đa 50 lượt gần nhất.</p>
 </div>
 <p class="model-indicator" id="modelStatus" role="status" aria-live="polite">Đang kiểm tra model cục bộ...</p>
 </header>
@@ -112,11 +119,99 @@ const libraryItems = document.getElementById("libraryItems");
 const chatFooter = document.getElementById("chatFooter");
 const clearChat = document.getElementById("clearChat");
 const exportChat = document.getElementById("exportChat");
+const saveChat = document.getElementById("saveChat");
+const historyStatus = document.getElementById("historyStatus");
 const modelStatus = document.getElementById("modelStatus");
+const STORAGE_KEY = "lastsignal.local-chat.v1";
+const MAX_HISTORY = 100; // 50 completed user/assistant pairs, never an unfinished request.
+const MAX_STORED_CHARS = 500000;
+const NO_SAVE = "Chỉ lưu trong phiên. Không bật trên máy dùng chung. Lưu/xuất tối đa 50 lượt gần nhất.";
+const SAVED = "Lưu văn bản trong bộ nhớ trình duyệt này (không mã hóa, không đồng bộ cloud). Tắt ô hoặc xóa đoạn chat để xóa bản lưu. AI chỉ dùng ngữ cảnh gần nhất.";
 let offlineCards = [];
 let linkCatalog = [];
 let libraryView = "approved";
 let searchSerial = 0;
+
+function sessionPayload() {
+  return {format:"lastsignal-session-v1", local_only:true,
+    mode:modeSelect.value, messages:history.map(item=>({role:item.role,content:item.content}))};
+}
+function validateSession(value) {
+  if (!value || value.format !== "lastsignal-session-v1" || value.local_only !== true ||
+      !["auto","ai_only","library"].includes(value.mode) || !Array.isArray(value.messages) ||
+      value.messages.length > MAX_HISTORY || value.messages.length % 2 !== 0) return false;
+  return value.messages.every((item,i)=>item && item.role === (i%2 ? "assistant" : "user") &&
+    typeof item.content === "string" && item.content.trim() && item.content.length <= (i%2 ? 8000 : 1800));
+}
+function deleteSavedChat() {
+  saveChat.checked = false;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+    historyStatus.textContent = NO_SAVE;
+    return true;
+  } catch (_) {
+    historyStatus.textContent = "Không thể xác nhận đã xóa bản lưu. Hãy xóa dữ liệu trang trong cài đặt trình duyệt.";
+    return false;
+  }
+}
+function persistChat() {
+  if (!saveChat.checked) return;
+  try {
+    const payload = sessionPayload();
+    const raw = JSON.stringify(payload);
+    if (!validateSession(payload) || raw.length > MAX_STORED_CHARS) throw Error("Lịch sử quá lớn");
+    window.localStorage.setItem(STORAGE_KEY, raw);
+    historyStatus.textContent = SAVED;
+  } catch (_) {
+    if (deleteSavedChat()) historyStatus.textContent = "Không lưu được lịch sử; đã tắt lưu và xóa bản lưu cũ. Đoạn chat vẫn còn trong phiên này.";
+  }
+}
+function restoreChat() {
+  saveChat.checked = false;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return;
+    if (raw.length > MAX_STORED_CHARS) throw Error("Lịch sử quá lớn");
+    const saved = JSON.parse(raw);
+    if (!validateSession(saved)) throw Error("Lịch sử không hợp lệ");
+    saveChat.checked = true;
+    modeSelect.value = saved.mode;
+    for (const item of saved.messages) history.push({role:item.role,content:item.content});
+    if (history.length) {
+      bubble("info", "Đã đọc lịch sử văn bản lưu cục bộ. Nguồn tham khảo và trạng thái cảnh báo cũ không được khôi phục hoặc kiểm chứng lại. AI có thể sai.");
+      for (const item of history) bubble(item.role,item.content);
+    }
+    historyStatus.textContent = SAVED;
+  } catch (_) {
+    if (deleteSavedChat()) historyStatus.textContent = "Bản lưu không hợp lệ hoặc không đọc được; đã xóa bản lưu và tắt lưu tự động.";
+  }
+}
+// Limit inference input separately from visible and exportable history: 5 recent
+// complete turns, current question, and the existing bridge's 12,000-byte limit.
+function chatBody(text, mode) {
+  const current = {role:"user",content:text};
+  let context = [current];
+  for (let i=history.length-2; i>=0 && context.length<11; i-=2) {
+    const pair = history.slice(i,i+2);
+    if (pair.some(item=>item.content.length>1800)) break;
+    const candidate = [...pair,...context];
+    if (new TextEncoder().encode(JSON.stringify({messages:candidate,mode})).length > 11500) break;
+    context = candidate;
+  }
+  return JSON.stringify({messages:context,mode});
+}
+saveChat.addEventListener("change",()=>{
+  if (saveChat.checked) persistChat();
+  else deleteSavedChat();
+});
+// A clear or write from another tab must not let a stale tab resave old chat.
+window.addEventListener("storage",event=>{
+  if ((event.key === STORAGE_KEY || event.key === null) && saveChat.checked) {
+    saveChat.checked = false;
+    historyStatus.textContent = "Bộ nhớ thay đổi ở tab khác. Đã dừng lưu ở tab này; tải lại để đọc bản lưu hiện tại.";
+  }
+});
+restoreChat();
 
 async function refreshModelStatus() {
   try {
@@ -135,7 +230,8 @@ clearChat.addEventListener("click", () => {
   if (send.disabled) return;
   history.length = 0;
   messages.replaceChildren();
-  bubble("info", "Đã xóa đoạn chat trong phiên này. Không lưu cuộc trò chuyện lên cloud.");
+  const erased = deleteSavedChat();
+  bubble("info", erased ? "Đã xóa đoạn chat trong phiên và bản lưu trình duyệt." : "Đã xóa đoạn chat trong phiên; không xác nhận được xóa bản lưu trình duyệt.");
   status.textContent = "Đoạn chat đã được xóa";
   input.focus();
 });
@@ -144,12 +240,7 @@ exportChat.addEventListener("click", () => {
     status.textContent = "Chưa có cuộc trò chuyện để xuất";
     return;
   }
-  const payload = {
-    format: "lastsignal-session-v1",
-    local_only: true,
-    mode: modeSelect.value,
-    messages: history.map(item => ({role: item.role, content: item.content}))
-  };
+  const payload = sessionPayload();
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
   const downloadUrl = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -389,12 +480,12 @@ form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const text = input.value.trim();
   const selectedMode = modeSelect.value;
-  if (!text || send.disabled) return;
+  if (!text || text.length>1800 || send.disabled) return;
   input.value = "";
   send.disabled = true;
   clearChat.disabled = true;
+  saveChat.disabled = true;
   bubble("user",text);
-  history.push({role:"user",content:text});
   const placeholder = bubble("assistant","Đang xử lý trên thiết bị...");
   const controller = new AbortController();
   const kill = setTimeout(() => controller.abort(), 120000);
@@ -403,13 +494,13 @@ form.addEventListener("submit", async (ev) => {
     const response = await fetch("/chat", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({messages:history,mode:selectedMode}),
+      body:chatBody(text,selectedMode),
       signal:controller.signal
     });
     const data = await response.json();
     if (!response.ok) throw Error(data.error || "Local bridge HTTP "+response.status);
     const result = data.answer || "";
-    if (!result) throw Error("Không có câu trả lời từ model");
+    if (typeof result !== "string" || !result.trim()) throw Error("Không có câu trả lời từ model");
     placeholder.textContent = result;
     if (Array.isArray(data.sources) && data.sources.length) {
       const footer = document.createElement("div");
@@ -430,8 +521,11 @@ form.addEventListener("submit", async (ev) => {
       }
       placeholder.appendChild(footer);
     }
-    if (selectedMode === "library") history.pop();
-    else history.push({role:"assistant",content:result});
+    if (selectedMode !== "library") {
+      history.push({role:"user",content:text},{role:"assistant",content:result});
+      if (history.length>MAX_HISTORY) history.splice(0,history.length-MAX_HISTORY);
+      persistChat();
+    }
     status.textContent = data.guard_override ? "Phản hồi cảnh báo cố định (không dùng AI)" :
       data.library_only ? "Đọc thẻ kiến thức lưu trên máy; không gọi model" :
       data.retrieval_used ? "AI + đoạn trích gốc offline có hồ sơ nguồn; không gửi tới AWS" :
@@ -439,12 +533,12 @@ form.addEventListener("submit", async (ev) => {
   } catch (error) {
     placeholder.textContent = "Không kết nối được model offline: "+error.message+
       "\nHãy kiểm tra local bridge 127.0.0.1:8000 và llama-server 127.0.0.1:8080.";
-    history.pop();
     status.textContent = "Local model chưa sẵn sàng";
   } finally {
     clearTimeout(kill);
     send.disabled = false;
     clearChat.disabled = false;
+    saveChat.disabled = false;
     refreshModelStatus();
     input.focus();
   }
