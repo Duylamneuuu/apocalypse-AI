@@ -1,0 +1,108 @@
+"""HTTP-level tests for offline mode routing without a model download or AWS.
+
+Only exercises local bridge request handling. A stub returns simulated model text.
+This does NOT constitute device or safety certification.
+"""
+from __future__ import annotations
+
+import http.client
+import json
+import threading
+import unittest
+from unittest.mock import patch
+from http.server import ThreadingHTTPServer
+
+from android import bridge
+
+
+class FakeKnowledge:
+    def __init__(self):
+        self.queries = []
+
+    def search(self, query, limit=3):
+        self.queries.append((query, limit))
+        return [{
+            "id": "DEMO1",
+            "claim": "Thẻ tài liệu thử nghiệm.",
+            "reference_url": "https://example.org/reference"
+        }]
+
+
+class FakeModelResponse:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def read(self, _):
+        return b'{"choices":[{"message":{"content":"Phan hoi local model gia lap."}}]'
+
+
+class ModeHttpTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), bridge.Handler)
+        cls.port = cls.server.server_address[1]
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join(timeout=3)
+
+    def request(self, mode):
+        payload = json.dumps({
+            "mode": mode,
+            "messages": [{"role": "user", "content": "Tính 3 × 20Wh bằng bao nhiêu?"}]
+        }).encode("utf-8")
+        connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        connection.request("POST", "/chat", body=payload,
+                           headers={"Content-Type": "application/json"})
+        response = connection.getresponse()
+        status = response.status
+        data = json.loads(response.read().decode("utf-8"))
+        connection.close()
+        return status, data
+
+    def test_library_never_invokes_model(self):
+        knowledge = FakeKnowledge()
+        with patch.object(bridge, "KNOWLEDGE", knowledge), \
+             patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("Should not invoke LLM")):
+            status, data = self.request("library")
+        self.assertEqual(status, 200)
+        self.assertTrue(data["library_only"])
+        self.assertIn("Thẻ tài liệu thử nghiệm", data["answer"])
+        self.assertEqual(len(knowledge.queries), 1)
+
+    def test_ai_only_skips_retrieval(self):
+        knowledge = FakeKnowledge()
+        with patch.object(bridge, "KNOWLEDGE", knowledge), \
+             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()):
+            status, data = self.request("ai_only")
+        self.assertEqual(status, 200)
+        self.assertEqual(knowledge.queries, [])
+        self.assertEqual(data["sources"], [])
+        self.assertFalse(data["retrieval_used"])
+
+    def test_auto_retrieves_and_calls_model(self):
+        knowledge = FakeKnowledge()
+        with patch.object(bridge, "KNOWLEDGE", knowledge), \
+             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()):
+            status, data = self.request("auto")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(knowledge.queries), 1)
+        self.assertTrue(data["retrieval_used"])
+        self.assertEqual(data["sources"][0]["id"], "DEMO1")
+
+    def test_invalid_mode_returns_400(self):
+        status, data = self.request("cloud")
+        self.assertEqual(status, 400)
+        self.assertIn("Invalid chat mode", data["error"])
+
+
+if __name__ == "__main__":
+    unittest.main()
