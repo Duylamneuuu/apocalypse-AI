@@ -62,3 +62,8 @@ Outputs: `hf-merged/`, `model-f16.gguf`, `lastsignal-qwen3-0.6b-q4_k_m.gguf`, `m
 - [ ] Publish optional separate Hugging Face model repo only when user decides to release experimental weights.
 
 **The current README is an implementation guide, not evidence that the end-to-end export has completed.**
+## EXP-004 confirmed exporter outcome
+
+The separate bounded SageMaker export pipeline (source `experiments/exp004/export_v2_gguf.py`) has **actually converted and loaded** the real EXP-003 LoRA V2 as Q4_K_M GGUF on AWS. File size **396,704,608 bytes**, SHA256 `29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353`, available **privately** in `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-gguf-export-20261121-a/output/model.tar.gz`. See `experiments/exp004/RESULTS.md`.
+
+This does not mean the *alternative local script in this guide* was executed end-to-end, nor has the exported binary been tested on Android or publicly published. The artifact is safe to use only as a **research checkpoint**, not authoritative emergency guidance.
