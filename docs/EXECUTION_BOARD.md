@@ -1,6 +1,6 @@
 # AI Tận Thế — EXECUTION BOARD (live status)
 
-**Plan contract:** [MASTER_PLAN.md](MASTER_PLAN.md) • **Baseline snapshot:** 2026-11-21 • **Canonical engineering repo:** \`Duylamneuuu/apocalypse-AI\`.
+**Plan contract:** [MASTER_PLAN.md](MASTER_PLAN.md) + [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md) • **Baseline snapshot:** 2026-11-21 • **Canonical engineering repo:** \`Duylamneuuu/apocalypse-AI\`.
 
 This is the **only active task queue**. Update it in the same GitHub PR that changes code/docs. Do not mark DONE without evidence linked below. Details and exit gates for every ID are in MASTER_PLAN. Agent must preserve task IDs across sessions.
 
@@ -8,31 +8,53 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 | Metric | Current state |
 | --- | --- |
-| Phase | **M1 portability / M2 evaluation preparation** |
+| Phase | **W1 desktop/browser AI app + K1 full reference library BEFORE Android** |
 | Primary deliverable | Experimental fine-tuned **Qwen3-0.6B** model to publish as a **research model** when ready |
-| Secondary deliverable | Real **offline Android app** using this model with source-backed local library |
+| Secondary deliverable | **Usable browser web app + vetted full offline library FIRST**; Android later |
 | Latest model | LoRA V2 + Q4_K_M GGUF **396,704,608 bytes**, checksum documented, AWS smoke PASS, **not** independently transferred or Android tested |
 | Model quality | **Research-only / hazardous factual failures**; no expert-reviewed score, no blinded holdout |
-| Current mobile | Termux/HTML/bridge scaffold; not real-device tested, no APK |
+| Current browser | Existing HTML/Python localhost scaffold; NOT yet a verified working real-model desktop web app |
+| Android | **HOLD until W1.7 and K1.6/K1.7**; no device testing or APK work now |
 | AWS | 0 active GPU/endpoint at last 2026-11-21 observation; posted $217.91 / estimated $217.76; **21 Nov EXP-002/003/004 credit offset pending** |
 | Public release | **HOLD**; no Hugging Face model repo published |
 | Work-in-progress limit | **1 main task + 1 truly independent auxiliary task** |
 | New paid GPU jobs | **HOLD until Usage/Credit reconciliation and M2 evaluation readiness** |
 
-## Immediate active queue (keep this short)
+## Immediate active queue — OWNER PIVOT: WEB + DOCUMENTS FIRST
 
 | Order | ID | Action | Owner | Dependency | Status | Done evidence required |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **G0.1** | Check EXP-002/003/004 Billing Usage vs Credit (do not guess) | CHAT / existing automation | AWS Cost Explorer posting | **BLOCKED: provider lag** | Date-scoped Usage/Credit lines, link state snapshot |
-| 2 | **M1.3** | Get **private S3 EXP-004 model.tar.gz** into authorized local/Work runtime | WORK / CHAT when accessible | File transfer tool | **BLOCKED: model transfer not yet demonstrated** | Full file accessible privately, no secret URL in Git |
-| 3 | **M1.4** | Independently unpack + compare actual GGUF SHA256 and \`export_report.json\` | WORK / CHAT | M1.3 | TODO | SHA256 + manifest + script output |
-| Auxiliary | **M2.2** | Reconcile contradictory 9/5/6 vs 10/1/9 EXP-003 grade counts | CHAT | Existing GitHub JSON | TODO (parallel allowed) | One script-explained rating + errata |
-| Next | **M2.1** | Review priority critical claims in 48-case posttraining benchmark | CHAT / reviewer | Existing dataset | TODO (parallel allowed) | Per-row reviewed sources + ambiguity notes |
-| After M1.4 | **M1.5** | Test verified GGUF locally in second runtime | WORK | M1.4 | TODO | Actual inference logs and timing |
-| After M1.5 | **M2.3** | Run 48 new prompts against actual GGUF | WORK / CHAT | M1.5, reviewed labels | TODO | 48 raw outputs + model hash |
+| **1 (main)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **IN_PROGRESS / SOURCE ONLY** | `web/launch.py`, `web/test_launch.py`; unit/mock and real runtime tests **NOT YET RUN** |
+| **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **IN_PROGRESS / PARTIAL INVENTORY** | `knowledge/sources/coverage_v1.json` + `README.md`; **no individual document cleared yet** |
+| **3 (web blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: file transfer not demonstrated** | Actual GGUF hash, real extracted report |
+| **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | TODO | 5+ actual inference outputs and timing |
+| **5** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | TODO | Actual text files, manifest, provenance and retrieval QA |
+| **6** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | TODO | Recorded functional desktop test and source/gap review |
+| Parallel audit | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | TODO | One rubric + reproducible script/errata |
+| Billing | **G0.1** | EXP-002/003/004 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | BLOCKED (provider lag) | Exact Usage/Credit when posted |
+| **DEFERRED** | **M4/M5** | Android device, Termux performance, APK | WORK / OWNER | **W1.7 + K1.6/K1.7** | **HOLD — DO NOT START** | No Android activities before web/library signoff |
 
-**If transfer is blocked:** investigate exactly the missing connector/runtime permission, put it in the handoff, and use M2.2 / M2.1 as parallel items; **do not replace this with a new GPU training experiment**.
+**Owner decision:** Deliver **working web app + substantially complete offline knowledge pack before Android**, while preserving the independent 0.6B model research. Do not move Android items out of HOLD because it might be easier to code. For W1/K1 exact DoD see [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md).
 
+## W1 / K1 current delivery tasks
+
+| ID | Task | Owner | State | Evidence / issue |
+| --- | --- | --- | --- | --- |
+| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **IN_PROGRESS — SOURCE ONLY** | [Launcher](../web/launch.py), [tests not yet executed](../web/test_launch.py), [spec](WEB_FIRST_PLAN.md) |
+| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | BLOCKED M1.4 | Actual model transcript and performance |
+| W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | TODO | Browser and accessibility evidence |
+| W1.4 | Three modes with truthful source use | CHAT | TODO | Real model and library integration tests |
+| W1.5 | Local chat history persistence/export/delete | CHAT | TODO | Tested privacy behavior |
+| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | TODO | Real test run logs |
+| W1.7 | Full web MVP demo acceptance | CHAT / WORK | HOLD until W1.2–W1.6 and K1 integration | Demonstrated usable local app |
+| K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT | **IN_PROGRESS — rights policies checked, docs pending** | [12-domain inventory](../knowledge/sources/coverage_v1.json) + [publisher policy notes](../knowledge/sources/README.md) |
+| K1.2 | Rights-cleared original offline source texts | CHAT / reviewer | TODO | Exact rights, files/checksums |
+| K1.3 | Extract stable source/document/section passages | CHAT | TODO | Parser/metadata tests |
+| K1.4 | Accent-insensitive passage search and document browsing | CHAT | TODO | Retrieval QA |
+| K1.5 | AI answer grounded in actual cited original passages | CHAT | TODO | No-fabricated-sources tests |
+| K1.6 | Independent risky-claim validation, 12-topic scope/gaps | CHAT / reviewer | TODO | Review log/coverage matrix |
+| K1.7 | Usable offline library UI with source details | CHAT / WORK | TODO | Functional web acceptance |
+ 
 ## All milestone tasks (checklist with status and owner)
 
 | ID | Task | Owner | State | Evidence / issue |
@@ -62,7 +84,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **M3.6** | Compare V3 vs V2/base on same controlled conditions | CHAT | HOLD | Per-case graded outputs |
 | **M3.7** | Select/reject V3 and export winner to GGUF | CHAT | HOLD | Release candidate checksum |
 | **M3.8** | Decide if any further cycle is justified | CHAT / OWNER | HOLD | Evidence-led choice, not credit spending |
-| **M4.1** | Arrange real Android/Work test with device access | OWNER / WORK | BLOCKED (device access) | Device/os and test consent |
+| **M4.1** | Arrange real Android/Work test with device access | OWNER / WORK | **HOLD (after W1.7 + K1.6/K1.7)** | Device/os and test consent |
 | **M4.2** | Transfer correct GGUF, build llama.cpp + bridge on phone | WORK | TODO | Installation log/model hash |
 | **M4.3** | Start both localhost processes via Termux | WORK | TODO | Actual startup log |
 | **M4.4** | Airplane-mode Vietnamese dialogue + restart test | WORK / OWNER | TODO | 10+ prompts, evidence |
@@ -70,7 +92,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **M4.6** | Measure RAM, speed, battery, temperature and storage | WORK / OWNER | TODO | Measured method/device table |
 | **M4.7** | Fix device issues/port conflicts/encoding/timeouts | WORK | TODO | Repro logs and tests |
 | **M4.8** | Make evidence-driven Android performance decision | CHAT / WORK | TODO | Baseline to target comparison |
-| **M5.1** | Choose final native Android architecture | WORK / CHAT | HOLD (M4 data) | One ADR decision |
+| **M5.1** | Choose final native Android architecture | WORK / CHAT | HOLD (web & corpus + M4 data) | One ADR decision |
 | **M5.2** | Design secure model import/cache/checksum UX | WORK | TODO | Actual import flow |
 | **M5.3** | Create and audit document rights/source registry | CHAT / reviewer | TODO | Permissive rights + provenance |
 | **M5.4** | Full original offline text indexing and citations | CHAT / WORK | TODO | Retrieval evaluation |

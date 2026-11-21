@@ -1,8 +1,10 @@
 # Agent operating instructions — Apocalypse AI
 
+> **LATEST OWNER PIVOT (2026-11-21):** **Web-first and source-library-first.** Read `docs/WEB_FIRST_PLAN.md` and `docs/EXECUTION_BOARD.md`; build a usable local desktop-browser AI web app with full verifiable offline reference passages **before** Android device work. Android M4/M5 **HOLD** until W1.7 & K1.6/K1.7. Keep Qwen3-0.6B model as conversational star; no cloud endpoint assumed; source rights/accuracy required.
+
 > **MANDATORY CURRENT ENTRYPOINT (2026-11-21):** Read `docs/MASTER_PLAN.md` (contract and acceptance gates) then `docs/EXECUTION_BOARD.md` (single current queue) **BEFORE** historic roadmaps or experiments. Pick only 1 active task + 1 independent auxiliary task, use stable task ID in commits and update both board and `docs/WORK_HANDOFF.md` with actual evidence after every meaningful session. Historical instructions below remain only if they do not conflict with these documents. **Do not launch more GPU jobs just to use credits.**
 
-Read `README.md`, `docs/MASTER_PLAN.md`, `docs/EXECUTION_BOARD.md`, `docs/HANDOFF.md`, `docs/STATE.md` and latest experiment report before acting.
+Read `README.md`, `docs/MASTER_PLAN.md`, `docs/WEB_FIRST_PLAN.md`, `docs/EXECUTION_BOARD.md`, `docs/HANDOFF.md`, `docs/STATE.md` and latest experiment report before acting.
 
 ## Latest product architecture — 2026-11-21
 

@@ -6,11 +6,15 @@
 
 > **Current operating rule:** Owner authorized bounded autonomous GPU experiments while estimated AWS promotional credit remains above $50; see [AWS operations policy](docs/OPERATIONS.md). This is not a guarantee of zero real-money charges. No always-on endpoints. Suspend new spending on uncovered charges, resource anomalies or insufficient balance.
 
+## Current execution priority — browser web app + offline reference library FIRST
+
+**Latest owner decision (2026-11-21):** [WEB-FIRST PLAN](docs/WEB_FIRST_PLAN.md) — finish a real desktop-browser model-backed web app and a broad trustworthy offline source library **before Android work**. The 0.6B model remains the main conversational component. Existing `android/bridge.py` + `android/web/index.html` are browser-native scaffolds and will be reused; this is **not yet a verified desktop-model integration**. [Execution board](docs/EXECUTION_BOARD.md) defines W1.1 main task and K1.1 source-inventory auxiliary task. Android M4/M5 are HOLD.
+
 ## Start here — master plan and live work board
 
 **[MASTER PLAN — product end-to-end, 6 milestones and measurable gates](docs/MASTER_PLAN.md)** is the authoritative future-work plan. **[EXECUTION BOARD — active task IDs, current blockers, and owners](docs/EXECUTION_BOARD.md)** is the only live task queue. ChatGPT, Work and contributors must use this pair *before* selecting a task or launching more AWS jobs. Older `docs/ROADMAP.md` and `docs/WORK_HANDOFF.md` contain historical snapshots and may mention superseded states; use raw experiment evidence to reconcile discrepancies.
 
-**Current priority:** independently retrieve/verify EXP-004 V2 GGUF, run it on a second runtime, source-review the new 48-case evaluation, reconcile contradictory EXP-003 provisional scores, then collect real Android measurements. Do not automatically start new LoRA experiments while 21 Nov Usage/Credit offset remains unresolved.
+**Current priority:** desktop browser launcher and real V2 GGUF inference, plus credible source inventory and original offline document library. Benchmark/source QA follows; **Android only after usable web and vetted corpus**. Do not automatically start new LoRA experiments while 21 Nov Usage/Credit offset remains unresolved.
 
 ## Current model checkpoint (research-only)
 

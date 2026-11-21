@@ -1,5 +1,7 @@
 # Roadmap / Experiment gates
 
+> **LATEST OWNER ORDER (2026-11-21):** Browser web app + broad verified offline reference pack BEFORE Android. See `docs/WEB_FIRST_PLAN.md` and `docs/EXECUTION_BOARD.md`. This older roadmap is historical and may contain outdated priority statements.
+
 > **HISTORICAL ROADMAP — not the live task queue.** As of 2026-11-21 use [MASTER_PLAN.md](MASTER_PLAN.md) for the current product contract and milestone gates, and [EXECUTION_BOARD.md](EXECUTION_BOARD.md) for live priorities/owners. Older checklist lines below may reflect superseded intermediate states or incomplete EXP-003 rating summaries; do not launch a job based on these alone.
 
 ## 2026-11-21 — revised priorities: model-first, two deliverables
