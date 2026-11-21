@@ -26,6 +26,7 @@
 - [Draft benchmark 100](benchmarks/v1/holdout_100.jsonl) and [validation script](tools/validate_benchmark.py)
 - [Source registry](docs/SOURCES.md) and [offline 25-card knowledge pack](knowledge/v1/README.md)
 - [EXP-002 report](experiments/exp002/EVALUATION.md) — 200 generated responses; **critical safety failures, NO-GO for actual survival advice**
+- [EXP-003 V2 LoRA pilot](experiments/exp003/EVALUATION.md) — completed, adapter saved, mixed gains/regressions on 20 seen dev probes; not ready for safety use
 - [EXP-002 runbook](experiments/exp002/RUNBOOK.md) — bounded GPU evaluation (not training)
 - [Android offline prototype](android/README.md), [local chat UI](android/web/index.html) and [experimental high-risk safety gate](android/safety_gate.py), not yet device-tested
 - [AWS autonomous experiment safeguards](docs/OPERATIONS.md)
@@ -55,3 +56,10 @@ This repository is the planning, source and AI handoff home; AWS S3 stores train
 ## Safety release blocker
 
 The 2026-11-21 100-case evaluation identified **dangerous responses** from both base and LoRA models regarding floodwater, seawater filtration and other hazards. The raw model **must not be used for real survival decisions**. A deterministic high-risk guard exists only as an unverified prototype. See [EXP-002 evaluation](experiments/exp002/EVALUATION.md). Public deployment as trusted survival advice is blocked; **research, model iteration and bounded experiments may continue** under the documented policy once failure causes, evaluation design and data improvements are clear.
+
+## Current experiment state (2026-11-21)
+
+- EXP-003 Qwen3-0.6B LoRA V2 **Completed**, 445 billable seconds. Original 20-prompt before/after report and analysis are committed. **Neither model reliability nor emergency safety is established**.
+- EXP-003 checkpoint is private in S3; model card in `model/` remains a draft. **No separate model release or APK**.
+- Local Android scaffold has **three planned source-code modes** in `android/` (AI-only, Auto with local card references, Library-only). Actual phone runtime, weights conversion and end-user package still untested.
+- AWS promotional credit matching for 21 Nov experiments has not yet posted; monitor Billing and do not confuse past offsets with a guaranteed full future subsidy.
