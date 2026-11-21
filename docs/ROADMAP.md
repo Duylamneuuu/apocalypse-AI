@@ -5,7 +5,7 @@
 - [x] EC2 `g4dn.xlarge` smoke test; device NVIDIA detected; terminated.
 - [x] SageMaker pilot Qwen3-0.6B LoRA `lastsignal-lora-pilot-20261120-a` completed.
 - [x] Verify SageMaker compute cost offset by promotional credit in Cost Explorer.
-- [ ] Verify earlier EC2 compute line and any matching Credit (planned 21 Nov 2026).
+- [x] Verify EC2 compute + EBS gp3 fees were offset by Credit in Cost Explorer (confirmed 21 Nov 2026; estimated bill).
 - [ ] Inspect existing `model.tar.gz` and `pilot_eval.json`; distinguish job success from model quality.
 - [x] Version the exact training script and dataset snapshot from S3 in this repository (`experiments/exp001/`, `data/prototype-v1/`).
 - [ ] Audit synthetic examples for factual accuracy with authoritative references.
