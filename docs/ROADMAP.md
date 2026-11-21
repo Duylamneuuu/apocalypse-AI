@@ -18,7 +18,8 @@
 
 ## Phase 1 — Controlled research with delegated bounded compute
 
-- [ ] Run EXP-002 Qwen3-0.6B base vs LoRA 100-case comparison and manually grade; job `lastsignal-benchmark100-20261121-a` submitted (2026-11-21). Separate English testing remains TBD.
+- [x] Run EXP-002: 100-case base vs LoRA comparison, 200/200 outputs, 873 SageMaker billable seconds. Preliminary safety review found **critical unsafe answers**; see `experiments/exp002/EVALUATION.md`.
+- [ ] Manually score all 100 responses and correct source-verified high-risk dataset issues. Do not repeat training until addressed; separate English testing remains TBD.
 - [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
 - [ ] Try Qwen or another smaller 300–360M model, if licensing and runtime permit.
 - [ ] Curate training examples with evidence and source attribution.
@@ -38,7 +39,7 @@
 
 ## Phase 3 — Validation and iteration
 
-- [ ] Strengthen a curated, verified offline knowledge pack.
+- [ ] Strengthen curated, **source-reviewed** offline reference pack and test high-risk external safety gate (new experimental `android/safety_gate.py`).
 - [ ] Expand evaluation to unknown scenarios, ambiguous prompts, harmful assumptions and source conflicts.
 - [ ] Document limitations prominently; this remains a hobby/research experiment.
 
@@ -48,3 +49,7 @@
 - `exp/<experiment>`: isolated training/evaluation changes.
 - Each run gets an EXP record, cost cap, terminal-state verification and a clear user approval.
 - No credentials, presigned URLs or full model weight blobs in Git.
+
+## Product safety gate — 2026-11-21
+
+EXP-002 disclosed dangerous advice about drinking floodwater or seawater filtered through cloth, generator/garage CO and floodwater electricity. **Raw base or LoRA model is NO-GO for a survival-assistance release.** The Android bridge now bypasses LM answers for recognized high-risk prompts, but this rule-based guard is not certified or comprehensive. See [`../experiments/exp002/EVALUATION.md`](../experiments/exp002/EVALUATION.md). No further fine-tuning until a plan to address the benchmark failures is documented.
