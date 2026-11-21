@@ -1,6 +1,6 @@
 # Roadmap / Experiment gates
 
-## Phase 0 — No new paid GPU until approval
+## Phase 0 — Validate before scaling GPU
 
 - [x] EC2 `g4dn.xlarge` smoke test; device NVIDIA detected; terminated.
 - [x] SageMaker pilot Qwen3-0.6B LoRA `lastsignal-lora-pilot-20261120-a` completed.
@@ -13,9 +13,9 @@
 - [ ] Author, source-review and freeze the 100 genuinely unseen benchmark questions.
 - [ ] Compare baseline and trained outputs without contaminating evaluation.
 
-**Gate:** No new EC2, SageMaker training, endpoint or notebook until **user explicitly approves that specific billable experiment**.
+**Updated delegation 2026-11-21:** Owner permits autonomous **bounded** GPU experiments while promotional credits remain >$50. Follow `docs/OPERATIONS.md`: check balance/offsets, one GPU job at a time, finite runtime, stop on un-offset costs or anomalies. No always-on paid endpoints.
 
-## Phase 1 — Controlled research after approval
+## Phase 1 — Controlled research with delegated bounded compute
 
 - [ ] Establish baseline Qwen3-0.6B Vietnamese / English score.
 - [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
