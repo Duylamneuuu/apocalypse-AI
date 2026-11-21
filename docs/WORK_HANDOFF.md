@@ -1,0 +1,51 @@
+# Work / ChatGPT branch handoff — single source of truth
+
+**Last project decision: 2026-11-21.** Use this file before any new ChatGPT / Work / Codex session, and update it after every meaningful code change, experiment or strategic decision. Link commits and real evidence.
+
+## Owner's product brief (current)
+
+This is a **fun experimental offline AI project**, mainly to learn and use available AWS promotional credit responsibly. Keep **Qwen3-0.6B** as the default base for size and speed; don't drift to larger models without data and a clear reason. TWO independently useful deliverables:
+1. **Fine-tuned Vietnamese-oriented 0.6B model**, improved iteratively, eventually open-sourced for people to download and experiment with.
+2. **Offline Android app** running that model as the main conversational engine, plus an **optional, reliable local survival reference library** for source lookup and direct manual browsing.
+
+**Model-first, not document-first.** AI can answer general questions without always searching; for high-stakes factual advice, retrieved sources and conservative uncertainty should take priority. Do not imply the app is a certified real emergency device.
+
+**Repo strategy:** Keep this one private GitHub engineering repo now. `model/` holds release prep; `experiments/` training; `android/` app; `knowledge/` documents; `benchmarks/` evaluation. When ready, publish model adapters/weights on Hugging Face as an independent model repo. A second GitHub repo is optional later, **not required now**.
+
+## State verified from repository (not live AWS)
+
+- Branch `main` includes EXP-001 LoRA pilot and EXP-002 100x2 answer comparison.
+- EXP-002 achieved 200/200 nonempty **outputs** (not accuracy); 873 SageMaker billable seconds; dangerous incorrect high-risk responses.
+- Latest experiments: see `experiments/exp002/EVALUATION.md`.
+- 100 draft holdout questions, 25 source-linked but unreviewed knowledge cards, BM25 retriever.
+- Android Termux/llama.cpp + localhost Python/web bridge is **scaffolding**; has not been verified on a real device.
+- AWS Billing 20 Nov showed credits offsetting EC2 and first SageMaker pilot. **EXP-002's specific credit offset was still unverified at the last documented audit.** Check Billing before future paid compute.
+- AWS GPU authorization: owner permits **bounded, value-justified experimental jobs while estimated promotional credit remains above $50**, per `docs/OPERATIONS.md`. One job at a time, max first-run 3600 seconds, cost check, no permanent endpoints; suspend new paid jobs if Billing shows uncovered charges or other anomalies.
+
+## Current highest-priority work
+
+1. **Score EXP-002 fully** (remaining unreviewed cases), verify safety-relevant benchmarks against cited authoritative sources, document error classes. Do not treat synthetic labels as unquestioned ground truth.
+2. **Develop model-focused data improvement and training plan**, separate from Android: fix repeated unsafe/incorrect patterns and strengthen Vietnamese answers and reasoning; never train on frozen benchmark V1.
+3. **Ensure model is distributable independently**, prepare adapter load steps, future GGUF conversion and model card under `model/`. Do not publish unfinished weights as a safety tool.
+4. **App integration in parallel**: plan UI modes AI-only / auto source-aided / library; existing `android/bridge.py` currently always retrieves and is a prototype.
+5. **Run real Android test** when device access is possible; do not claim this pass from source code alone.
+
+## What can ChatGPT handle vs Work?
+
+**ChatGPT + GitHub/AWS plugins:** research, write GitHub source/docs, prepare datasets/scoring tools, read AWS jobs/cost, run bounded GPU experiments when justified, inspect S3 and record results.
+
+**ChatGPT Work:** when sustained browser/GUI/Android emulator/local desktop access is needed, use Work mode and this repo's docs as starting point. Do not pretend a connector in Chat mode can control a local Android device. Handoff should specify exact unfinished action and expected evidence; Work should commit changes back to this repo.
+
+## Update contract for any agent
+
+For EVERY meaningful working session:
+- Read `README.md`, `AGENTS.md`, `docs/DUAL_TRACK_ARCHITECTURE.md`, this file, `docs/ROADMAP.md` and the latest experiment report.
+- Check the latest GitHub branch and avoid overwriting another agent's work.
+- Keep model and app progress separately visible. Edit source/tests/documents, commit and provide a GitHub commit/PR link.
+- Record **done**, **not tested**, **blockers**, **next action** and **AWS cost/cleanup** if relevant; do not turn estimates into verified facts.
+- Protect holdouts; don't paste private S3 URLs with credentials or tokens into Git.
+- If automation/paid GPU is launched, verify terminal state, duration and billing; do not promise more work outside this session unless an actual scheduled task is set up.
+
+## One-line brief for a new Work chat
+
+“Read `Duylamneuuu/apocalypse-AI` starting at `docs/WORK_HANDOFF.md`; continue the model-first 0.6B offline AI project (independent open-source model + Android app with optional source library). Prioritize checking EXP-002 failures and model improvement, use approved bounded AWS experiments only when justified, and commit all meaningful results back to GitHub.”
