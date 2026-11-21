@@ -32,3 +32,10 @@ The first 55-example LoRA learned some terse formatting but regressed on plannin
 - Cost gate from `docs/OPERATIONS.md`: inspect estimated promo credit >$50, recent un-offset GPU charges and currently running instances before launch. Stop/alert if anomalies. Confirm Usage/Credit after AWS billing catches up.
 
 **Status:** planning only. We are not automatically invoking this plan on writing it; new training should wait until data and evaluation prerequisites are actually complete.
+
+## 2026-11-21 candidate dataset milestone
+
+- Added `data/sft-v2/candidates.jsonl`: **141 candidates** (72 topic-source-linked, 39 logic/negation, 30 programmatically checked arithmetic). All are Vietnamese and unique after accent normalization; **zero exact normalized question overlap** with 55 previous train samples or V1 100-case benchmark.
+- Added `tools/validate_sft_v2.py` and unit tests. **5/5 local Python unit tests passed** (sample fixtures); main candidate corpus also passed independent JS structural/arithmetic integrity checks via GitHub connector.
+- These are **not independently source/expert validated**, so `training_ready` intentionally remains **false**. Data curation and human/source review are the next steps before an EXP-003 paid training run.
+- Create a truly blind final benchmark separate from the now-analysed V1 dev set. No GPU has been started for this milestone.
