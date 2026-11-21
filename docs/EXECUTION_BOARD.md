@@ -28,7 +28,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **IN_PROGRESS / 13 CANDIDATES, 12/12 TOPICS** | `knowledge/sources/candidates_v1.jsonl`: 13 candidates; cardiac arrest first-aid candidate added; **0 offline documents rights-cleared**, first-aid breadth incomplete |
 | **3 (now main blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: file transfer not demonstrated** | Actual GGUF hash, real extracted report |
 | **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | TODO | 5+ actual inference outputs and timing |
-| **5** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | TODO | Actual text files, manifest, provenance and retrieval QA |
+| **5 (in progress)** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | **SCHEMA/SEARCH MOCK-TESTED; REAL CORPUS 0** | `knowledge/document_library.py`, `knowledge/approved/README.md`; 35 Python tests + Node mock CI PASS; **0 source-approved offline passages** |
 | **6** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | TODO | Recorded functional desktop test and source/gap review |
 | Parallel audit | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | TODO | One rubric + reproducible script/errata |
 | Billing | **G0.1** | EXP-002/003/004 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | BLOCKED (provider lag) | Exact Usage/Credit when posted |
@@ -43,17 +43,17 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real model pending W1.2** |
 | W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | BLOCKED M1.4 | Actual model transcript and performance |
 | W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **IN_PROGRESS — CI MOCK TEST PASS** | Desktop CSS, readiness, clear/export, Ctrl+Enter; [CI run 44885954004](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44885954004) (20 Python tests + Node smoke PASS); **real GUI/model not tested** |
-| W1.4 | Three modes with truthful source use | CHAT | TODO | Real model and library integration tests |
+| W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: approved-only auto retrieval, mock verified** | Draft AI cards explicitly separate; live GGUF/real source corpus pending |
 | W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — manual JSON export/clear only** | No durable persistence; privacy and restore tests still TODO |
-| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **IN_PROGRESS — CI HTTP & NODE PASS** | [CI run 44885954004](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44885954004): Python 20/20, Node DOM smoke PASS; **real browser/GGUF acceptance remains TODO** |
+| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **IN_PROGRESS — 35 Python + Node mock PASS** | [CI run 44887071958](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44887071958); real browser/GGUF/third-party source acceptance still TODO |
 | W1.7 | Full web MVP demo acceptance | CHAT / WORK | HOLD until W1.2–W1.6 and K1 integration | Demonstrated usable local app |
 | K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT | **IN_PROGRESS — 13 candidates across 12/12 topics, not licensed yet** | [12-domain inventory](../knowledge/sources/coverage_v1.json), [13 candidates](../knowledge/sources/candidates_v1.jsonl), validator previously 5/5 PASS; newly added candidate only structurally checked |
-| K1.2 | Rights-cleared original offline source texts | CHAT / reviewer | TODO | Exact rights, files/checksums |
-| K1.3 | Extract stable source/document/section passages | CHAT | TODO | Parser/metadata tests |
-| K1.4 | Accent-insensitive passage search and document browsing | CHAT | TODO | Retrieval QA |
-| K1.5 | AI answer grounded in actual cited original passages | CHAT | TODO | No-fabricated-sources tests |
+| K1.2 | Rights-cleared original offline source texts | CHAT / reviewer | **BLOCKED: no human-reviewed rights cleared** | 0 original documents; no copies embedded |
+| K1.3 | Extract stable source/document/section passages | CHAT | **PARTIAL: strict JSONL passage contract, no PDF extractor** | `knowledge/document_library.py`; checksums/section IDs, synthetic fixture tests only |
+| K1.4 | Accent-insensitive passage search and document browsing | CHAT | **PARTIAL: local BM25 on approved passages, mock tested** | `/library/search`, `/library/documents`, actual curated corpus still empty |
+| K1.5 | AI answer grounded in actual cited original passages | CHAT | **PARTIAL: source-gated auto context and citation schema** | Python HTTP mock confirms no old draft-card citation; real Qwen test pending |
 | K1.6 | Independent risky-claim validation, 12-topic scope/gaps | CHAT / reviewer | TODO | Review log/coverage matrix |
-| K1.7 | Usable offline library UI with source details | CHAT / WORK | TODO | Functional web acceptance |
+| K1.7 | Usable offline library UI with source details | CHAT / WORK | **PARTIAL: 2 separated tabs, empty state, mock tested** | Node DOM smoke PASS; real browser, corpus and user acceptance pending |
  
 ## All milestone tasks (checklist with status and owner)
 
