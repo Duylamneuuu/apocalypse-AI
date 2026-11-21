@@ -1,9 +1,11 @@
 # AI Tận Thế / LastSignal — MASTER PLAN v1.0
 
 **Approved product direction:** model-first, two deliverables, hobby/research project.  
-**Baseline date:** 2026-11-21. **Document owner:** repository project owner.  
+**Baseline date:** 2026-11-21. **Revision:** v1.1, web-first owner pivot (2026-11-21). **Document owner:** repository project owner.  
 **Status:** EXECUTION PLAN; a checked box is only valid with evidence, never because code exists.  
 **Authoritative task status:** [EXECUTION_BOARD.md](EXECUTION_BOARD.md). Latest experiment facts are in their experiment RESULTS; AWS facts must be read live before spending. Historic ROADMAP/HANDOFF notes are append-only archives and might describe superseded states.
+
+> **LATEST OWNER PRIORITY:** Finish a **usable browser web app with real Qwen3-0.6B V2 AI and a broad, verified, legally reusable offline reference pack** before any Android device testing or APK work. See [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md) and [EXECUTION_BOARD.md](EXECUTION_BOARD.md). Android phases M4/M5 are **HOLD until W1.7 and K1.6/K1.7 exit criteria pass**. Model remains the conversational star, not a document-only experience.
 
 > **Anti-drift rule:** The next agent may work only on an unblocked item in the current milestone or a truly independent parallel item explicitly listed in the board. No speculative experiments, feature sprawl, new repositories, or release promises without updating this plan and board first. This document is the product contract, not a list of suggestions.
 
@@ -19,15 +21,23 @@ Deliverable A's minimum credible completion:
 3. Explicitly sourced, *independently reviewed* safety-critical evaluation labels and comparisons with original Qwen baseline. Include individual unsafe failures, not only summary scores.
 4. Clear experimental limitations. **Never claim error-free survival advice**; no real emergency guidance marketing.
 
-### Product B — offline Android app (SECONDARY; still essential)
+### Product B — usable web app FIRST, Android port LATER (SECONDARY; still essential)
 
-Android phone runs the **same compact model as the primary conversational AI**, entirely offline once installed/downloaded. Complement it with a local reputable reference pack. Three modes:
+**Immediate second deliverable:** desktop-browser web app where the actual fine-tuned compact model serves as the conversational engine **locally** (llama.cpp + Python loopback), plus an offline reference library containing legally usable original passages. This must work before Android work resumes. A hosted Vercel page alone is not a local-model inference backend. See [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md) for W1 and K1 acceptance details.
+
+**Eventually:** port the proven web experience, the **same compact model** and the vetted knowledge pack to an Android phone for offline use. Three modes:
 - **AI only:** model replies without retrieval, with source status accurately labeled.
 - **Auto AI + library (default):** local retrieval when the question benefits from grounding, local source passages displayed, model does the explanation/reasoning.
 - **Library:** browse/search original permitted-to-distribute offline reference content without model.
 - High-risk behavior must remain conservative; current safety gate is a narrow prototype, **not a reliable safety certification**.
 
-Deliverable B's completion has two independent levels:
+Deliverable B has THREE independent gates:
+
+- **W1 Web MVP:** real model-backed Vietnamese chat in a desktop browser, usable local UI/history, source-linked offline library, evidence from actual inference. No public remote endpoint necessary.
+- **K1 Library corpus:** proper publisher/license/version manifest, offline original passages across the 12 core domains, source review and missing-topic register; 25 existing draft AI cards alone DO NOT count.
+- **After W1 and K1 only:** Android testing and app packaging.
+
+Historical Android levels (deferred):
 - **B0 Technical demo:** real Android phone runs GGUF + bridge locally with airplane mode ON, chats in Vietnamese, reads local cards, stores no cloud dependence, and has measured cold start, memory, tokens/s, battery and heat. Termux + local browser acceptable.
 - **B1 App release:** reproducible installable Android APK with onboarding, model provisioning/import, local data and reasonable UX. This is **not achieved** merely by a working local HTML prototype.
 
@@ -57,20 +67,24 @@ Sources: [EXP-004 RESULTS](../experiments/exp004/RESULTS.md), [EXP-003 evaluatio
 
 **Documentation inconsistency found:** older sections of \`docs/ROADMAP.md\`, \`docs/HANDOFF.md\`, \`docs/STATE.md\` and the model card can describe already-finished work as pending. \`experiments/exp003/HEAD_TO_HEAD_20.md\` records V2 vs V1 **10 improved/1 worse/9 tied** on one reconstructed rating, while another earlier narrative records **9/5/6**; treat cross-report model gain counts as **UNRECONCILED** until the source JSON, rubric and script are compared. Neither is expert-graded. Do not quote these as definitive accuracy.
 
-## 3. Execution order and critical path
+## 3. NEW execution order and critical path — WEB-FIRST
 
-The phases below are **milestone gates**, not dates. A phase can have a small parallel workstream where explicit; do not start the next GPU or major feature because it is interesting.
+The original model and Android tasks are retained with stable IDs, but **their execution order changed by explicit owner decision on 2026-11-21**. Use [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md) for detailed W1/K1 DoD, and [EXECUTION_BOARD.md](EXECUTION_BOARD.md) for live next tasks.
 
-| Phase | Outcome | Hard prerequisite / exit gate |
-| --- | --- | --- |
-| **M1 — Make model portable** | V2 GGUF can be retrieved, checksum verified, loaded on a second runtime | True artifact and evidence; no new fine-tuning |
-| **M2 — Establish quality baseline** | Run 48-case post-training evaluation, inspect dangerous errors and baseline, audit labels | Reproducible raw outputs + reviewed failure taxonomy, measured vs Qwen; no unverified accuracy claim |
-| **M3 — Improve model deliberately** | Focused V3 only if evaluation identifies testable defects, dataset independent and eligible | Verified data+holdouts, single bounded experiment, identical comparisons, documented go/no-go |
-| **M4 — Real-device offline validation** | Actual Android B0 prototype tested with Q4 checkpoint | Airplane mode, latency/RAM/thermals/battery measurements and reproducible logs |
-| **M5 — Build app/document product** | App UI with true offline sources, reliable lookup, hardened local operation; B1 candidate | Source rights, reproducible build, functional offline tests, no false source citations |
-| **M6 — Release and handoff** | Research model published when permissible; app research APK only when ready | Documentation, licenses, model card, known failures, release smoke suite and explicit go/no-go |
+| Order | Milestone | Outcome | Mandatory gate |
+| --- | --- | --- | --- |
+| **1 (active)** | **W1 — Local web AI MVP** | Real Qwen3-0.6B V2 answers through usable desktop browser UI + reused loopback bridge | Real model transferred/hashed (M1.3–M1.4), launched on desktop, actual chat/UX tests W1.1–W1.7 |
+| **2 (parallel active)** | **K1 — Full offline document library** | Broad topic coverage with trustworthy, rights-cleared **original** locally searchable passages; AI grounded in those references | Document manifest, reuse rights, source review and retrieval tests K1.1–K1.7 |
+| **3 (model improvement)** | **M2 then M3 — research quality** | Real new 48-case run, baseline and reviewed defect taxonomy; V3 only if measurement justifies | Evaluations with sources and leaks managed, AWS billing gate for training |
+| **4 (HOLD)** | **M4 — Physical Android validation** | Transfer the **proven** web experience and verified model+corpus onto phone | **No start until W1.7 and K1.6/K1.7 are complete** |
+| **5 (HOLD)** | **M5 — Android app/APK** | Reuse shared logic and build native install package | M4 real device evidence; no speculative APK |
+| **6 (OWNER GATE)** | **M6 — Research release** | Independently published experimental model and optionally app | Rights, model card, known failures, explicit release decision |
 
-**Overlap permitted:** M2 documentation/data review can run alongside M1 model-transfer tasks; M4 B0 can start after M1 artifact verification even if M3 model improvements remain unfinished. M5 source-license research can proceed before M4; do not pretend full app works until device test. M6 never starts automatically.
+**Model artifact M1:** EXP-004 GGUF conversion itself is complete, while **M1.3–M1.5 transfer/independent runtime testing are prerequisites for real W1 web inference**. They are included in Stage 0–1; Android access is not required.
+
+**Explicitly permitted concurrency:** W1.1 desktop launcher/frontend work can progress using stubs while M1.3 transfer is blocked; K1.1 independent source rights/coverage inventory can proceed in parallel. One principal task + one independent auxiliary at a time.
+
+**Not permitted:** Further Android testing/build/Termux fixes while web and full reference library are incomplete; another LoRA job merely to spend AWS credit; marketing a Vercel-hosted page as running local inference without a real backend.
 
 ## 4. Detailed tasks and acceptance criteria
 
@@ -109,7 +123,7 @@ Legend: **DONE** verified evidence exists; **IN_PROGRESS** actively being worked
 - **M3.8 HOLD** — Repeat only when another **new** error hypothesis and reviewable dataset exists. Establish release candidate rather than indefinite rounds of LoRA.
 - **M3 exit:** Choice between baseline/V2/V3 justified by comparable data, known limits, reproducible artifact and rollback. **No promise of perfect correctness**.
 
-### M4 — Actual Android B0 offline proof
+### M4 — Actual Android B0 offline proof (ON HOLD until W1.7 + K1.6/K1.7)
 
 - **M4.1 BLOCKED on device access + M1** — Get owner/Work-assisted Android device testing; target S24+ first. Check storage, Android/Termux compatibility and do not require rooting.
 - **M4.2 TODO** — Transfer verified Q4 model (not generic untouched Qwen base), install/rebuild trusted \`llama.cpp\` and Termux Python locally. Pin package versions and checksum.
@@ -121,7 +135,7 @@ Legend: **DONE** verified evidence exists; **IN_PROGRESS** actively being worked
 - **M4.8 TODO** — Set realistic Android pass/fail performance targets **from observed data**, not guessed from 0.6B size. If poor, profile quantization/runtime settings before switching model size.
 - **M4 exit:** Working local-B0 prototype on **a real device** with evidence and honest limitations; still not APK or certified emergency assistant.
 
-### M5 — Usable app and genuine offline documents
+### M5 — Android port / APK after web + knowledge MVP (ON HOLD; K1 owns the library work first)
 
 - **M5.1 TODO** — Specify Android B1 packaging decision (native Kotlin/Compose with JNI llama.cpp vs bundled local service/WebView). Compare integration complexity, redistribution, security and startup cost; choose *one* maintainable design.
 - **M5.2 TODO** — Model distribution design: one-time import/download with checksum, storage quota, licensing and offline re-use. Prevent shipping the wrong base model and avoid silent model downloads on startup.
@@ -182,14 +196,15 @@ Agent operating loop (mandatory for every new chat/Work session):
 - More LoRA experiments solely to spend promotional credit.
 - Public safety/effectiveness claims.
 
-## 8. Immediate next *seven* actions — strictly ordered
+## 8. Immediate next actions — latest owner order
 
-1. **G0.1** Reconcile EXP-002/003/004 Usage vs promotional Credit when posted; record outstanding uncertainty; do not assume all offset.
-2. **M1.3** Obtain private EXP-004 archive on an authorized accessible filesystem (ChatGPT Work/owner-supported transfer), without publishing links.
-3. **M1.4** Verify extracted GGUF and report SHA256/bytes outside the SageMaker job; archive provenance evidence.
-4. **M1.5** Load GGUF in a second runtime; collect true Vietnamese inference timings/output; use B0 Android path if available, else desktop.
-5. **M2.2** Reconcile contradicting EXP-003 rating counts from source files; correct stale summary text.
-6. **M2.1** Source-review the high-risk draft labels in 48 V2 cases; freeze a reviewed revision and hash.
-7. **M2.3** Run actual GGUF on 48 V2 dev cases and save all raw outputs for further review.
+1. **W1.1 (main):** Make the current browser UI and local inference bridge runnable with one desktop command, initially smoke-tested with a stub until real GGUF is available.
+2. **K1.1 (auxiliary):** Build authoritative source and redistribution-rights inventory for 12 coverage domains; mark unresolved rights/claim reviews transparently.
+3. **M1.3–M1.4:** Transfer and verify actual EXP-004 private GGUF archive SHA256, then **W1.2:** real desktop-browser AI conversation.
+4. **K1.2–K1.4:** Build the legal offline **original text passages**, indexing and browse/search (not just the old 25 draft cards).
+5. **K1.5 / W1.4 / W1.7:** Grounded model+library integration and actual web acceptance testing. M2 evaluation may run alongside once real model is available.
+6. **After web & library acceptance:** resume M4/M5 Android work, then publication decisions under M6.
 
-**Hard pause before another training job.** No new model architectures, datasets, Android features or large cloud jobs outside these tasks until this sequence has visible progress. If #2 device transfer is blocked, work independently on #5–6 and record BLOCKED; do not invent another experiment.
+**AWS G0.1 billing reconciliation remains a background dependency for future PAID training**, not a reason to stop no-GPU web/library coding. Do not create another paid GPU job until credits are reconciled and model-quality evidence justifies a new one.
+
+See [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md) and [EXECUTION_BOARD.md](EXECUTION_BOARD.md). Do not prioritize Android simply because older entries still mention it.
