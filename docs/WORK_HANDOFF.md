@@ -83,3 +83,12 @@ For EVERY meaningful working session:
 - Added `android/test_modes.py` and `android/test_modes_http.py` (mock localhost HTTP routing). **Do not claim on-device testing**: Termux/llama.cpp, actual phone inference, model LoRA merge and APK not yet verified.
 - This is a functional **code scaffold** for two deliverables, not a released app; public source links require Internet to open, whereas locally stored claim text is offline.
 - Next Work task requiring device/browser access: install/confirm runtime on actual Android, test 3 modes with offline switch, capture logs, RAM, tokens/sec, heat/battery, and commit results.
+
+## 2026-11-21 05:06 UTC — EXP-003 completed and app modes merged
+
+- **EXP-003 GPU research job completed** at 05:04:14 UTC, `BillableTimeInSeconds=445`. Adapter and tokenizer exist in private S3. No EC2, SageMaker endpoint/notebook or active training jobs in us-east-1 as of 05:06 UTC.
+- Original EXP-003 `exp003_report.json` extracted from S3 and versioned in GitHub, plus `experiments/exp003/provisional_review_20.json` and [evaluation](../experiments/exp003/EVALUATION.md). 116 train/25 validation; training loss 2.6278, eval loss 2.3307 (NOT accuracy). On **20 selected development prompts**, 9 show improvement, 5 regress, 6 similar using *provisional* nonexpert labels. **Critical bad suggestions remain** (dirty rainwater, gasoline-smelling water, candle near curtain, CO hazards). Never present the V2 checkpoint as safe for actual emergency use.
+- Archived V2 model checkpoint **remains private**; no public model repo, merged GGUF or APK yet.
+- **Credit offset for EXP-002 and EXP-003 still pending 21 Nov Billing rows.** 2026-11-21 05:06 UTC: 8 grants, $217.91 posted, $217.76 estimated, no usage record for that date. Historical 20 Nov GPU credits were matched. Ongoing daily low-credit watch remains; do not assume future GPU jobs cost $0.
+- **App modes merged in PR #11:** UI + bridge support `ai_only`, `auto`, `library`; test cases added. Source-only prototype, not yet exercised on real Android/llama.cpp/airplane mode. Do not claim APK, live phone or GPU inference for app.
+- Next work priority: improve factual/source-reviewed SFT data and new blind evaluation set, plus test the three-mode bridge with Python and actual Android. Reconcile Billing when Cost Explorer catches up.
