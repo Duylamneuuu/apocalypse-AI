@@ -1,0 +1,63 @@
+# Approved offline reference corpus — K1.2–K1.4
+
+**CURRENT STATE: 0 approved documents / 0 original offline passages.** No actual publisher text is included here. This directory contains *instructions only*, not a safety-verified corpus.
+
+The pre-existing 25 `knowledge/v1/facts.jsonl` cards are **assistant-authored drafts**, not trusted original passages. Those remain separately viewable in the UI. The web app's **Auto AI + documents** mode can only feed passages from this folder into the model's cited-context field.
+
+## Offline corpus contract
+
+Provide exactly two UTF-8 JSONL files **only after individual human review of the exact content and rights**:
+
+**`manifest.jsonl`:** one JSON record per approved document with:
+
+```json
+{
+  "document_id": "EXAMPLE:DOC-1",
+  "topic": "water",
+  "title": "Exact publisher document title",
+  "publisher": "Publisher name",
+  "source_url": "https://publisher.example/document",
+  "language": "vi",
+  "rights_review": "CLEARED_PER_DOCUMENT",
+  "permissible_offline_copy": true,
+  "rights_evidence_url": "https://publisher.example/license",
+  "rights_verified_by": "name-of-human-reviewer",
+  "source_fact_review": "INDEPENDENT_REVIEWED",
+  "fact_review_evidence": "link-to-documented-factual-review",
+  "fact_reviewed_by": "name-of-independent-reviewer"
+}
+```
+
+**`passages.jsonl`:** one record per original retained, reviewed passage:
+
+```json
+{
+  "passage_id": "EXAMPLE:P-1",
+  "document_id": "EXAMPLE:DOC-1",
+  "section": "Original page/heading/section",
+  "text": "Exact legally retained passage, with any translation separately licensed/reviewed.",
+  "text_sha256": "<sha256 of UTF-8 text bytes>"
+}
+```
+
+These snippets are **schema examples**, not licenses or approved material. Never copy them into production unchanged. Only 12 fixed topic IDs are allowed; see `knowledge/document_library.py`.
+
+## Safeguards and limitations
+
+- The loader checks: **per-document rights status**, the evidence URL and reviewer, a separate factual review, document IDs, HTTPS provenance, original section, matching passage SHA256, consistent references and duplicate entries. An incomplete pack **fails closed**, rather than showing possibly unaudited sources.
+- **A filled JSON field is not evidence of legal permission or actual expert review.** Reviewers must verify publisher terms, unchanged original excerpts, translation rights, date/version, embedded third-party material and local applicability. Any questionable document remains **link-only** and is not copied.
+- The static test fixture uses synthetic placeholder text; test PASS means the gates work, **not** that any safety knowledge has passed review.
+- Load on startup via `DocumentLibrary.load(ROOT / 'knowledge/approved')`. If both JSONL files are absent, the returned library is intentionally empty.
+- The app exposes `GET /library/documents`, `GET /library/documents/<document_id>` and `GET /library/search?q=...` for genuine local passages; no model or Internet needed to browse/search those.
+- Auto AI mode uses only these approved original passages for its cited-source context. The older draft cards can be browsed separately and are NOT used to supply citations to the model.
+- If nothing is approved, browser library explicitly says **0 verified documents**. The model may still respond in research AI-only style, with no false verified citations.
+- Avoid publishing/packaging PDFs or copyrighted full articles merely because an official organization authored them. Keep downloaded source materials private until permission is established.
+
+## Local tests
+
+```sh
+python -m unittest knowledge.test_document_library android.test_modes_http -v
+node web/test_client_dom.mjs
+```
+
+Unit tests only. Actual desktop/browser and real Qwen3-0.6B GGUF inference remain W1.2 / W1.7 work; safety/permission checks need separate human review.
