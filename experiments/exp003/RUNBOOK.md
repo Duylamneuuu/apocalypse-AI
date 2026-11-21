@@ -1,6 +1,6 @@
 # EXP-003 — Qwen3-0.6B SFT-v2 research pilot
 
-**Submission verified:** SageMaker accepted the job on 2026-11-21 04:54 UTC. **Status will be updated after actual completion; do not claim a model improvement yet.**
+**Completed on 2026-11-21 05:04:14 UTC; 445 billable seconds.** A valid LoRA adapter and `exp003_report.json` have been extracted/read. Model quality **mixed, not ready for release**. See [EVALUATION.md](EVALUATION.md).
 
 ## Why this run exists
 
@@ -35,12 +35,12 @@ Generate baseline responses before training and new-adapter responses afterward,
 
 ## Cleanup and follow-up
 
-- [ ] Verify `Completed`, `Failed` or `Stopped` via `DescribeTrainingJob`, including failure reason and billable seconds.
-- [ ] Verify S3 artifact and parse `exp003_report.json` from it.
-- [ ] Manually review the 20 before/after answers and relevant safety mistakes.
-- [ ] Confirm no active GPU or paid endpoint.
-- [ ] Confirm Usage/Credit offset after AWS billing catches up; if charge not offset, pause **new** experiments.
-- [ ] Update `docs/WORK_HANDOFF.md` and `docs/STATE.md` with outcomes and cost.
+- [x] Confirm `Completed` and **445 billable seconds**.
+- [x] Confirm S3 LoRA adapter/tokenizer and parse `exp003_report.json` (archived in this folder).
+- [x] Provisional text-level 20-case review: 9 better, 5 worse, 6 similar; *not* expert/domain-verified. See [EVALUATION.md](EVALUATION.md).
+- [x] AWS status check 2026-11-21 05:06 UTC: zero EC2 active, zero SageMaker endpoints/notebooks, all jobs completed.
+- [ ] EXP-003 Usage/Credit pair **PENDING**; Cost Explorer 21 Nov currently has no SageMaker record. Pause new jobs if uncovered charges appear after billing update.
+- [x] Update `docs/WORK_HANDOFF.md` and `docs/STATE.md` with verified status and pending cost reconciliation.
 
 ## Important limitation
 
