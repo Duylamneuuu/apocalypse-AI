@@ -27,3 +27,10 @@
 - [ ] Explicitly distinguish Vietnamese fine-tuning by this project from original Qwen model authorship.
 
 **Separate GitHub repo?** Not needed during iteration. Keep versioned model source in this repo; release weights separately on Hugging Face when actually ready.
+
+## 2026-11-21 model export and reproducibility update
+
+- [Offline export procedure](EXPORT_GUIDE.md): safe LoRA archive verification, PEFT merge into pinned base and optional llama.cpp GGUF Q4_K_M conversion; **code only, not yet full-model executed**.
+- [EXP-003 checkpoint SHA256](EXP003_CHECKPOINT.md): private S3 artifact gzip/TAR parsed read-only, adapter model identity and contents confirmed.
+- [Three-way 20-case comparison](../experiments/exp003/HEAD_TO_HEAD_20.md): Qwen base, LoRA V1, LoRA V2; identical baseline outputs on all 20 cases; ordinal means 0.50, 0.25 and 0.75 respectively. **Not blind, not expert certified.**
+- 10/10 fixture unit tests for exporter/comparator passed in local Python; **no real weight merge or Android run claimed**.
