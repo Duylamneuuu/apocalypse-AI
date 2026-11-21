@@ -161,3 +161,10 @@ For EVERY meaningful working session:
 - Found `is_port_free` falsely reporting occupied ports due to HTTP `TIME_WAIT` immediately after shutdown. Fixed with `SO_REUSEADDR`; retested PASS.
 - Scope: **W1.1 mock lifecycle tested, not real GGUF or original bridge integration**. Private EXP-004 S3 artifact transfer to independent runtime is still BLOCKED; W1.2 real desktop browser chat remains TODO. No AWS GPU/endpoint creation.
 - Model decision reaffirmed: **keep Qwen3-0.6B**; V2 116 train +25 val samples are too small for broad knowledge claims, and smaller parameter count would have unpredictable quality tradeoff. Improve evidence and real offline library rather than chase a 0.3B model.
+
+## 2026-11-21 — K1.1 second source discovery pass
+
+- Official public search verified **12 source-candidate records (11 distinct URLs)** spanning **11/12 topic categories**; first aid remains explicitly unsourced under current rights policy. Records: `knowledge/sources/candidates_v1.jsonl`; coverage synchronized in `knowledge/sources/coverage_v1.json`.
+- Candidate docs include CDC emergency water, food, CO, power outage, hygiene; NOAA/NWS flood/thunderstorm; GPS.gov; Ready.gov preparedness PDFs. Sources **not yet individually rights-cleared or independently medically/factually reviewed**; all marked `permissible_offline_copy=false`. No licensed original text or binary imported.
+- `knowledge/sources/validate_candidates.py` blocks illicit bundling claims and fake source domains, requires rights evidence for clearances, reports missing coverage. Five **local Python 3.13 fixture tests PASS**; actual candidate rows passed independent JS schema/status check (12 records, all locked).
+- Reuse policies: `www.cdc.gov/other/agencymaterials.html` and `www.weather.gov/disclaimer`; individual docs, currentness, translation and local Vietnam applicability remain to review. K1.1 **IN_PROGRESS**, K1.2 **NOT_STARTED**. Android HOLD. No GPU launched.
