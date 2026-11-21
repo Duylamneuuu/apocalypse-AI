@@ -12,7 +12,7 @@ body{margin:0;min-height:100dvh;display:flex;flex-direction:column}
 header{padding:20px 18px 14px;border-bottom:1px solid #233143;background:#111a25}
 h1{font-size:20px;letter-spacing:.03em;margin:0 0 5px}
 header p{color:#9eabb9;font-size:12px;margin:0}
-main{flex:1;max-height:calc(100dvh - 285px);overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:12px}
+main{flex:1;min-height:0;width:min(100%,1100px);margin:0 auto;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:12px}
 .message{max-width:90%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
 .message.user{align-self:flex-end;background:#2459c4;color:white;border-bottom-right-radius:3px}
 .message.assistant{align-self:flex-start;background:#172432;border:1px solid #2a3a4e;border-bottom-left-radius:3px}
@@ -37,13 +37,34 @@ button:disabled{opacity:.5}
 .library-card p{margin:8px 0}
 .library-card a{color:#a9c9ff;font-size:12px}
 .library-meta{font-size:12px;color:#b9a376}
+header>h1,header>p,header>.header-tools,header>.model-indicator{max-width:1100px;margin-left:auto;margin-right:auto}
+footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
+.header-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.header-tools button{padding:9px 13px;background:#203853;font-size:12px;cursor:pointer}
+.header-tools button:hover{background:#2e4e73}
+.model-indicator{font-size:12px;color:#acc6df;margin-top:11px}
+.message a{color:#a9c9ff}
+@media(min-width:800px){
+  h1{font-size:24px}
+  header{padding:22px 28px 16px}
+  .message{max-width:72%;font-size:15px}
+  main{padding:24px 32px}
+  footer{padding:18px 26px}
+  textarea{font-size:15px;min-height:54px}
+  #libraryPanel{width:min(100%,1100px);margin:0 auto;padding:20px 32px}
+}
 </style>
 </head>
 <body>
 <header>
 <h1>LastSignal <span style="font-size:12px;color:#80a5e8">/ OFFLINE PILOT</span></h1>
 <p>AI nhỏ chạy trên thiết bị · Không cần API cloud khi model đã tải</p>
-<button type="button" class="library-button" id="browseLibrary">Mở thư viện offline</button>
+<div class="header-tools">
+  <button type="button" id="clearChat">Xóa đoạn chat</button>
+  <button type="button" id="exportChat">Xuất JSON</button>
+  <button type="button" class="library-button" id="browseLibrary">Mở thư viện offline</button>
+</div>
+<p class="model-indicator" id="modelStatus" role="status" aria-live="polite">Đang kiểm tra model cục bộ...</p>
 </header>
 <main id="messages" aria-live="polite">
 <div class="message info">Đây là bản thử nghiệm. Không dùng để quyết định an toàn thực tế về nước, thức ăn, sức khỏe hoặc cứu hộ.</div>
@@ -63,7 +84,7 @@ button:disabled{opacity:.5}
 <textarea id="prompt" placeholder="Hỏi một tình huống giả định..." required maxlength="1800" aria-label="Câu hỏi"></textarea>
 <button id="send" type="submit">Gửi</button>
 </form>
-<div class="status" id="status">Bridge: http://127.0.0.1:8000 · Chưa kết nối</div>
+<div class="status" id="status">Chạy cục bộ trên 127.0.0.1:8000 · Ctrl+Enter để gửi · Chưa kết nối</div>
 </footer>
 <script>
 "use strict";
@@ -81,7 +102,62 @@ const librarySearch = document.getElementById("librarySearch");
 const libraryMeta = document.getElementById("libraryMeta");
 const libraryItems = document.getElementById("libraryItems");
 const chatFooter = document.getElementById("chatFooter");
+const clearChat = document.getElementById("clearChat");
+const exportChat = document.getElementById("exportChat");
+const modelStatus = document.getElementById("modelStatus");
 let offlineCards = [];
+
+async function refreshModelStatus() {
+  try {
+    const response = await fetch("/model/status", {cache: "no-store"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const details = await response.json();
+    if (details.local_only !== true) throw new Error("Nguồn trạng thái không hợp lệ");
+    modelStatus.textContent = details.model_ready
+      ? "● AI Qwen3-0.6B cục bộ đã sẵn sàng"
+      : "○ AI cục bộ chưa chạy — vẫn có thể mở thư viện";
+  } catch (_) {
+    modelStatus.textContent = "○ Chưa kết nối được với web bridge cục bộ";
+  }
+}
+clearChat.addEventListener("click", () => {
+  if (send.disabled) return;
+  history.length = 0;
+  messages.replaceChildren();
+  bubble("info", "Đã xóa đoạn chat trong phiên này. Không lưu cuộc trò chuyện lên cloud.");
+  status.textContent = "Đoạn chat đã được xóa";
+  input.focus();
+});
+exportChat.addEventListener("click", () => {
+  if (!history.length) {
+    status.textContent = "Chưa có cuộc trò chuyện để xuất";
+    return;
+  }
+  const payload = {
+    format: "lastsignal-session-v1",
+    local_only: true,
+    mode: modeSelect.value,
+    messages: history.map(item => ({role: item.role, content: item.content}))
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+  const downloadUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = downloadUrl;
+  anchor.download = "lastsignal-chat.json";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(downloadUrl);
+  status.textContent = "Đã xuất JSON trên thiết bị; không gửi dữ liệu lên máy chủ bên ngoài";
+});
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+});
+window.addEventListener("focus", refreshModelStatus);
+refreshModelStatus();
 
 function normalizeLibrary(text) {
   return String(text).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase();
@@ -152,6 +228,7 @@ form.addEventListener("submit", async (ev) => {
   if (!text || send.disabled) return;
   input.value = "";
   send.disabled = true;
+  clearChat.disabled = true;
   bubble("user",text);
   history.push({role:"user",content:text});
   const placeholder = bubble("assistant","Đang xử lý trên thiết bị...");
@@ -199,6 +276,8 @@ form.addEventListener("submit", async (ev) => {
   } finally {
     clearTimeout(kill);
     send.disabled = false;
+    clearChat.disabled = false;
+    refreshModelStatus();
     input.focus();
   }
 });
