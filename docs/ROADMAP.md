@@ -28,7 +28,10 @@
 - [x] Create **provisional** full 100-case text-based triage scores and 200 raw outputs; see `experiments/exp002/FULL_REVIEW.md` and `triage_100_provisional.json`.
 - [ ] Independently source/domain-review all safety-critical ratings, produce true audited scores and correct benchmark labels; do not call provisional scores confirmed accuracy.
 - [x] Document model-first EXP-003 training hypothesis in `model/TRAINING_V2_PLAN.md`.
-- [ ] Create a fresh referenced training set and independent final holdout; then evaluate bounded 0.6B LoRA.
+- [x] Draft 141 new Vietnamese SFT-v2 candidate Q/A examples with topic-source links, arithmetic checks and no exact prompt overlap (not yet independently reviewed).
+- [x] Add dataset validation script and run five sample unit tests successfully.
+- [ ] Independently source-review high-risk candidates, improve response diversity, and freeze train/val splits by paraphrase group.
+- [ ] Create an independent blind final holdout and then evaluate a bounded 0.6B LoRA experiment.
 - [ ] Evaluate multilingual direct answers vs optional offline VI–EN translation.
 - [ ] **Optional, later:** compare a smaller 300–360M model only if 0.6B proves too heavy on real Android. Qwen3-0.6B is the default.
 - [ ] Curate training examples with evidence and source attribution.
