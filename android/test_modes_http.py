@@ -82,6 +82,28 @@ class ModeHttpTests(unittest.TestCase):
         connection.close()
         return status, payload
 
+    def test_local_model_status_ready(self):
+        class LocalHealth:
+            status = 200
+            def __enter__(self):
+                return self
+            def __exit__(self, *_):
+                return False
+        with patch.object(bridge.urllib.request, "urlopen", return_value=LocalHealth()) as probe:
+            code, payload = self.read_get("/model/status")
+        self.assertEqual(code, 200)
+        self.assertEqual(payload["model_ready"], True)
+        self.assertTrue(payload["local_only"])
+        self.assertEqual(probe.call_args.args[0], "http://127.0.0.1:8080/health")
+
+    def test_local_model_status_unavailable(self):
+        with patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=bridge.urllib.error.URLError("no local model")):
+            code, payload = self.read_get("/model/status")
+        self.assertEqual(code, 200)
+        self.assertFalse(payload["model_ready"])
+        self.assertTrue(payload["local_only"])
+
     def test_offline_library_catalog_without_model(self):
         knowledge = FakeKnowledge()
         with patch.object(bridge, "KNOWLEDGE", knowledge), \
