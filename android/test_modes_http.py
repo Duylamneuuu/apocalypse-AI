@@ -42,7 +42,7 @@ class FakeModelResponse:
         return False
 
     def read(self, _):
-        return b'{"choices":[{"message":{"content":"Phan hoi local model gia lap."}}]'
+        return b'{"choices":[{"message":{"content":"Phan hoi local model gia lap."}}]}'
 
 
 class ModeHttpTests(unittest.TestCase):
