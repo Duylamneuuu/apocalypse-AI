@@ -21,4 +21,4 @@ Recommended integration:
 4. Never let a low-scoring/irrelevant card override explicit risk or verified safety knowledge.
 5. Before user-facing distribution of a knowledge pack, validate facts, dates and content licenses with authoritative sources.
 
-The current mobile demo `android/web/index.html` only chats with a local base model; it **does not yet integrate this retriever**. No Android device test has been run.
+The current mobile demo `android/web/index.html` now routes through `android/bridge.py` to retrieve up to three BM25 cards and query a local llama-server. **The bridge is a source-code prototype only; no Android device test has been run.**
