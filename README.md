@@ -14,6 +14,8 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 
 - [Project brief](docs/PROJECT_BRIEF.md): product definition and constraints
 - [Roadmap](docs/ROADMAP.md): steps and approval gates
+- [Pilot evaluation](experiments/exp001/EVALUATION.md): inspected adapter and 3 saved before/after examples, quality remains inconclusive
+- [Benchmark plan](docs/BENCHMARK_PLAN.md): design for 100 unseen questions, scoring, hard failures
 - [AWS state](docs/STATE.md): deployed resources, training history, billing status
 - [Experiments](docs/EXPERIMENTS.md): factual lab notes and test results
 - [AI/Codex handoff](docs/HANDOFF.md): instructions for the next agent
@@ -27,7 +29,7 @@ A small **offline Android AI assistant** for practical hypothetical survival and
 - At the last resource inspection: no active EC2 instances, no SageMaker endpoints, notebooks or running training jobs in `us-east-1`.
 - Persistent S3 versioned bucket and scoped SageMaker execution role exist. Small storage costs are possible.
 
-**Current priority:** inspect existing model artifact and evaluate results **without starting another GPU**. EC2 and SageMaker GPU promotional credit offsets were both confirmed in estimated daily Billing data.
+**Current priority:** source-review and freeze the 100-question benchmark, then prove offline Android inference before approving another GPU experiment. Existing pilot output reviewed 21 Nov: adapter is valid, three saved answers show partial improvements but quality remains inconclusive. EC2 and SageMaker GPU promotional credit offsets were both confirmed in estimated daily Billing data.
 
 ## Safety and reproducibility
 
