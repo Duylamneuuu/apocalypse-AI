@@ -53,3 +53,16 @@ Open **http://127.0.0.1:8000/** on the *same phone*. With both local servers run
 - [ ] Compare against Qwen3 0.6B LoRA output and decide whether integration is worth it
 
 **Not for emergencies:** Do not trust this experimental assistant to tell you whether food, water, medicine or terrain is safe.
+
+## Safety gate (experimental)
+
+`android/safety_gate.py` recognizes a small set of high-risk water, contaminated food, combustion, electrical/gas and medical topics. `android/bridge.py` returns conservative **fixed warning text without contacting the language model** for matched inputs. The UI labels such replies separately. This is a temporary risk-reduction prototype, **not** a verified safety system and does not cover every phrasing or hazard.
+
+Run smoke regression checks (not yet executed on the real Android device):
+
+```sh
+cd ~/apocalypse-AI
+python -m unittest android.test_safety_gate -v
+```
+
+The app must not be offered as actionable emergency/survival guidance until human/domain review and broader tests have passed.
