@@ -36,6 +36,8 @@ Only after the required human rights and independent content/localization review
 
 ## Verification
 
-- 95/95 local Python regression tests PASS, including metadata-only HTTP endpoint and exact publisher-host rejection of lookalikes. 8/8 existing Node calculator groups PASS; existing client DOM smoke PASS. Browser integration assertions updated for 22 candidates, filtering the three new links, explicit source-country caution and exact Vietnamese PDF link. Hosted browser CI pending at source commit.
+- 95/95 local Python regression tests PASS, including metadata-only HTTP endpoint and exact publisher-host rejection of lookalikes. 8/8 existing Node calculator groups PASS; existing client DOM smoke PASS. Browser integration assertions updated for 22 candidates, filtering the three new links, explicit source-country caution and exact Vietnamese PDF link. Hosted browser CI now SUCCESS; see below.
 - New catalog records are links only: no original source text/download copied, no changes to the approved-loader acceptance or model input. New source host is the exact public `getready.govt.nz`; no broader domains or automatic fetch.
 - Current K1.2 status: **partial, rights evidence docket prepared; blocked on per-document human/independent review.** K1.3/K1.4/K1.5 factual corpus and W1.7 full web acceptance remain open. No GPU or new experiment.
+
+[Hosted CI #44972973233](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44972973233) **SUCCESS** on source commit `95e4d13250474686ad43c4962a7c67caa9f87b63`, both local-web and actual Chromium (stub model) jobs. Browser assertions verify 22 link-only records, search results for NEMA and Vietnamese PDF link, source-country warning, pending review labels, and zero approved originals; no model inference or real offline publisher text validation.
