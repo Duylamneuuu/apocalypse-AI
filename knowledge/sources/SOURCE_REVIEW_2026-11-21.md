@@ -35,3 +35,7 @@ The updated link-only registry is **19 candidates across all 12 topic categories
 ## Next gate
 
 For each selected original: retain a legally cleared exact passage, record original edition/date, permissions/attribution, independent factual review and separate localization review; verify the loader schema and SHA256. Do not invent reviewer identity or put candidates into `knowledge/approved`. The catalog in the app is metadata only and intentionally never supplied to the LLM.
+
+## Later metadata checkpoint (2026-11-22)
+
+Historical 19-record count above remains the 21 Nov snapshot. [K1.2 rights review docket](RIGHTS_REVIEW_2026-11-22.md) adds three directly opened, link-only NEMA records including one Vietnamese PDF; current catalog 22 records across 12 topics, 17 directly opened, 5 previously blocked. 0 approved originals/passages; no claim of rights or content approval.

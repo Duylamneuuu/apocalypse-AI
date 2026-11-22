@@ -42,7 +42,7 @@ def read_link_catalog(path: Path) -> list[dict]:
               "publisher_policy_url", "observed_page_date", "checked_on", "access_evidence",
               "rights_basis", "rights_review", "permissible_offline_copy", "source_fact_review"}
     hosts = {"www.cdc.gov", "www.weather.gov", "www.gps.gov", "www.ready.gov",
-             "support.google.com", "www.redcross.org"}
+             "support.google.com", "www.redcross.org", "getready.govt.nz"}
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue

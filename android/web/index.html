@@ -405,7 +405,7 @@ function renderLinkCatalog() {
   const selected = linkCatalog.filter(item => normalizeLibrary([
     item.id, item.title, item.publisher, item.topic_title_vi].join(" ")).includes(query));
   libraryMeta.textContent = selected.length + " / " + linkCatalog.length +
-    " nguồn ứng viên · Chỉ danh mục liên kết, chưa duyệt nội dung gốc; mở trang cần mạng";
+    " nguồn ứng viên · Chỉ danh mục liên kết, chưa duyệt nội dung gốc; mở trang cần mạng. Nguồn nước ngoài có thể không áp dụng tại Việt Nam.";
   libraryItems.replaceChildren();
   for (const item of selected) {
     const article = document.createElement("article");

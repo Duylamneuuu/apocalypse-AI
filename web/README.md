@@ -127,3 +127,7 @@ Use `python -m web.run_desktop --archive <private-model.tar.gz> --llama-server <
 ## W1.6-CALC — ordinary offline arithmetic (22 Nov 2026)
 
 The local browser header now includes **Máy tính offline**. It opens a separate tab and calculates explicit numeric expressions in the client with exact rational arithmetic, including decimal comma, fractions, and grouping. No chat/model call, auto-routing or network request after local assets load; no units or text instructions; not a guarantee of correct AI reasoning. [Implementation/limitations and verification](CALCULATOR.md): 8/8 Node tests + 88/88 Python regression tests PASS, DOM smoke PASS, local Chromium unavailable due to environment permission; [actual Chromium CI](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44952799894) PASS. No AWS compute used.
+
+## K1.2 rights-review catalog extension (22 Nov 2026)
+
+The link-only catalog now has 22 entries across 12 topics (17 direct-open, 5 previously blocked). Three NEMA New Zealand links include a publisher Vietnamese planning PDF and two English HTML pages. Browser shows a jurisdiction warning, exact country publisher name and pending rights/content status. No PDF text, no approved passages, no automatic retrieval into chat. [Rights docket](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md). 95/95 Python tests, 8/8 Node calculator tests and DOM smoke PASS; actual hosted browser assertions updated, CI pending at source commit. No new AWS compute.

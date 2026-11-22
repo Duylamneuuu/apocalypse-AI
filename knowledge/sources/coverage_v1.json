@@ -170,7 +170,8 @@
       "title_vi": "Dự trữ, chuẩn bị và kế hoạch tài nguyên",
       "source_organizations_to_research": [
         "FEMA/Ready.gov",
-        "CDC"
+        "CDC",
+        "NEMA (New Zealand)"
       ],
       "source_review_status": "LINK_METADATA_AGENT_REVIEWED_NOT_FACT_APPROVED",
       "rights_clearance_status": "NOT_CLEARED",
@@ -179,14 +180,15 @@
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
       "candidate_source_records": 1,
-      "link_only_catalog_records": 1
+      "link_only_catalog_records": 3
     },
     {
       "id": "vulnerable_people",
       "title_vi": "Trẻ em, người già, người khuyết tật, vật nuôi",
       "source_organizations_to_research": [
         "CDC",
-        "FEMA/Ready.gov"
+        "FEMA/Ready.gov",
+        "NEMA (New Zealand)"
       ],
       "source_review_status": "LINK_METADATA_AGENT_REVIEWED_NOT_FACT_APPROVED",
       "rights_clearance_status": "NOT_CLEARED",
@@ -195,7 +197,7 @@
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
       "candidate_source_records": 1,
-      "link_only_catalog_records": 2
+      "link_only_catalog_records": 3
     }
   ],
   "rights_policies": {
@@ -254,12 +256,13 @@
     "Original English emergency materials require Vietnamese localization and contextual assessment before practical guidance.",
     "No specific document has yet been approved for redistribution; current 25 knowledge cards are unreviewed AI paraphrases.",
     "2026-11-21: 12 candidate records across 11/12 topics (first_aid missing); all not cleared for offline copy, 0 original passages; K1 source discovery only.",
-    "2026-11-21: original candidate registry contains 13 records (12 unique URLs); corrected stale count. Separate source_review_v1.jsonl has 19 link-only candidates across all 12 topics; 14 direct pages opened successfully and 5 PDFs inaccessible directly (three independently search-index corroborated). No original content copied or approvals asserted."
+    "2026-11-21: original candidate registry contains 13 records (12 unique URLs); corrected stale count. Separate source_review_v1.jsonl has 19 link-only candidates across all 12 topics; 14 direct pages opened successfully and 5 PDFs inaccessible directly (three independently search-index corroborated). No original content copied or approvals asserted.",
+    "2026-11-22: K1.2 document-specific metadata/rights docket added; 3 direct-open NEMA link-only candidates (one Vietnamese PDF, two English HTML), now 22 source links across 12 topics / 17 direct open / 5 previously blocked. Exact rights/content/localization review pending, 0 original passages. See RIGHTS_REVIEW_2026-11-22.md."
   ],
   "candidate_source_records": 13,
   "verified_candidate_urls": 12,
-  "link_only_catalog_records": 19,
-  "link_only_direct_open_records": 14,
+  "link_only_catalog_records": 22,
+  "link_only_direct_open_records": 17,
   "link_only_direct_blocked_records": 5,
   "link_only_catalog_status": "METADATA_ONLY_NOT_APPROVED"
 }

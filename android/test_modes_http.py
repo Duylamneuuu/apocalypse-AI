@@ -181,10 +181,25 @@ class ModeHttpTests(unittest.TestCase):
         self.assertTrue(payload["local_only"])
         self.assertFalse(payload["approved_originals"])
         self.assertEqual(payload["source_type"], "link_only_metadata")
-        self.assertEqual(payload["count"], 19)
+        self.assertEqual(payload["count"], 22)
         self.assertEqual(len({x["topic"] for x in payload["sources"]}), 12)
         self.assertTrue(all(x["permissible_offline_copy"] is False and "text" not in x
                             for x in payload["sources"]))
+        nema = {x["id"]: x for x in payload["sources"] if x["id"].startswith("NEMA-")}
+        self.assertEqual(set(nema), {"NEMA-VI-PLAN-001", "NEMA-PLAN-EN-001", "NEMA-INCLUSION-EN-001"})
+        self.assertTrue(all(x["rights_review"] == "LINK_ONLY_PENDING_REVIEW" and
+                            x["source_fact_review"] == "NOT_INDEPENDENTLY_REVIEWED" and
+                            x["publisher"] == "NEMA (New Zealand)" for x in nema.values()))
+        self.assertTrue(nema["NEMA-VI-PLAN-001"]["source_url"].endswith("make-a-plan-template-vi-sep23.pdf"))
+
+    def test_new_publisher_host_does_not_allow_lookalikes(self):
+        row = dict(next(x for x in bridge.LINK_CATALOG if x["id"] == "NEMA-VI-PLAN-001"),
+                   source_url="https://getready.govt.nz.example.invalid/paper.pdf")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "catalog.jsonl"
+            path.write_text(json.dumps(row), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid official catalog link"):
+                bridge.read_link_catalog(path)
 
     def test_catalog_rejects_false_offline_approval(self):
         row = dict(bridge.LINK_CATALOG[0], permissible_offline_copy=True)
