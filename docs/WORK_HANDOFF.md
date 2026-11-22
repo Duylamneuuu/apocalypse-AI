@@ -344,3 +344,8 @@ Read-only `python -m knowledge.verify_corpus` reports `EMPTY` (exit 2), 0 docume
 
 
 Hosted [CI #44975295834](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44975295834) SUCCESS on source commit `e85411596a99f8fb3618d2bb394b0515c1fe86ee`: local-web and actual Chromium stub-model jobs both passed. This is fixture/regression verification only; the real pack is EMPTY and independent reviewer evidence is still required.
+
+
+## K1.2 — agent source and terms cross-check
+
+Agent used TinyFish, Exa and official publisher sources to cross-check the Vietnamese NEMA candidate. Get Ready CC BY 4.0 default and exceptions differ from the separate Media Library platform terms; similar file names do not prove byte identity. PDF contains NZ-specific/operational material, requiring scope distinction. Agent research is not independent human approval. The owner need not personally perform initial research. [Evidence and limits](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md). No actual original ingested, no new AWS/model work; rights and independent review gates remain open.
