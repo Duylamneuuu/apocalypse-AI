@@ -40,9 +40,11 @@ def read_link_catalog(path: Path) -> list[dict]:
     seen = set()
     fields = {"id", "topic", "topic_title_vi", "publisher", "title", "source_url",
               "publisher_policy_url", "observed_page_date", "checked_on", "access_evidence",
-              "rights_basis", "rights_review", "permissible_offline_copy", "source_fact_review"}
-    hosts = {"www.cdc.gov", "www.weather.gov", "www.gps.gov", "www.ready.gov",
-             "support.google.com", "www.redcross.org", "getready.govt.nz"}
+              "rights_basis", "rights_review", "permissible_offline_copy", "source_fact_review",
+              "publisher_region", "source_language", "applicability_review"}
+    regions = {"www.cdc.gov": "US", "www.weather.gov": "US", "www.gps.gov": "US",
+               "www.ready.gov": "US", "www.redcross.org": "US", "getready.govt.nz": "NZ",
+               "support.google.com": "PRODUCT"}
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -52,14 +54,20 @@ def read_link_catalog(path: Path) -> list[dict]:
         if (item["rights_review"] != "LINK_ONLY_PENDING_REVIEW" or
                 item["permissible_offline_copy"] is not False or
                 item["source_fact_review"] != "NOT_INDEPENDENTLY_REVIEWED" or
+                item["applicability_review"] != "NOT_REVIEWED" or
                 item["access_evidence"] not in {"DIRECT_OPEN", "DIRECT_403", "INDEX_ONLY_DIRECT_403"}):
             raise ValueError("Link candidates may not claim approval")
+        if (item["source_language"] not in {"vi", "en", "und"} or
+                (item["access_evidence"] != "DIRECT_OPEN" and item["source_language"] != "und")):
+            raise ValueError("Unverified source language")
         for key in ("source_url", "publisher_policy_url"):
             if item[key] is None and key == "publisher_policy_url":
                 continue
             parsed = urlsplit(item[key])
-            if parsed.scheme != "https" or parsed.hostname not in hosts or parsed.username or parsed.password:
+            if parsed.scheme != "https" or parsed.hostname not in regions or parsed.username or parsed.password:
                 raise ValueError("Invalid official catalog link")
+            if key == "source_url" and regions[parsed.hostname] != item["publisher_region"]:
+                raise ValueError("Publisher region does not match source metadata")
         rows.append(item)
         seen.add(item["id"])
     return sorted(rows, key=lambda x: (x["topic"], x["id"]))

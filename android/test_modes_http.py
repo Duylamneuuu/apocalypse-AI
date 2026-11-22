@@ -191,6 +191,31 @@ class ModeHttpTests(unittest.TestCase):
                             x["source_fact_review"] == "NOT_INDEPENDENTLY_REVIEWED" and
                             x["publisher"] == "NEMA (New Zealand)" for x in nema.values()))
         self.assertTrue(nema["NEMA-VI-PLAN-001"]["source_url"].endswith("make-a-plan-template-vi-sep23.pdf"))
+        self.assertEqual(nema["NEMA-VI-PLAN-001"]["source_language"], "vi")
+        self.assertTrue(all(x["publisher_region"] == "NZ" for x in nema.values()))
+        self.assertEqual(sum(x["source_language"] == "en" for x in payload["sources"]), 16)
+        self.assertEqual(sum(x["source_language"] == "und" for x in payload["sources"]), 5)
+        self.assertEqual(sum(x["publisher_region"] == "US" for x in payload["sources"]), 18)
+        self.assertEqual(sum(x["publisher_region"] == "PRODUCT" for x in payload["sources"]), 1)
+        self.assertTrue(all(x["applicability_review"] == "NOT_REVIEWED" for x in payload["sources"]))
+
+    def test_catalog_rejects_claimed_global_applicability_and_wrong_region(self):
+        original = next(x for x in bridge.LINK_CATALOG if x["id"] == "NEMA-VI-PLAN-001")
+        for changes, expected in [({"applicability_review": "GLOBAL_APPROVED"}, "may not claim approval"),
+                                  ({"publisher_region": "US"}, "Publisher region")]:
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "catalog.jsonl"
+                path.write_text(json.dumps(dict(original, **changes)), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, expected):
+                    bridge.read_link_catalog(path)
+
+    def test_catalog_cannot_claim_language_of_blocked_document(self):
+        blocked = next(x for x in bridge.LINK_CATALOG if x["access_evidence"] != "DIRECT_OPEN")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "catalog.jsonl"
+            path.write_text(json.dumps(dict(blocked, source_language="en")), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unverified source language"):
+                bridge.read_link_catalog(path)
 
     def test_new_publisher_host_does_not_allow_lookalikes(self):
         row = dict(next(x for x in bridge.LINK_CATALOG if x["id"] == "NEMA-VI-PLAN-001"),

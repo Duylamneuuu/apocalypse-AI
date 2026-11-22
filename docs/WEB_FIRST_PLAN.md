@@ -2,6 +2,8 @@
 
 **Owner decision, 2026-11-21:** **Do NOT prioritize Android yet.** First make a **usable desktop/browser web app** with real Qwen3-0.6B V2 inference and a **substantial trustworthy offline document library**. After this works and has been validated, port the same product to Android. This document refines [MASTER_PLAN.md](MASTER_PLAN.md) and the live priority order in [EXECUTION_BOARD.md](EXECUTION_BOARD.md).
 
+**Owner clarification (2026-11-22): global product, Vietnamese-led.** LastSignal is intended for people worldwide; Vietnamese is a priority language, not an audience restriction. Keep Qwen V2 primary and the English-first Lite candidate pending evidence. Language and publisher jurisdiction are separate; do not imply any source applies worldwide or to a user's location without independent contextual review. Default to an all-regions catalog, no geolocation or inferred jurisdiction. Review applicable local context, not just Vietnam. This does not change web/library-first priority or independent review, training, device and release gates.
+
 ## 1. What the owner is asking us to build — in order
 
 **Product A remains the star:** the separately fine-tuned **Qwen3-0.6B research model**, now available as a private Q4_K_M GGUF (EXP-004). The AI should do most of the conversational explanation, calculation and planning. It is **not** just a PDF search form. The full product has the AI **plus** a local corpus of trustworthy, clearly attributed texts.

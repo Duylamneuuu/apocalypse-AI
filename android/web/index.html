@@ -32,6 +32,9 @@ button:disabled{opacity:.5}
 .library-controls{display:flex;gap:8px;margin-bottom:14px}
 .library-controls input{flex:1;min-width:0;padding:12px;background:#0b1520;border:1px solid #35465b;border-radius:10px;color:white}
 .library-controls button{background:#2b4058;padding:12px}
+.catalog-filters{display:flex;gap:8px 14px;flex-wrap:wrap;margin:0 0 12px;color:#bfd0e5;font-size:12px}
+.catalog-filters label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.catalog-filters select{color:#ecf2fb;background:#0b1520;border:1px solid #35465b;border-radius:8px;padding:8px;max-width:100%;font:inherit}
 .library-card{background:#172432;border:1px solid #2a3a4e;border-radius:12px;padding:12px;margin:10px 0;font-size:14px;line-height:1.5}
 .library-card small{display:block;color:#90b7dd}
 .library-card p{margin:8px 0}
@@ -89,6 +92,14 @@ footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
   <div class="library-controls">
     <input id="librarySearch" type="search" placeholder="Tìm tài liệu gốc hoặc đoạn trích..." aria-label="Tìm tài liệu offline">
   </div>
+  <div id="catalogFilters" class="catalog-filters" hidden aria-label="Lọc danh mục nguồn">
+    <label for="catalogRegion">Khu vực nhà phát hành
+      <select id="catalogRegion"><option value="all">Tất cả / All</option><option value="US">Hoa Kỳ / United States</option><option value="NZ">New Zealand</option><option value="PRODUCT">Tài liệu sản phẩm / Product docs</option></select>
+    </label>
+    <label for="catalogLanguage">Ngôn ngữ nguồn
+      <select id="catalogLanguage"><option value="all">Tất cả / All</option><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="und">Chưa xác minh / Unknown</option></select>
+    </label>
+  </div>
   <p class="library-meta" id="libraryMeta">Đang đọc thẻ lưu cục bộ...</p>
   <div id="libraryItems"></div>
 </section>
@@ -114,6 +125,9 @@ const browseButton = document.getElementById("browseLibrary");
 const closeLibraryButton = document.getElementById("closeLibrary");
 const libraryPanel = document.getElementById("libraryPanel");
 const librarySearch = document.getElementById("librarySearch");
+const catalogFilters = document.getElementById("catalogFilters");
+const catalogRegion = document.getElementById("catalogRegion");
+const catalogLanguage = document.getElementById("catalogLanguage");
 const showApproved = document.getElementById("showApproved");
 const showDraft = document.getElementById("showDraft");
 const showCatalog = document.getElementById("showCatalog");
@@ -134,6 +148,8 @@ let offlineCards = [];
 let linkCatalog = [];
 let libraryView = "approved";
 let searchSerial = 0;
+const REGION_LABELS = Object.freeze({US:"Hoa Kỳ / United States", NZ:"New Zealand", PRODUCT:"Tài liệu sản phẩm / Product docs"});
+const LANGUAGE_LABELS = Object.freeze({vi:"Tiếng Việt", en:"English", und:"Chưa xác minh / Unknown"});
 
 function sessionPayload() {
   return {format:"lastsignal-session-v1", local_only:true,
@@ -385,6 +401,7 @@ async function renderApprovedLibrary() {
 }
 async function showDraftLibrary() {
   libraryView = "draft";
+  catalogFilters.hidden = true;
   ++searchSerial;
   librarySearch.value = "";
   librarySearch.placeholder = "Lọc các thẻ AI bản nháp...";
@@ -402,10 +419,13 @@ async function showDraftLibrary() {
 }
 function renderLinkCatalog() {
   const query = normalizeLibrary(librarySearch.value.trim());
-  const selected = linkCatalog.filter(item => normalizeLibrary([
-    item.id, item.title, item.publisher, item.topic_title_vi].join(" ")).includes(query));
+  const selected = linkCatalog.filter(item =>
+    (catalogRegion.value === "all" || item.publisher_region === catalogRegion.value) &&
+    (catalogLanguage.value === "all" || item.source_language === catalogLanguage.value) &&
+    normalizeLibrary([item.id, item.title, item.publisher, item.topic_title_vi,
+      REGION_LABELS[item.publisher_region], LANGUAGE_LABELS[item.source_language]].join(" ")).includes(query));
   libraryMeta.textContent = selected.length + " / " + linkCatalog.length +
-    " nguồn ứng viên · Chỉ danh mục liên kết, chưa duyệt nội dung gốc; mở trang cần mạng. Nguồn nước ngoài có thể không áp dụng tại Việt Nam.";
+    " nguồn ứng viên · Chỉ danh mục liên kết, chưa duyệt nội dung gốc; mở trang cần mạng. Ngôn ngữ và khu vực phát hành không xác nhận phạm vi áp dụng; hãy kiểm tra thông tin địa phương.";
   libraryItems.replaceChildren();
   for (const item of selected) {
     const article = document.createElement("article");
@@ -414,17 +434,24 @@ function renderLinkCatalog() {
     title.textContent = item.topic_title_vi + " · " + item.publisher;
     const name = document.createElement("p");
     name.textContent = item.title;
+    const scope = document.createElement("small");
+    scope.textContent = "Nguồn: " + (REGION_LABELS[item.publisher_region] || "Chưa xác minh") +
+      " · Ngôn ngữ: " + (LANGUAGE_LABELS[item.source_language] || "Chưa xác minh") +
+      " · Chưa rà soát phạm vi áp dụng";
     const evidence = document.createElement("small");
     evidence.textContent = item.access_evidence === "DIRECT_OPEN" ? "Đã mở trang gốc" :
       item.access_evidence === "INDEX_ONLY_DIRECT_403" ? "Có trong chỉ mục; mở trực tiếp bị chặn" : "Mở trực tiếp bị chặn";
     evidence.textContent += " · Chưa duyệt quyền lưu offline và nội dung";
-    article.append(title, name, evidence);
+    article.append(title, name, scope, evidence);
     addLibrarySourceLink(article, item.source_url, "Trang nguồn (cần Internet)");
     libraryItems.appendChild(article);
   }
 }
 async function showLinkCatalog() {
   libraryView = "catalog";
+  catalogFilters.hidden = false;
+  catalogRegion.value = "all";
+  catalogLanguage.value = "all";
   const ticket = ++searchSerial;
   librarySearch.value = "";
   librarySearch.placeholder = "Tìm tên nguồn, tổ chức hoặc chủ đề...";
@@ -435,7 +462,9 @@ async function showLinkCatalog() {
     const data = await response.json();
     if (ticket !== searchSerial || libraryView !== "catalog") return;
     if (data.local_only !== true || data.approved_originals !== false ||
-        data.source_type !== "link_only_metadata" || !Array.isArray(data.sources))
+        data.source_type !== "link_only_metadata" || !Array.isArray(data.sources) ||
+        data.sources.some(item=>item.applicability_review!=="NOT_REVIEWED" ||
+          !Object.hasOwn(REGION_LABELS,item.publisher_region) || !Object.hasOwn(LANGUAGE_LABELS,item.source_language)))
       throw Error("Danh mục nguồn không hợp lệ");
     linkCatalog = data.sources;
     renderLinkCatalog();
@@ -446,6 +475,7 @@ async function showLinkCatalog() {
 }
 function showApprovedLibrary() {
   libraryView = "approved";
+  catalogFilters.hidden = true;
   librarySearch.value = "";
   librarySearch.placeholder = "Tìm đoạn trích trong tài liệu gốc...";
   renderApprovedLibrary();
@@ -470,6 +500,8 @@ librarySearch.addEventListener("input", () => {
   else if (libraryView === "catalog") renderLinkCatalog();
   else renderApprovedLibrary();
 });
+catalogRegion.addEventListener("change",()=>{if(libraryView==="catalog")renderLinkCatalog();});
+catalogLanguage.addEventListener("change",()=>{if(libraryView==="catalog")renderLinkCatalog();});
 
 function bubble(role, text) {
   const el = document.createElement("div");

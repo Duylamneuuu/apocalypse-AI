@@ -11,6 +11,8 @@
 
 > **Owner clarification (2026-11-21):** Vietnamese is preferred for the Vietnamese-led project, but not a mandatory model qualification. An English-first experimental model with optional offline translation may be explored if its ordinary reasoning/size/runtime are measured; do not assume translation fidelity, safety or a smaller total package. Qwen remains main pending evidence. See EXP-008/009.
 
+> **Owner clarification (2026-11-22): global product, Vietnamese-led.** LastSignal is intended for people worldwide; Vietnamese is a priority language, not an audience restriction. Keep Qwen V2 primary and the English-first Lite candidate pending evidence. Language and publisher jurisdiction are separate; do not imply any source applies worldwide or to a user's location without independent contextual review. Default to an all-regions catalog, no geolocation or inferred jurisdiction. Review applicable local context, not just Vietnam. This does not change web/library-first priority or independent review, training, device and release gates.
+
 ## 1. North star, scope and success
 
 ### Product A — independent fine-tuned compact model (PRIMARY)

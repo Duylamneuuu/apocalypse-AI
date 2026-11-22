@@ -4,6 +4,8 @@
 
 This is the **only active task queue**. Update it in the same GitHub PR that changes code/docs. Do not mark DONE without evidence linked below. Details and exit gates for every ID are in MASTER_PLAN. Agent must preserve task IDs across sessions.
 
+**Owner clarification (2026-11-22): global product, Vietnamese-led.** LastSignal is intended for people worldwide; Vietnamese is a priority language, not an audience restriction. Keep Qwen V2 primary and the English-first Lite candidate pending evidence. Language and publisher jurisdiction are separate; do not imply any source applies worldwide or to a user's location without independent contextual review. Default to an all-regions catalog, no geolocation or inferred jurisdiction. Review applicable local context, not just Vietnam. This does not change web/library-first priority or independent review, training, device and release gates.
+
 ## Dashboard
 
 | Metric | Current state |
@@ -71,7 +73,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | K1.4 | Accent-insensitive passage search and document browsing | CHAT | **PARTIAL: local BM25 on approved passages, mock tested** | `/library/search`, `/library/documents`, actual curated corpus still empty |
 | K1.5 | AI answer grounded in actual cited original passages | CHAT | **PARTIAL: source-gated auto context and citation schema** | Real Qwen Auto with empty corpus emits no fake citations; actual approved source grounding still pending |
 | K1.6 | Independent risky-claim validation, 12-topic scope/gaps | CHAT / reviewer | TODO | Review log/coverage matrix |
-| K1.7 | Usable offline library UI with source details | CHAT / WORK | **PARTIAL: separate searchable 22-source metadata tab; existing 25 draft cards** | [Chromium stub CI](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44904959296); real approved passages and full acceptance pending |
+| K1.7 | Usable offline library UI with source details | CHAT / WORK | **PARTIAL: separate searchable/filterable global 22-source metadata tab; existing 25 draft cards** | [Chromium stub CI](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44904959296); real approved passages and full acceptance pending |
  
 ## All milestone tasks (checklist with status and owner)
 
@@ -193,3 +195,7 @@ EXP-012 Completed: 325 billed CPU seconds, 96/96 nonempty replies / zero errors.
 [Document-specific rights docket](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md): exact public NEMA Vietnamese planning PDF opened (8 pages), two related English pages and publisher CC BY 4.0 policy, separate asset licence/terms reviewed; PDF byte-identity and localization/rights/content human review still pending. Three new link-only catalog entries, 22 total/17 direct-open/5 blocked/12 topics, foreign-context warning. Three QLD metadata alternatives deferred for access/currentness/country issues. No publisher originals, no approval, no automatic inclusion in model context. 95/95 local Python + 8 Node + DOM PASS; hosted local-web and Chromium CI PASS. Next K1.2 actual independent reviewer clearance then K1.3/K1.4 safe original-text contract; no new GPU/Android, no model or translation change.
 
 - K1.2 metadata verification: [Hosted CI #44972973233](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44972973233) **SUCCESS** on source commit `95e4d13250474686ad43c4962a7c67caa9f87b63`, both local-web and actual Chromium (stub model) jobs. Browser assertions verify 22 link-only records, search results for NEMA and Vietnamese PDF link, source-country warning, pending review labels, and zero approved originals; no model inference or real offline publisher text validation. Rights/content independent review still open; no change to K1.2 status or K1/W1 release gates.
+
+## K1.7-GLOBAL scoped / K1.2 metadata — 22 Nov
+
+Owner clarified worldwide audience, Vietnamese priority only. [Global scope evidence](../knowledge/sources/GLOBAL_SCOPE_2026-11-22.md): link-only 22 records (US 18, NZ 3, PRODUCT 1; EN 16, VI 1, unknown 5); all applicability unreviewed. Local region/language filters, neutral local-scope warning, no location inference. 97/97 Python, 8 Node arithmetic groups + DOM PASS, Chromium CI pending. K1.2 remains partial; actual human rights/content/local applicability review then approved-scope metadata in K1.3 before first original ingestion; no model changes, no training or Android, no new AWS compute.

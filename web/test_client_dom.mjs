@@ -26,6 +26,7 @@ function el(name) {
 
 const ids=["messages","chat","prompt","send","status","mode","browseLibrary",
   "closeLibrary","libraryPanel","librarySearch","libraryMeta","libraryItems",
+  "catalogFilters","catalogRegion","catalogLanguage",
   "chatFooter","clearChat","exportChat","saveChat","historyStatus","modelStatus","showApproved","showDraft","showCatalog"];
 const elements=Object.fromEntries(ids.map(id=>[id,el(id)]));
 elements.mode.value="ai_only";
@@ -52,7 +53,8 @@ async function fetch(path,options) {
       if(path==="/library/documents")return {local_only:true,documents:[],count:0};
       if(path==="/library/source-catalog")return {local_only:true,approved_originals:false,
         source_type:"link_only_metadata",sources:[{id:"DEMO",title:"Nguồn mẫu",
-        topic_title_vi:"Định vị",publisher:"GPS.gov",access_evidence:"DIRECT_OPEN",source_url:"https://www.gps.gov/faq"}]};
+        topic_title_vi:"Định vị",publisher:"GPS.gov",access_evidence:"DIRECT_OPEN",source_url:"https://www.gps.gov/faq",
+        publisher_region:"US",source_language:"en",applicability_review:"NOT_REVIEWED"}]};
       if(path.startsWith("/library/search?q="))return {local_only:true,matches:[],count:0};
       throw Error("Unexpected API path: "+path);
     }
@@ -153,12 +155,28 @@ await new Promise(resolve => setImmediate(resolve));
 await new Promise(resolve => setImmediate(resolve));
 assert.ok(requests.includes("/library/source-catalog"));
 assert.match(elements.libraryMeta.textContent,/Chỉ danh mục liên kết/);
+assert.match(elements.libraryMeta.textContent,/không xác nhận phạm vi áp dụng/);
+assert.equal(elements.catalogFilters.hidden,false);
+assert.equal(elements.catalogRegion.value,"all");
+assert.equal(elements.catalogLanguage.value,"all");
+elements.catalogRegion.value="NZ";
+elements.catalogRegion.events.change();
+assert.match(elements.libraryMeta.textContent,/0 \/ 1 nguồn ứng viên/);
+elements.catalogRegion.value="all";
+elements.catalogLanguage.value="en";
+elements.catalogLanguage.events.change();
+assert.match(elements.libraryMeta.textContent,/1 \/ 1 nguồn ứng viên/);
+elements.catalogLanguage.value="all";
 elements.librarySearch.value="dinh vi";
 elements.librarySearch.events.input();
 assert.match(elements.libraryMeta.textContent,/1 \/ 1 nguồn ứng viên/);
 elements.librarySearch.value="unmatched";
 elements.librarySearch.events.input();
 assert.match(elements.libraryMeta.textContent,/0 \/ 1 nguồn ứng viên/);
+elements.showApproved.events.click();
+await new Promise(resolve => setImmediate(resolve));
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(elements.catalogFilters.hidden,true);
 elements.closeLibrary.events.click();
 assert.equal(elements.libraryPanel.hidden, true);
 console.log("PASS: model status, local chat, JSON export, opt-in history, bounded UTF-8 context, stale tab and quota handling, clear, separated library, local paths");
