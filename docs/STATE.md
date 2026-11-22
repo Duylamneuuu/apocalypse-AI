@@ -112,3 +112,7 @@ EXP-011 completed, 139 CPU billed seconds, 64 valid translations: EnViT5 12/16 V
 ## 22 Nov 2026 04:34 Vietnam — G0.1 billing readback
 
 G0.1: 22 Nov 04:34 VN readback, 8 grants $217.91 posted / $217.028699 estimated; observed 21 Nov UTC SageMaker aggregate by usage type $0.551060969 Usage matched Credit, including GPU $0.4208317139 and CPU $0.1286019707; per-job exact allocation pending. 13 terminal jobs, 5336 billed seconds total (~88.93min), zero active compute in us-east-1. [Detailed direct report](BILLING_RECONCILIATION_2026-11-22.md). Nov 19–21 UTC observed aggregate Usage $0.8793710299, Credit -$0.8793710303 (estimated, precision difference). 21 Nov CE charge $0.18 matched, S3 $0.0007082 matched. $0.361301 estimated decrease since $217.39, $0.881301 posted/estimated gap. No new compute, storage/CE API costs remain possible. Credit offset for each specific job is not established.
+
+## 22 Nov 2026 07:25 VN — EXP-012 preflight and blocker
+
+$217.91 posted / $217.028699 estimated and eligible, 0 active training/processing/endpoint/EC2 in us-east-1 at preflight. 21 Nov aggregate SageMaker Usage/Credit ±$0.551060969 still matched, 22 Nov CE no groups then. Private source stage `exp012/code/` connector repeated UNAVAILABLE, last successful read empty; final probe unavailable. No CreateTrainingJob submitted and no new paid compute by this turn. Exact final stage state not verified. See [EXP-012 report](../experiments/exp012/RESULTS.md).

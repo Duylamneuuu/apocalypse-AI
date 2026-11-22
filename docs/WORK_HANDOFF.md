@@ -304,3 +304,7 @@ Selected main W1.6-CALC (W1.6 desktop browser companion; no inference changes), 
 ## 2026-11-22 — EXP-012 prepared
 
 Main M2.6-DEV/M2.7-DEV: [frozen ordinary short-answer pairs](../experiments/exp012/RUNBOOK.md), 96 planned inference requests across Qwen VI/EN and LFM EN. Exact-match and both-correct pair metrics preregistered, no training/hazard generation/app/translation changes. 6/6 local tests, no previous whole-prompt match in 585 records from 12 files. No blind or independent final score. Pinned model/build; one CPU only 2400s cap. Preflight $217.91 posted/$217.028699 estimated, zero active compute, prior aggregate SageMaker credit matched; individual offset pending. Job not yet submitted. Android/public/GPU hold; source review unchanged.
+
+### EXP-012 blocked — 22 Nov
+
+[Current evidence](../experiments/exp012/RESULTS.md): source commit `dd75be50d9f48257d830574dfa65674acd3983f3`, 6/6 local tests and [CI #44966998780](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44966998780) both jobs SUCCESS; actual model calls **not run**. AWS S3 stage repeated UNAVAILABLE; last successful read empty prefix/no target, final read unavailable. No CreateTrainingJob call. Before resuming check approved connector, exact staged blobs/private prefix, existing job name, credit and active resources. No model improvement or new compute claimed.

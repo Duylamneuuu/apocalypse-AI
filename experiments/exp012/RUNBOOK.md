@@ -19,3 +19,7 @@ Separate answer content from previous multiple-choice letter-format difficulties
 Job `lastsignal-cpu-ordinary-20261122-a`, single CPU `ml.m5.2xlarge`, 2400s hard runtime bound; previous authorized SageMaker container and private artifact channel, exact V2 GGUF verified against 396,704,608 bytes/sha, pinned official LFM Q4_K_M and pinned llama.cpp source from prior experiments. Run two loopback model processes sequentially, terminate both. No persistent endpoint, GPU or optimizer. 
 Preflight 22 Nov 07:25 VN: posted **$217.910000**, estimated and SageMaker-eligible **$217.028699**, 0 active EC2/training/processing/endpoints in us-east-1, 21 Nov estimated aggregate SageMaker Usage $0.551060969 / matching Credit -$0.551060969; 22 Nov no CE groups yet, individual offset is still not established. 6/6 local scope/scoring/mock tests PASS.
 Read terminal evidence, verify actual returned rows/hash, compare category and pair outcomes, verify closure, update board/handoff. No additional job without another explicit measured reason.
+
+## Current execution state
+
+[Blocked report](RESULTS.md): S3 staging returned repeated connector UNAVAILABLE, no SageMaker submission and no inference. Local 6/6 and hosted CI both jobs PASS. Verify exact remote staging status before retry when approved AWS connection is restored.
