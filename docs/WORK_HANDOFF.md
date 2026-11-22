@@ -364,3 +364,21 @@ Direct authorized download of the candidate succeeded: 217,299 bytes, SHA256 `58
 ## M2.6-DEV — actual EXP-012 abstention diagnosis
 
 [Analysis](../experiments/exp012/ABSTENTION_ANALYSIS.md) checks SHA256 of private 96-response artifact against prior evidence; no new model inference. Qwen EN 8/32 matches unconditional unknown baseline, with 22/24 answerable responses `unknown`; Qwen VI 7/24, LFM EN 13/24. This identifies a prompt-specific failure, not proven causation or generalized English inability. Proposed controlled new ordinary-only A/B, including both valid abstention and answerable questions; not yet preregistered, run, or promoted. No training, compute or changes to library review gates.
+
+## 2026-11-22 — W1.3 web chrome and W1.6 stub UI checks
+
+Branch `cursor/web-ux-polish`, based on `work/m1-3-w1-2-runtime-blocker-20261121` at `0e37083`. Reused `android/web/index.html` and the loopback bridge. No model, prompt, safety gate, inference backend, knowledge store, experiment, Android, public deploy, or AWS change.
+
+- Interface language is a browser control, default Vietnamese, stored separately from chat history. English changes labels and status only. Model answers, passages, card claims, titles, and publisher names stay in their source text.
+- Keyboard: Ctrl/Cmd+Enter sends; Escape cancels an in-flight request or closes the library. Send shows a pending state and can be cancelled. Bridge or model failure shows a banner and an error bubble; the library still opens. The header counts turns in the current session. Below 720px the page is one scrolling column.
+- The calculator page shares the language key for labels. `calculate()` and its Vietnamese error strings are unchanged; English is display text only.
+
+Local run at 2026-11-22T04:07:13Z, fake HTTP model and ordinary synthetic fixtures:
+
+- `python3 -m unittest` of the offline-web CI module list: **108 tests, OK, 1.186s**.
+- `node --test web/test_calculator.mjs`: **8 pass, 0 fail**.
+- `node web/test_client_dom.mjs`: **PASS**, including keyboard, Escape, and the untranslated answer.
+- `LASTSIGNAL_PYTHON=python3 node web/test_browser_e2e.mjs`: **PASS** all listed cases, including the language switch. Every browser request stayed on `127.0.0.1:8000`.
+- Headed Chromium checks: no horizontal overflow at 1280x800, 768x1024, and 390x844. A draft card claim stayed Vietnamese after switching the chrome to English. Connection-error and model-down screens were captured with the demo servers left up.
+
+W1.3 interface criteria are met on this stub. W1.6 stays **PARTIAL**: this is the UI regression, not a new real-GGUF run and not approved-corpus acceptance. Real GGUF browser evidence remains EXP-005. W1.7, K1 approved originals, Android, GPU, and public release stay held. No new AWS query or compute in this session.
