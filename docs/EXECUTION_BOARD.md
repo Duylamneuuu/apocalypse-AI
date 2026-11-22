@@ -270,3 +270,8 @@ Owner resumed model research while Cursor handles independent web UX; EXP-013 [f
 ## EXP-015 broader ordinary screen preregistered — 22 Nov
 
 [Protocol](../experiments/exp015/RUNBOOK.md): new 36 bilingual ordinary items, six categories, 30 answerable/6 insufficient, fixed original prompt and 108 planned calls (V2 VI/EN, LFM EN), 72 unique /617 prior rows / zero whole-string matches; not independent or semantic leakage review. 11/11 local tests. Preflight $216.724972 estimated, zero active compute. Actual run pending; no training, prompt promotion or hazard generation. Cursor UI separate.
+
+
+## EXP-015 broader everyday dev screen completed — 22 Nov
+
+[Results](../experiments/exp015/RESULTS.md): 108/108 actual nonempty, zero request errors, one VI cap; strict V2 VI 8/36, V2 EN 8/36, LFM EN 10/36. Answerable exact 3/30, 2/30, 5/30; all math/table groups 0/6 strict, actual substantive errors/over-abstention. Existing exact score unchanged, no new weights or prompt promotion. 315 billed CPU sec, zero active compute, $216.724972 estimated / $217.91 posted, job-specific credit pending. Independent M2.6/M2.7 and actual library gates remain open. End repeated small internal probe loop; no hazard generation or product/UI changes.

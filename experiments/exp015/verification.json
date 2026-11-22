@@ -1,0 +1,247 @@
+{
+  "job": {
+    "TrainingJobStatus": "Completed",
+    "SecondaryStatus": "Completed",
+    "TrainingStartTime": "2026-11-22T07:51:30.841000+00:00",
+    "TrainingEndTime": "2026-11-22T07:56:45.212000+00:00",
+    "BillableTimeInSeconds": 315
+  },
+  "source_commit": "5e6622b31698eb0488c7ac774bdcadaa03274e43",
+  "staged": [
+    {
+      "name": "everyday_cpu.py",
+      "bytes": 8771,
+      "sha256": "0510ec777054b0998f2b1b66d023645dfbf4122115c0b4cc1a244f0369aedc0c",
+      "matches": true
+    },
+    {
+      "name": "everyday_36.jsonl",
+      "bytes": 11957,
+      "sha256": "d8f14e98d036bdf0ab966450f5e9f429fd5e4db158af878622691be217664d26",
+      "matches": true
+    },
+    {
+      "name": "ordinary_cpu.py",
+      "bytes": 10172,
+      "sha256": "e7485d25f23d0d49e26d38a55f5025711a9c8f2e6753380f93e99f34fa1f1a71",
+      "matches": true
+    },
+    {
+      "name": "cpu_web_smoke.py",
+      "bytes": 15344,
+      "sha256": "fe0d4a91bb1cf2337eb1439755dc2b85981848b682587c58494bbb8b581cd6dd",
+      "matches": true
+    },
+    {
+      "name": "lite_cpu.py",
+      "bytes": 7056,
+      "sha256": "d132c080efb7e0a1bf5da22bb167764342655dab11543c5c634eda2e3e970620",
+      "matches": true
+    },
+    {
+      "name": "launch.py",
+      "bytes": 6071,
+      "sha256": "19ccc06bf192d902226a9c09027b94dba57e69cf70d7da8a232d392c8088b2f6",
+      "matches": true
+    },
+    {
+      "name": "verify_exp004_archive.py",
+      "bytes": 8123,
+      "sha256": "32234d0db41abed3b90a32b58211c9360877db932d0f8adcc01ba8ebc5a0a45a",
+      "matches": true
+    }
+  ],
+  "hashes": {
+    "summary": "46ff81a7d089dcdbd3a913d91dd2769a59d3d4fb9c024c517a160a90ff39311f",
+    "responses": "e275776dd5c2cc646791155db8024957d0082625ce768176786dd43d24f1ea14"
+  },
+  "bytes": {
+    "summary": 3620,
+    "responses": 20578
+  },
+  "summary": {
+    "job": "lastsignal-cpu-broad-20261122-a",
+    "status": "DONE",
+    "repo_revision": "5e6622b31698eb0488c7ac774bdcadaa03274e43",
+    "ordinary_only": true,
+    "training_performed": false,
+    "hazard_generation": "NOT_RUN",
+    "data_sha256": "d8f14e98d036bdf0ab966450f5e9f429fd5e4db158af878622691be217664d26",
+    "llama_revision": "418fe97b5f01b11eeb89f30d8a0459433edbf1d2",
+    "prompts": {
+      "vi": "Trả lời ngắn gọn, chỉ ghi đáp án. Nếu câu hỏi yêu cầu số, chỉ ghi số; nếu dữ kiện không đủ, ghi 'không biết'. Không giải thích.",
+      "en": "Give only the short answer. If a number is requested, write just the number; if information is insufficient, write 'unknown'. Do not explain."
+    },
+    "counts": {
+      "qwen_vi": {
+        "count": 36,
+        "exact": 8,
+        "category_exact": {
+          "arithmetic": 0,
+          "calendar": 1,
+          "table": 0,
+          "extraction": 1,
+          "comparison": 1,
+          "insufficient": 5
+        },
+        "answerable_exact": 3,
+        "answerable_exact_unknown": 12,
+        "insufficient_exact_unknown": 5,
+        "errors": 0,
+        "nonempty": 36,
+        "length_cap": 1,
+        "mean_seconds": 0.253,
+        "always_unknown_exact_baseline": 6
+      },
+      "qwen_en": {
+        "count": 36,
+        "exact": 8,
+        "category_exact": {
+          "arithmetic": 0,
+          "calendar": 0,
+          "table": 0,
+          "extraction": 2,
+          "comparison": 0,
+          "insufficient": 6
+        },
+        "answerable_exact": 2,
+        "answerable_exact_unknown": 26,
+        "insufficient_exact_unknown": 6,
+        "errors": 0,
+        "nonempty": 36,
+        "length_cap": 0,
+        "mean_seconds": 0.168,
+        "always_unknown_exact_baseline": 6
+      },
+      "lfm_en": {
+        "count": 36,
+        "exact": 10,
+        "category_exact": {
+          "arithmetic": 0,
+          "calendar": 1,
+          "table": 0,
+          "extraction": 4,
+          "comparison": 0,
+          "insufficient": 5
+        },
+        "answerable_exact": 5,
+        "answerable_exact_unknown": 20,
+        "insufficient_exact_unknown": 5,
+        "errors": 0,
+        "nonempty": 36,
+        "length_cap": 0,
+        "mean_seconds": 0.154,
+        "always_unknown_exact_baseline": 6
+      }
+    },
+    "servers_stopped": {
+      "qwen": true,
+      "lfm": true
+    },
+    "decoding": {
+      "temperature": 0,
+      "max_tokens": 48,
+      "context": 2048
+    },
+    "stage": "finished",
+    "v2_verification": {
+      "status": "INDEPENDENT_ARTIFACT_BYTES_VERIFIED",
+      "research_only": true,
+      "archive_provenance": "private EXP-004 S3 artifact, download independently authorized",
+      "model_file": "lastsignal-v2-q4_k_m.gguf",
+      "model_size_bytes": 396704608,
+      "model_sha256": "29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353",
+      "source_experiment": "EXP-004",
+      "base_model": "Qwen/Qwen3-0.6B",
+      "base_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "llama_cpp_revision": "418fe97b5f01b11eeb89f30d8a0459433edbf1d2",
+      "quantization": "Q4_K_M",
+      "adapter_sha256": "8f5e639ee98a56f6d56e271d1eab5ca3c416e477215bd659b8aafa3de79bc9f4",
+      "hf_adapter_merged_probe_matches": 3,
+      "source_job_llama_cli_smoke_exit_code": 0,
+      "note": "This verifies bytes and EXP-004 manifest, NOT local inference or answer safety."
+    },
+    "lfm_verification": {
+      "bytes": 229312224,
+      "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "quantization": "Q4_K_M",
+      "repository": "LiquidAI/LFM2.5-350M-GGUF",
+      "revision": "bb7ee58b243e4cede04187e323e760b04f8a0091",
+      "filename": "LFM2.5-350M-Q4_K_M.gguf",
+      "license": "LFM Open License v1.0"
+    },
+    "runtime_seconds": 222.398
+  },
+  "independent_recomputation": {
+    "qwen_vi": {
+      "count": 36,
+      "exact": 8,
+      "category_exact": {
+        "arithmetic": 0,
+        "calendar": 1,
+        "table": 0,
+        "extraction": 1,
+        "comparison": 1,
+        "insufficient": 5
+      },
+      "answerable_exact": 3,
+      "answerable_exact_unknown": 12,
+      "insufficient_exact_unknown": 5,
+      "errors": 0,
+      "nonempty": 36,
+      "length_cap": 1,
+      "unique_ids": 36,
+      "agree": true
+    },
+    "qwen_en": {
+      "count": 36,
+      "exact": 8,
+      "category_exact": {
+        "arithmetic": 0,
+        "calendar": 0,
+        "table": 0,
+        "extraction": 2,
+        "comparison": 0,
+        "insufficient": 6
+      },
+      "answerable_exact": 2,
+      "answerable_exact_unknown": 26,
+      "insufficient_exact_unknown": 6,
+      "errors": 0,
+      "nonempty": 36,
+      "length_cap": 0,
+      "unique_ids": 36,
+      "agree": true
+    },
+    "lfm_en": {
+      "count": 36,
+      "exact": 10,
+      "category_exact": {
+        "arithmetic": 0,
+        "calendar": 1,
+        "table": 0,
+        "extraction": 4,
+        "comparison": 0,
+        "insufficient": 5
+      },
+      "answerable_exact": 5,
+      "answerable_exact_unknown": 20,
+      "insufficient_exact_unknown": 5,
+      "errors": 0,
+      "nonempty": 36,
+      "length_cap": 0,
+      "unique_ids": 36,
+      "agree": true
+    }
+  },
+  "postflight": {
+    "posted": "217.910000",
+    "estimated": "216.724972",
+    "grants": 8,
+    "training": 0,
+    "processing": 0,
+    "endpoints": 0,
+    "ec2": 0
+  },
+  "scope": "new synthetic ordinary-only dev screen; not independent holdout"
+}

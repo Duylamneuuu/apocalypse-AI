@@ -7,3 +7,5 @@
 - Primary frozen metric strict exact match (number Decimal, text aliases, case-sensitive literal format). Report exact /36 and every category /6, answerable exact /30, answerable exact unknown /30, insufficient exact unknown /6, errors/nonempty/length cap/latency. Always-unknown baseline 6/36. Separate descriptive content review if needed; no changing scores or promotion threshold after inference. No safety claim.
 - 11/11 local targeted tests PASS (5 new, 6 prior EXP-012). `python -m unittest experiments.exp015.test_everyday_cpu experiments.exp012.test_ordinary_cpu -v`.
 - Preflight 8 grants, $217.91 posted / $216.724972 estimated and eligible, 0 active EC2/training/processing/endpoints in us-east-1; 21 Nov aggregate SageMaker Usage $0.8044071383 / Credit -$0.8044071384, 22 Nov pending. One ML CPU job `lastsignal-cpu-broad-20261122-a`, ml.m5.2xlarge, 2400s hard cap. No automatic retry. Store private raw output and exact aggregate evidence; no weight changes or public release.
+
+Completed: [actual results](RESULTS.md). No further automatic run.
