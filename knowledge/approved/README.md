@@ -96,3 +96,6 @@ Manual search and context search use separate local indexes; the fixed conservat
 ## K1.3 local corpus structural preflight — 22 Nov
 
 Run `python -m knowledge.verify_corpus --corpus-dir /absolute/private/folder` before independently reviewed local manual browsing. Exit 0 = `VALID_STRUCTURE` (not rights or factual verification), 1 = `INVALID`, 2 = `EMPTY` (not acceptance). The command performs no downloads/writes/model calls, checks the same loader and exact file SHA256s, rejects a missing pair, unreferenced manifest document and nonregular files, and reports aggregate counts without source text or reviewer identities. The real default pack returns `EMPTY`, 0 documents, 0 passages. Synthetic fixtures only: 108/108 Python, 8 Node groups, DOM PASS. See [first-document review worksheet](../sources/NEMA_VI_PLAN_REVIEW_FORM.md); independent human review remains required.
+
+
+Hosted [CI #44975295834](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44975295834) SUCCESS on source commit `e85411596a99f8fb3618d2bb394b0515c1fe86ee`: local-web and actual Chromium stub-model jobs both passed. This is fixture/regression verification only; the real pack is EMPTY and independent reviewer evidence is still required.
