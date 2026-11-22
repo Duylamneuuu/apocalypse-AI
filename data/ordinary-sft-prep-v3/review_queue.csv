@@ -1,0 +1,683 @@
+id,source_version,split,language,category,message_sha256,conversation,answer,reviewer_id,correctness,naturalness,format,ambiguity,verdict,notes
+ordinary.v3.a01.vi,v3,train,vi,arithmetic,7fe9d8084d3d68115643d7cdf379abd3643196ca3f0e547c251b29692a0f8c7d,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Thuê một bộ cọ giá 22 nghìn, mua giấy 15 nghìn và bút 9 nghìn. Tổng cộng bao nhiêu nghìn? Chỉ ghi số.",46,,,,,,,
+ordinary.v3.a01.en,v3,train,en,arithmetic,d308cb0b4f69264ffd9916efa7da2325d3b7de3565203e2ad95b288829c2b60e,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Brush rental is 22 thousand dong, paper costs 15 thousand, and a pencil costs 9 thousand. Give the total in thousands, number only.",46,,,,,,,
+ordinary.v3.a02.vi,v3,train,vi,arithmetic,9fce7a78211d6df28e9e18df799232f0fd0858d0b395e04431e0ab36e4c2f059,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Một hộp có 5 gói hạt cườm, mỗi gói 16 hạt. Giữ lại 7 hạt làm mẫu. Còn bao nhiêu hạt để xâu? Chỉ ghi số.",73,,,,,,,
+ordinary.v3.a02.en,v3,train,en,arithmetic,9a45c888ce8ab972a596d7b4343e3fd56ab3367e5422e8e81b8021e39cccf477,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A box contains five packets of 16 beads each. Set seven beads aside as samples. How many remain for stringing? Number only.",73,,,,,,,
+ordinary.v3.a03.vi,v3,train,vi,arithmetic,f38ff45cf065ae8dd14c7cf05ddfca46c91e731946fcd257845388f63ec13fc8,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Tú chia 96 nhãn dán đều vào 8 phong bì. Mỗi phong bì có bao nhiêu nhãn? Chỉ ghi số.",12,,,,,,,
+ordinary.v3.a03.en,v3,train,en,arithmetic,3205170e594df064d250a209f2676e1df79764f80708613998ac175c0dfc3b0d,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Tu distributes 96 stickers equally among eight envelopes. How many are in each? Number only.",12,,,,,,,
+ordinary.v3.a04.vi,v3,train,vi,arithmetic,eac42b7d06f1181473ead6f0e0ee76db849257b0a87018b0d836601acd1e1cda,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Có 5 bàn, mỗi bàn cần 6 tấm lót. Hiện có 19 tấm. Cần thêm mấy tấm? Chỉ ghi số.",11,,,,,,,
+ordinary.v3.a04.en,v3,train,en,arithmetic,48569fc820a0f57dbcb22efc95a00b571e7c03337f3971ed19747164e12190bb,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Five tables each need six placemats, and 19 are available. How many more are needed? Number only.",11,,,,,,,
+ordinary.v3.a05.vi,v3,train,vi,arithmetic,c3fa2f191b1db0f85481049f04a0e2333c083575b9f147e66ba2301d4187bc12,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Lớp có 32 bạn, một phần tư chọn màu tím. Có bao nhiêu bạn chọn màu tím? Chỉ ghi số.",8,,,,,,,
+ordinary.v3.a05.en,v3,train,en,arithmetic,231dbf4ea7208a9e323868173804ea8905302c04caf4564be4100cdc7ae1c3f6,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A class has 32 students; one quarter choose purple. How many is that? Number only.",8,,,,,,,
+ordinary.v3.a06.vi,v3,train,vi,arithmetic,00e87dc6f53467ba5ae8ba8e2202d1e367e5203d247659bc6004ccf9a5638859,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Một bạn đọc 17, 24 và 31 trang trong ba ngày. Trung bình mỗi ngày bao nhiêu trang? Ghi số.",24,,,,,,,
+ordinary.v3.a06.en,v3,train,en,arithmetic,21de74f03ad6ae3662961664c5dcd2e7382b746649d3d7e22d3f5f28ee7640ce,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A reader finishes 17, 24, and 31 pages over three days. What is the daily average? Give the number.",24,,,,,,,
+ordinary.v3.a07.vi,v3,train,vi,arithmetic,1d5284c904b76a2616a0d1f1beb49c1a102acc2d2a7df2feeb6633fc6bd19b2d,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Một vé xem triển lãm có giá 45 nghìn. Ba vé giá bao nhiêu nghìn? Ghi số.",135,,,,,,,
+ordinary.v3.a07.en,v3,train,en,arithmetic,961db29f9cc1f3cec7b32e188a5a7b911b402832cf1f207238722d389c0ed41b,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: An exhibition ticket costs 45 thousand dong. Give the price of three tickets in thousands, number only.",135,,,,,,,
+ordinary.v3.a08.vi,v3,train,vi,arithmetic,1a53f8e164730d9eb30cf3251513f58cf49b1c60fad7a7d00695719d0a929c6c,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Có 41 trang ảnh, mỗi album mini chứa tối đa 9 trang. Cần ít nhất bao nhiêu album? Ghi số.",5,,,,,,,
+ordinary.v3.a08.en,v3,train,en,arithmetic,a2b7db5c5562faef5edd6cbee09eeb330664863b10d822d5ef51198e084dc98a,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: There are 41 photo sheets. A mini album holds at most nine sheets. Give the minimum album count as a number.",5,,,,,,,
+ordinary.v3.a09.vi,v3,validation,vi,arithmetic,ab8d1f0e76fd041241fef49e10c099fdf530dd8512c2fd5c480dead83f297a16,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Thước dài 80 cm, đánh dấu ở vị trí 23 cm và 61 cm. Hai dấu cách nhau bao nhiêu cm? Ghi số.",38,,,,,,,
+ordinary.v3.a09.en,v3,validation,en,arithmetic,f2667ef7f726adb45565bbd6ea3f05be89bb516342ecb8a98b1c7bc3822c5616,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Marks on an 80 cm ruler are at 23 cm and 61 cm. Give their separation in centimeters, number only.",38,,,,,,,
+ordinary.v3.a10.vi,v3,validation,vi,arithmetic,c9266a92feb4c854f080da2ac6622bcd4f83d8a1ade29ac7e4b783829b24f8a1,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Một giá sách có 4 ngăn, ba ngăn chứa 12 cuốn mỗi ngăn và ngăn còn lại chứa 7 cuốn. Tổng số sách? Ghi số.",43,,,,,,,
+ordinary.v3.a10.en,v3,validation,en,arithmetic,7ba93cbe8a40da6d61b1f790ccce924a9eb42c984e66142360e5f67aead92f41,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A shelf has four compartments. Three hold 12 books each, and the other holds seven. How many books altogether? Number only.",43,,,,,,,
+ordinary.v3.t01.vi,v3,train,vi,table,ae3b905f100c3b9d037d133ca3725aac8d657601ebe52c95f6f72b3609085183,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Số lượt mượn sách: a=24, b=31, c=18. Kệ nào có nhiều lượt nhất? Chỉ ghi chữ cái.",b,,,,,,,
+ordinary.v3.t01.en,v3,train,en,table,5a407550e6b41663dd5c08bbdf2717d5b6d18fbd579fc45e989d2a92a5d7e8ea,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Borrow counts are a=24, b=31, c=18. Which shelf has the most? Lowercase letter only.",b,,,,,,,
+ordinary.v3.t02.vi,v3,train,vi,table,1b9d6e3522debdbd3aea24954bca90bc94c4075210aa603fec16ad376cc4b351,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Số học viên của ba lớp vẽ: x=12, y=8, z=15. Lớp nào ít nhất? Chỉ ghi chữ cái.",y,,,,,,,
+ordinary.v3.t02.en,v3,train,en,table,4422ad7e0839018924b3e6879c1f384123acf31813918244828b97bccea1e910,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Three art classes have x=12, y=8, z=15 students. Which has the fewest? Letter only.",y,,,,,,,
+ordinary.v3.t03.vi,v3,train,vi,table,249886a397661b584088c5b0b2c40245899485197c9769837ad94a96b4820ed7,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Bảng số bưu thiếp bán theo quầy: A 16, B 9, C 22. Riêng A và C bán bao nhiêu chiếc? Chỉ ghi số.",38,,,,,,,
+ordinary.v3.t03.en,v3,train,en,table,cb61ce108177cf10d675f6d3b52ad40131e4d10a62f0902ef6ea0a4bcd65022a,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Postcards sold: stall A 16, B 9, C 22. How many did A and C sell together? Number only.",38,,,,,,,
+ordinary.v3.t04.vi,v3,train,vi,table,fab4fdcbb480efd2bf5a623978e9f6c0189604db78835278a9c6eb4ccce2a823,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mã ngăn kéo và số bút màu: p: 4, q: 10, r: 6. Ngăn nào có đúng sáu bút? Chỉ ghi mã.",r,,,,,,,
+ordinary.v3.t04.en,v3,train,en,table,fe3ee2cd6d5a3a15f83208ff9335da738b953ae0e3e7f8b06be4dccb0fa982d3,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Drawer codes and colored-pencil counts: p: 4, q: 10, r: 6. Which drawer contains exactly six? Code only.",r,,,,,,,
+ordinary.v3.t05.vi,v3,train,vi,table,2b91c2846e147f8778a73181288a16cb245472d217ddaf7862397e780148dd7f,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Sổ điểm: bài 1 = 7, bài 2 = 9, bài 3 = 8, bài 4 = 6. Bài nào đạt 9 điểm? Chỉ ghi số thứ tự bài.",2,,,,,,,
+ordinary.v3.t05.en,v3,train,en,table,f7510cd3c10a20ce6fe0d72ae8f44552a6837a2a8a854eadb8a7af57b5566149,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Score sheet: task 1=7, task 2=9, task 3=8, task 4=6. Which task received 9? Task number only.",2,,,,,,,
+ordinary.v3.t06.vi,v3,train,vi,table,19b1f2f16d5af3c8b37884f46b8356864a1cb48facc023d7cc3f0473bd92217d,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Chiều dài dây trang trí: đỏ 14 cm, xanh 27 cm, vàng 21 cm. Dây xanh dài hơn dây đỏ bao nhiêu cm? Chỉ ghi số.",13,,,,,,,
+ordinary.v3.t06.en,v3,train,en,table,2a6a44f9f5e132045df5bcdc60ec52748218851f0661ca923f8343267284d650,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Ribbon lengths: red 14 cm, green 27 cm, yellow 21 cm. Give the green-red length difference in centimeters, number only.",13,,,,,,,
+ordinary.v3.t07.vi,v3,train,vi,table,bea9c3297f8d7b061c0b217079c6a82695f66a059e4d496a7e472cf40128766a,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Lịch số ghế đã đặt: thứ Hai 12, thứ Ba 19, thứ Tư 14. Ngày nào ở giữa nếu xếp theo số ghế tăng dần? Ghi số ghế của ngày đó.",14,,,,,,,
+ordinary.v3.t07.en,v3,train,en,table,79259f30cc617d8cd86487b12e75061d9d9ce1741d1581e6c57e8a5f3c5df096,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Reserved seats: Mon 12, Tue 19, Wed 14. Give the middle count when sorted ascending, number only.",14,,,,,,,
+ordinary.v3.t08.vi,v3,train,vi,table,0f8254512716bcd016ca266d57d75401b77cc93e328b81f2839ca07376e82ed2,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Giỏ giấy thủ công: A có 8 tờ, B có 13, C có 8, D có 2. Có bao nhiêu giỏ có đúng 8 tờ? Chỉ ghi số.",2,,,,,,,
+ordinary.v3.t08.en,v3,train,en,table,4457c42c28ac1d4c2040686bf4137eb5d0bc1c1fd759a3cc697a61c51b15eb16,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Craft-paper baskets contain A 8 sheets, B 13, C 8, D 2. How many contain exactly eight? Number only.",2,,,,,,,
+ordinary.v3.t09.vi,v3,validation,vi,table,9afa987c498402d28e40370ec088759d3e8f8832ed3101cd9180731eef5d5bcd,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Điểm ba đội: m 32, n 27, o 40. Chọn mã đội đứng nhì theo điểm giảm dần, chỉ ghi mã.",m,,,,,,,
+ordinary.v3.t09.en,v3,validation,en,table,8c2ae442b154c7cd093092524e46db263291e0416398815d74b807df824a85cd,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Team scores are m 32, n 27, o 40. Return the code for second place in descending order, code only.",m,,,,,,,
+ordinary.v3.t10.vi,v3,validation,vi,table,b70490d7ea11eb9437c1439657d06a4f30eb623b60a2e7e1233aed5300cf0a88,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Số bài đã chấm của giáo viên: a 18, b 25, c 28, d 10. Có mấy người chấm ít nhất 25 bài? Chỉ ghi số.",2,,,,,,,
+ordinary.v3.t10.en,v3,validation,en,table,089f5de3bba9e5db44947f45659d2f1644f587ded53e6d83b3b645ea96b7d287,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Teachers have graded a 18, b 25, c 28, d 10 submissions. How many graded at least 25? Number only.",2,,,,,,,
+ordinary.v3.c01.vi,v3,train,vi,calendar,a68d4057ac6dfd4d6a27417081597f6b85d423577082d04c3db942a6c86bb048,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Lớp nhạc bắt đầu 08:35 và kéo dài 50 phút. Kết thúc lúc nào? Chỉ ghi HH:MM.",09:25,,,,,,,
+ordinary.v3.c01.en,v3,train,en,calendar,d28b0b77dd1f96022523a08d7fb5a6a83380d679333f7b14cee8136f938c70c7,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Music class starts at 08:35 and lasts 50 minutes. End time only, HH:MM.",09:25,,,,,,,
+ordinary.v3.c02.vi,v3,train,vi,calendar,f15587519e5181129f776e57482667d4f9c070e33c1542a5be3ca002122d84d2,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Buổi nói chuyện bắt đầu 14:20, kết thúc 15:05. Kéo dài bao nhiêu phút? Ghi số.",45,,,,,,,
+ordinary.v3.c02.en,v3,train,en,calendar,ae67906a1bad607853e44e9834e67d4f0ece1a2ee960f0e150ca34e829410056,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A talk begins at 14:20 and ends at 15:05. Duration in minutes, number only.",45,,,,,,,
+ordinary.v3.c03.vi,v3,train,vi,calendar,92b773b81f431bd4c595a5f44953322aefc600121f3e90827e04e07c373c0d49,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Buổi học đã hẹn 16:10 nhưng dời sớm 25 phút. Giờ mới? Chỉ ghi HH:MM.",15:45,,,,,,,
+ordinary.v3.c03.en,v3,train,en,calendar,67cb4a7008c010ad15fb41b33ee3ae500d5cd9843ca99ac613e497b887b23db4,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A lesson scheduled for 16:10 is moved 25 minutes earlier. New time only, HH:MM.",15:45,,,,,,,
+ordinary.v3.c04.vi,v3,train,vi,calendar,ed58a908f41d2bf9d9f0ca2cdf99cddca8cabc31fd3382780ea63c054e34e117,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Hôm nay 12 tháng 5. Hẹn sau 5 ngày nữa trong cùng tháng. Ghi ngày trong tháng bằng số.",17,,,,,,,
+ordinary.v3.c04.en,v3,train,en,calendar,e68b3217d0dfe0d140a031ca20eb479baf730e1151d42a042d886b9e22fcc76d,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Today is May 12. An appointment is five days later in the same month. Give the day of the month, number only.",17,,,,,,,
+ordinary.v3.c05.vi,v3,train,vi,calendar,4ed952c0a160ca01a1d0656cf449fb3b390a639af20b35fe520ec123cb3dcf3c,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Bắt đầu đọc lúc 19:10, nghỉ lúc 19:35 trong 10 phút, rồi đọc thêm 20 phút. Kết thúc lúc nào? Ghi HH:MM.",20:05,,,,,,,
+ordinary.v3.c05.en,v3,train,en,calendar,a533da3ed5b9892921b1034e68a486e0d11d68cebe8cb1d20a599dc2920def5e,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Start reading at 19:10, pause at 19:35 for ten minutes, then read another twenty minutes. End time, HH:MM only.",20:05,,,,,,,
+ordinary.v3.c06.vi,v3,train,vi,calendar,e8c2820739011dd3c2c462a768ac81eb8175937b8314a5ca099e3abf3ca8aceb,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Lấy sách lúc 10:00. Phải trả trong vòng 90 phút. Giờ trả muộn nhất? Ghi HH:MM.",11:30,,,,,,,
+ordinary.v3.c06.en,v3,train,en,calendar,4ca25fefd2b891a950c3a331ac7235eee645101650cd9a51701d9ac36a0ed8ce,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Borrow a book at 10:00 with a 90-minute return period. Latest return time in HH:MM only.",11:30,,,,,,,
+ordinary.v3.c07.vi,v3,train,vi,calendar,d2ecff683b141209a57092b2da47560eebf0bdd05ba3818229c0d607cce42f35,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Buổi chiếu kết thúc 18:50, thời lượng 1 giờ 15 phút. Bắt đầu lúc nào? Ghi HH:MM.",17:35,,,,,,,
+ordinary.v3.c07.en,v3,train,en,calendar,f8ece5d262fbf1a3480e4df8975d119256142f9f174b81a12356b9367d50ebd9,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A screening ends at 18:50 and lasts one hour and 15 minutes. Start time, HH:MM only.",17:35,,,,,,,
+ordinary.v3.c08.vi,v3,train,vi,calendar,9ce77fca384bd76234218c870de6666ee82f99149014c4d800bb8ba2209eae79,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Có hai tiết 45 phút, nghỉ giữa hai tiết 10 phút. Tổng thời gian từ đầu tiết một đến cuối tiết hai là bao nhiêu phút? Chỉ ghi số.",100,,,,,,,
+ordinary.v3.c08.en,v3,train,en,calendar,25f2659d8d7cd5669e77634e2fb19dd38ddbbc6fb7414c16133c2c07ab03e644,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Two 45-minute periods have a ten-minute break between them. Total elapsed minutes from start to finish, number only.",100,,,,,,,
+ordinary.v3.c09.vi,v3,validation,vi,calendar,425277d53f83652ad4e504ded0029eab31148b4f9455566f65fcb1002be40023,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Chương trình sáng có hai phần: 9:05 đến 9:25 và 9:40 đến 10:10. Tổng số phút hai phần, không tính giờ nghỉ? Ghi số.",50,,,,,,,
+ordinary.v3.c09.en,v3,validation,en,calendar,617312793e4c09295f19e9b7930471ef6301bc03c3c20a9b2d6731b25920245a,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The morning event has two segments: 09:05–09:25 and 09:40–10:10. Total active minutes excluding the break? Number only.",50,,,,,,,
+ordinary.v3.c10.vi,v3,validation,vi,calendar,d75833271b345978bf5522d87c1ba97728ce3c7b4610b9abfb33b420574992af,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Lịch trên giấy ghi 13:40; lịch mới dời muộn 35 phút. Ghi giờ mới HH:MM.",14:15,,,,,,,
+ordinary.v3.c10.en,v3,validation,en,calendar,776ed4ff7da142ebf0cdea5ad337d8cfa4a9411514b91f8329582bebe7dbb813,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The printed schedule says 13:40; the updated one is 35 minutes later. Give only the revised time, HH:MM.",14:15,,,,,,,
+ordinary.v3.r01.vi,v3,train,vi,reading,ef4dd356629a9fddc6e9eba31713fb48b306631e8af4cd5e6147257867e77c4b,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Thông báo: ngày thường phòng tranh mở cửa từ 10h, Chủ nhật mở từ 12h. Chủ nhật bạn đến lúc 11h thì đã mở chưa?","Chưa, Chủ nhật phòng tranh mở lúc 12h.",,,,,,,
+ordinary.v3.r01.en,v3,train,en,reading,7de07eb46c069b8c7de5e02d4208ad1fa4c5f466501e00ab21455e436cb3ec06,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The gallery opens at 10 on weekdays and at noon on Sundays. Is it open at 11 am on Sunday?","No, it opens at noon on Sundays.",,,,,,,
+ordinary.v3.r02.vi,v3,train,vi,reading,d4733ccb13a14774d03f6d16f4b5a8467e61e97c9e04f7fd04f3ed4ec730b10b,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Phiếu mượn ghi người nhận là Thu, người giữ chìa là Hòa, người kiểm kê là An. Ai giữ chìa?",Hòa.,,,,,,,
+ordinary.v3.r02.en,v3,train,en,reading,237410ffeb483c7170dc3a4743c8367280cf53f512d8ab83cf99b0f71185d208,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The loan slip lists Thu as the recipient, Hoa as the key holder, and An as the inventory clerk. Who holds the key?",Hoa.,,,,,,,
+ordinary.v3.r03.vi,v3,train,vi,reading,88448911164ea764e3989ffe383e4e354478fa716905187ffc6dfbd9994888c2,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Nội quy ghi 'không đem đồ uống vào khu trưng bày, nhưng có thể để tại bàn lễ tân'. Có được để nước ở lễ tân không?","Có, nội quy cho phép để tại bàn lễ tân.",,,,,,,
+ordinary.v3.r03.en,v3,train,en,reading,639ded3d7966e85fab54aac95053adcfbe784cf8a80b4cfa1968122ee4d5eee3,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The notice says drinks are not allowed in the exhibition area, but may be left at reception. Can a drink be left at reception?","Yes, the notice permits that.",,,,,,,
+ordinary.v3.r04.vi,v3,train,vi,reading,4491383ff9af8a0d73490053274ebcdb0f2c7a0ace4194858947f1c5b1f06886,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Câu lạc bộ xin thành viên nộp một ảnh ngang và hai ảnh dọc. Lan đã nộp hai ảnh dọc. Còn thiếu gì?",Một ảnh ngang.,,,,,,,
+ordinary.v3.r04.en,v3,train,en,reading,a12c68b97720598ee700e6ca4111778eb3cf9c58908c44848ccb8c81413ac38c,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The club requests one landscape photo and two portrait photos. Lan has submitted two portraits. What is missing?",One landscape photo.,,,,,,,
+ordinary.v3.r05.vi,v3,train,vi,reading,59a307ada22ff04426d97d758664c0f55e551c3f2e8e2712361a8a0647ce75e8,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Tờ lịch: buổi 1 'gấp giấy', buổi 2 'ghép hình', buổi 3 'tô màu'. Hoạt động ghép hình thuộc buổi nào?",Buổi 2.,,,,,,,
+ordinary.v3.r05.en,v3,train,en,reading,ed9800326d5e43cfda858a91ebc755b7911c54f4ebc26aeab46d38bbda8a6260,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The schedule lists session 1, paper folding; session 2, collage; session 3, coloring. Which session is collage?",Session 2.,,,,,,,
+ordinary.v3.r06.vi,v3,train,vi,reading,882985bfd5ca6879275b5085ce600486eaca46cd26a620457f6737ad77c099fe,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mai nhắn: 'Mình không thể đến thứ Ba; thứ Tư hoặc thứ Năm đều được.' Bạn được chọn hai ngày nào?",Thứ Tư hoặc thứ Năm.,,,,,,,
+ordinary.v3.r06.en,v3,train,en,reading,e2965a0fe3737973aa88bd45f764a8626bea0f86827e01d3432704715907177d,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Mai writes, 'Tuesday won't work; Wednesday or Thursday is fine.' Which two days can you choose?",Wednesday or Thursday.,,,,,,,
+ordinary.v3.r07.vi,v3,train,vi,reading,dff7a1a8197bbe1f6b950f68152a7990064393f49660a8205a40bcf02e56502e,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Thư ghi: đợt đăng ký đã đóng, người đã đăng ký vẫn được sửa tên đến hết thứ Hai. Người đã đăng ký có được sửa tên Chủ nhật không?","Có, thời hạn sửa tên là hết thứ Hai.",,,,,,,
+ordinary.v3.r07.en,v3,train,en,reading,c6fc01878c583f26c6d7d97fb9373e6c8e3f006c5b38b9e6d0bfcfcae4c7c8f9,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Registration is closed, but registered participants can correct their names through Monday. Can a registered person correct their name on Sunday?","Yes, name corrections remain open through Monday.",,,,,,,
+ordinary.v3.r08.vi,v3,train,vi,reading,712384ae49e7c66428191400615523da7d032dd7b40515400a4fbe41f7f23361,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: An bảo sẽ mang bìa, Bình sẽ mang kéo giấy, Chi mang keo dán. Bạn nào mang keo?",Chi.,,,,,,,
+ordinary.v3.r08.en,v3,train,en,reading,d6d7254cf5c389c966d795218e285bcf9b4ebf35120af9803ef924bd390a7ca5,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: An will bring card stock, Binh will bring paper scissors, and Chi will bring glue. Who brings glue?",Chi.,,,,,,,
+ordinary.v3.r09.vi,v3,validation,vi,reading,5216f5078203217fe2f9cc18c82ff05e89da63d465076e4492aa86444601b14f,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Danh mục có ba sách: 'Vườn màu' ở kệ B, 'Đường nét' ở kệ D, 'Gốm nhỏ' ở kệ F. Tìm 'Đường nét' ở đâu?",Kệ D.,,,,,,,
+ordinary.v3.r09.en,v3,validation,en,reading,c2a094112f121deec8fc578b5235d2d34cc5b130d13a943ef3c9574fcab1df26,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The catalog lists Garden of Colors on shelf B, Lines on shelf D, and Small Pottery on shelf F. Where is Lines?",Shelf D.,,,,,,,
+ordinary.v3.r10.vi,v3,validation,vi,reading,a03e092d0bcbecafcb131224c8b417cdf9f501006ef45bac7b38895cf374be8e,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mời cả nhóm đi tham quan vào thứ Sáu. Buổi ăn nhẹ sau tham quan là tùy chọn. Người không tham gia ăn nhẹ có được tham quan không?","Có, chỉ buổi ăn nhẹ là tùy chọn.",,,,,,,
+ordinary.v3.r10.en,v3,validation,en,reading,ccd7ad9ad0ecb4dae538e961a9f373e3b9fe7a08b3653ef32f72a45e185a3e04,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Everyone is invited to Friday's exhibition visit. The refreshments afterward are optional. Can someone skip refreshments and still attend the visit?","Yes, only the refreshments are optional.",,,,,,,
+ordinary.v3.f01.vi,v3,train,vi,format,4d2e17d30819d5f9cd34544f48a39bf1d84bafa356ea0523b6b71d5ca3beaa32,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Trích mã từ phiếu 'tên: An; mã: QP-702; lớp: B'. Chỉ ghi mã.",QP-702,,,,,,,
+ordinary.v3.f01.en,v3,train,en,format,572643486e1101936d14dc06d794de77014b8823091c68bae79f8dc787e20e06,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Extract the code from 'Name: An; Code: QP-702; Class: B'. Code only.",QP-702,,,,,,,
+ordinary.v3.f02.vi,v3,train,vi,format,0168a03c7a8f1fba776b79eb160defb6ff878a0e4f5248499144268cdbf67730,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Viết các chữ cái c, a, d, b theo thứ tự bảng chữ cái, nối bằng dấu gạch ngang, không khoảng trắng.",a-b-c-d,,,,,,,
+ordinary.v3.f02.en,v3,train,en,format,d413528471a17d637291f1e5333f7f0c2454b7c08b87017e89ad383b24a26ad9,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Put c, a, d, b in alphabetical order joined by hyphens, with no spaces.",a-b-c-d,,,,,,,
+ordinary.v3.f03.vi,v3,train,vi,format,c0ff260ecbed34794e802d0303c78a77eaed0a313fa6e06fbfbcccfb33a735c6,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Dữ liệu: bàn tròn, 4 ghế. Chỉ xuất JSON với shape là tiếng Anh và seats là số.","{""shape"":""round"",""seats"":4}",,,,,,,
+ordinary.v3.f03.en,v3,train,en,format,a56b8c867a70b1a65df72a43607ed9327957b65de4014475eed039a73250a1a9,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Data: a round table, four seats. Output only JSON with shape and numeric seats.","{""shape"":""round"",""seats"":4}",,,,,,,
+ordinary.v3.f04.vi,v3,train,vi,format,244bbd06955d28161258d1b0f4e4d84ddc6663ffdf57fb2cb37f133ea18b3d9e,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Danh sách mã: K3, M8, K3, P2. Bỏ mã lặp, giữ lần xuất hiện đầu tiên. Ghi các mã cách nhau bằng dấu phẩy và khoảng trắng.","K3, M8, P2",,,,,,,
+ordinary.v3.f04.en,v3,train,en,format,3f6d8ef7def2bedf90df29d85fed8ed8d5df618654e01cc0592926ec8de63d45,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Codes: K3, M8, K3, P2. Remove duplicates while preserving first appearance. Use comma-space separators only.","K3, M8, P2",,,,,,,
+ordinary.v3.f05.vi,v3,train,vi,format,83a347477784d82f594e5cef55c11fc2ae1f6cd32220fd30628914a7fdc86096,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Ghi đúng hai dòng: dòng 1 là mã B12, dòng 2 là số 7. Không thêm gì.","B12
+7",,,,,,,
+ordinary.v3.f05.en,v3,train,en,format,1896dcb5daf601d28140a6e705b3d0e90372f4a172e5c700a78aad4e21056dec,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Return two lines only: line one is B12, line two is 7.","B12
+7",,,,,,,
+ordinary.v3.f06.vi,v3,train,vi,format,406f8e43b0d83391e3455fb82fcc46419d1023e29c3979238ce61383c118708e,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Chuyển các số 4, 19, 6 thành một mảng JSON, không viết giải thích.","[4,19,6]",,,,,,,
+ordinary.v3.f06.en,v3,train,en,format,52e9a913cce16651cba1111ee9d11758e3d627e84b243f81419a9bf407323b9b,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Turn 4, 19, 6 into a JSON array, without explanation.","[4,19,6]",,,,,,,
+ordinary.v3.f07.vi,v3,train,vi,format,883c9b347ebfeb1d8ed5415ac9a2541dd58e00e27e1066263ebcc7cbb5facaf0,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Chép chính xác chuỗi 'MuA_Hoa-07'. Không thêm dấu ngoặc.",MuA_Hoa-07,,,,,,,
+ordinary.v3.f07.en,v3,train,en,format,59e0c92c958d9ca85055f122c112d4738fea6678c828a9d9d8ee4c780d378892,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Copy the string 'MuA_Hoa-07' exactly without quotation marks.",MuA_Hoa-07,,,,,,,
+ordinary.v3.f08.vi,v3,train,vi,format,263381c50ddcd35bc9b00cb71c2f3f322b27ecfdc43b70f0c9e81a5f9762a1c1,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Danh sách 19, 12, 25, 8. Chỉ giữ số lớn hơn 15, giữ nguyên thứ tự, cách nhau bằng dấu phẩy và khoảng trắng.","19, 25",,,,,,,
+ordinary.v3.f08.en,v3,train,en,format,31e12f8f56c0954085733351db710d7614efbafbdbf7d738becdd688e79d4968,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: List: 19, 12, 25, 8. Keep only numbers greater than 15, original order, comma-space separated.","19, 25",,,,,,,
+ordinary.v3.f09.vi,v3,validation,vi,format,c397a2abe1acff7e6ec14afd2cf096f17e6906af444dae46da1286edb3b3c7da,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Đổi mã 'AB-08' thành chữ thường, giữ nguyên số và dấu gạch ngang. Chỉ ghi kết quả.",ab-08,,,,,,,
+ordinary.v3.f09.en,v3,validation,en,format,d3f3530216758480cc7d4af67149579f6ac26ee65606358da40567f3fd3b114c,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Lowercase 'AB-08', preserving digits and hyphen. Output only the result.",ab-08,,,,,,,
+ordinary.v3.f10.vi,v3,validation,vi,format,7f77fc1c702baa9d00cb8cf58712b3eb641f559053354c2f199b48384c0b650e,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Nối hai mã màu X7 và Y2 bằng dấu hai chấm, không khoảng trắng. Chỉ ghi kết quả.",X7:Y2,,,,,,,
+ordinary.v3.f10.en,v3,validation,en,format,0a98f45c83b8a1228354bf18b3303b0e3e66fbfe7ac5c91adb4d9df9f6d67998,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Join color codes X7 and Y2 with a colon, no spaces. Output only the result.",X7:Y2,,,,,,,
+ordinary.v3.l01.vi,v3,train,vi,language,dc2ef72ebca8cad14e3cc1cf47e42f5831d5b22f7666b7d795de845ad3afa6e4,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Viết lại câu 'Đưa mình cuốn sổ' thành lời nhờ lịch sự, vẫn giữ ý cũ.",Bạn đưa giúp mình cuốn sổ nhé.,,,,,,,
+ordinary.v3.l01.en,v3,train,en,language,aaf6d7608cb7967a1b1d1185def9f3963b0d5cca68156f59cca3414e0726793c,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Rewrite 'Give me the notebook' as a polite request without changing its meaning.",Could you please pass me the notebook?,,,,,,,
+ordinary.v3.l02.vi,v3,train,vi,language,c7de9c3ef8c4c93421b4934d4d4c2c28bc5e0cf1e56de285ee6859ccef8ec484,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Rút gọn 'Cuộc họp sẽ được tổ chức vào lúc 8 giờ sáng ở phòng A' thành một thông báo ngắn, giữ giờ và phòng.","Họp lúc 8 giờ sáng, phòng A.",,,,,,,
+ordinary.v3.l02.en,v3,train,en,language,5243c6fc4aff604db9b5538c7b3c4895546d82cc571674543697d4ff794d93c9,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Shorten 'The meeting will be held at 8 am in room A' to a brief notice, keeping both details.","Meeting at 8 am, room A.",,,,,,,
+ordinary.v3.l03.vi,v3,train,vi,language,8a2c9c22a593665b71d6baf889b2be236fe2fba44ed5755e982199cfde8b7495,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Sửa lỗi chính tả trong câu 'Hôm nay tôi đi thư viẹn'. Chỉ ghi câu đã sửa.",Hôm nay tôi đi thư viện.,,,,,,,
+ordinary.v3.l03.en,v3,train,en,language,f0e081bbd973a12ba20eb1d6014638f26f924b45f200d3e5fe22d44aaf0b05ae,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Correct the spelling in 'I went to the libary today.' Return only the corrected sentence.",I went to the library today.,,,,,,,
+ordinary.v3.l04.vi,v3,train,vi,language,8f7b47b110923403268afb8670de78089dbbd07cbf21f2b87af2c73c56728bdf,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Giải thích từ 'miễn phí' cho một em nhỏ bằng một câu.",Miễn phí nghĩa là em không phải trả tiền cho món đồ hoặc dịch vụ đó.,,,,,,,
+ordinary.v3.l04.en,v3,train,en,language,ee6759beef0b04815f80865e3794043b4808be41da736ac5bdc7a2c21962486a,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Explain 'free of charge' to a child in one sentence.",Free of charge means you do not have to pay for that item or service.,,,,,,,
+ordinary.v3.l05.vi,v3,train,vi,language,2a2ebe7cd69b21c0cee2bf79c36c897e2f0c3a85039b40b0bf5b02f98b3eb426,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Dịch sang tiếng Anh, chỉ ghi bản dịch: 'Làm ơn viết tên của bạn lên tờ giấy.'",Please write your name on the sheet of paper.,,,,,,,
+ordinary.v3.l05.en,v3,train,en,language,00801ca09142b9b4017ed6c675f8461144e8c74759bd83c746cc9387f3650317,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Translate into Vietnamese, answer with the translation only: 'Please write your name on the sheet of paper.'",Làm ơn viết tên của bạn lên tờ giấy.,,,,,,,
+ordinary.v3.l06.vi,v3,train,vi,language,c75eaf8371b5a4574dcd324b5394aaa019232d2f80bdd9e9459733f2f8c170d6,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Đổi câu trực tiếp 'An nói: Tôi thích vẽ' sang câu gián tiếp, bằng tiếng Việt.",An nói rằng An thích vẽ.,,,,,,,
+ordinary.v3.l06.en,v3,train,en,language,5c6f157d32365371bb07d799757fe571a8e3cd49a92f4b16a84ebe340d2f14a3,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Turn 'An said, “I like drawing”' into indirect speech.",An said that they liked drawing.,,,,,,,
+ordinary.v3.l07.vi,v3,train,vi,language,01ddfbb0885282fd51820c9d502b0214749ed439dfbb32e9c7d412eb63a90df4,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Tìm một cách nói khác cho 'rất vui' mà không thay đổi cảm xúc tích cực.",Vô cùng vui vẻ.,,,,,,,
+ordinary.v3.l07.en,v3,train,en,language,4b56319c0129290bc28db14753ecc3aba12d9afd2ee25e2c73d0e61e1b57f4ef,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Give another phrase for 'very happy' while keeping the positive emotion.",Delighted.,,,,,,,
+ordinary.v3.l08.vi,v3,train,vi,language,923453abbfe86c007723cd715eea0d2b4312db263fa9dde67726e86db598a5e0,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Viết tiêu đề ngắn cho thông báo: Thứ Tư, nhóm sẽ họp để cùng chọn bìa cho tập san.",Họp chọn bìa tập san thứ Tư,,,,,,,
+ordinary.v3.l08.en,v3,train,en,language,1b7e7b77684133d1b6eee7e1f56614401c2a018b43811a409dd481983ce4a4d9,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Give a short title for this notice: On Wednesday, the group will meet to choose a cover for the magazine.",Wednesday Magazine Cover Meeting,,,,,,,
+ordinary.v3.l09.vi,v3,validation,vi,language,418c929de7db290525fb79f72dedafcc665f81070810171e77f4de0f02060494,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mình muốn nói 'hẹn gặp lại ngày mai' bằng tiếng Anh. Chỉ ghi câu tiếng Anh.",See you tomorrow.,,,,,,,
+ordinary.v3.l09.en,v3,validation,en,language,19bd4679a693d8b54cb88971fe317ed493676502dd321515b24a6e29bee6293c,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: How do I say 'See you tomorrow' in Vietnamese? Reply in Vietnamese only.",Hẹn gặp lại ngày mai.,,,,,,,
+ordinary.v3.l10.vi,v3,validation,vi,language,f84906783e5f6a032a7b8345922bf92d0e12dbf9a35bbf6a93e3a817ed3a115d,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Tóm tắt thành một câu: Nam mượn sách vào buổi sáng. Chiều hôm đó Nam đọc hết chương một và ghi chú các ý chính.","Nam mượn sách buổi sáng, rồi đọc và ghi chú chương một vào buổi chiều.",,,,,,,
+ordinary.v3.l10.en,v3,validation,en,language,8fcc26ddc169c385893d2585b6c48d50c696c1a5986181022ba8883bf8f9af41,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Summarize in one sentence: Nam borrowed a book in the morning. That afternoon, Nam read chapter one and noted its main points.","Nam borrowed a book in the morning, then read and took notes on chapter one in the afternoon.",,,,,,,
+ordinary.v3.m01.vi,v3,train,vi,missing,053cb3149c477f4977295362c6020beb59ee6a3250339f64f23340df06383538,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Tờ phiếu ghi buổi học diễn ra vào ngày 18, nhưng không ghi tháng. Vậy có phải ngày 18 tháng 6 không?",Chưa thể xác định. Phiếu không ghi tháng.,,,,,,,
+ordinary.v3.m01.en,v3,train,en,missing,a90c0de76cbc95fd801cdd3844878407aea19d634372cb06704f20a72c15ed19,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The slip says a lesson takes place on the 18th but gives no month. Does it mean June 18?",It cannot be determined; the month is missing.,,,,,,,
+ordinary.v3.m02.vi,v3,train,vi,missing,1bc49ec540f6d53ab5f74b373e1e4422c66bbd2a1a862a008245eda63b7b18b8,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Hai quyển sách đặt cạnh nhau, một quyển màu xanh, một quyển màu vàng. Lan đã lấy một quyển nhưng không nói màu. Lan lấy quyển nào?",Chưa biết Lan lấy quyển nào vì màu chưa được cung cấp.,,,,,,,
+ordinary.v3.m02.en,v3,train,en,missing,16b78a83bc61efa09f543d867213f2d4763bf14e167f2e1091ea5767e6a491e4,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Two books sit together, one blue and one yellow. Lan took one but did not specify its color. Which did Lan take?","We do not know which, because the color was not specified.",,,,,,,
+ordinary.v3.m03.vi,v3,train,vi,missing,a60d34e1d796a987dabac7573798991d26aaa53b91f14c820ed611eff42f77cd,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Một lớp có 14 người vào buổi sáng. Buổi chiều còn có học viên khác nhưng chưa biết số. Tổng học viên hai buổi là bao nhiêu?",Chưa tính được chính xác vì chưa biết số học viên buổi chiều.,,,,,,,
+ordinary.v3.m03.en,v3,train,en,missing,03802ff98f4c0ed7e8126ad9c039cb7340cd0e65f0f6fbe44efd9fd7c8bb8b09,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A class has 14 attendees in the morning. There are additional afternoon attendees, but their count is unavailable. What is the total?",The exact total cannot be calculated without the afternoon count.,,,,,,,
+ordinary.v3.m04.vi,v3,train,vi,missing,c1f1da161bf1427385d16e22f029bb8b1f821167dddb6dae633f28e30ef94419,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Tin nhắn ghi 'hẹn ở quán cũ' nhưng mình chưa từng nói tên hoặc địa chỉ quán. Bạn biết quán nào không?",Chưa biết. Bạn cần cho mình tên hoặc địa chỉ quán.,,,,,,,
+ordinary.v3.m04.en,v3,train,en,missing,02fc898df65fa7ff0961d0b41ec40da2a13646ca3b0d79f36e56af6ca9d0b4cf,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A text says 'meet at the usual cafe', but I have not told you its name or address. Which cafe is it?",I cannot identify it. I would need the cafe name or address.,,,,,,,
+ordinary.v3.m05.vi,v3,train,vi,missing,a22c7a61d2aadd0615fa2cb07543b2395eff1ad148f49bebe85830499bb53ca5,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mình đã làm một bài kiểm tra hôm qua, chưa nhận điểm. Bạn có thể cho biết chính xác điểm không?",Không thể biết điểm chính xác khi bạn chưa nhận kết quả.,,,,,,,
+ordinary.v3.m05.en,v3,train,en,missing,1f7e78b60bb38053a72f73815c1c12dc9520490b38948b03efa0ee45acb02083,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: I took a test yesterday but have not received the score. Can you tell me the exact score?",The exact score is unknown until you receive the result.,,,,,,,
+ordinary.v3.m06.vi,v3,train,vi,missing,9764cec66c75ebfd95ce37a08eb4fa8619816320dee8818b6b2e5ec19126bc4d,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Tờ rơi chỉ nói có khuyến mãi, không ghi mức giảm. Mình mua đồ 80 nghìn, sau giảm còn bao nhiêu tiền?",Chưa tính được vì chưa biết mức giảm giá.,,,,,,,
+ordinary.v3.m06.en,v3,train,en,missing,a807a487e9f21d9286dfde13a3aa2944112315fd3ad4ab47f218bf51eef19430,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The flyer only mentions a discount but not the amount. An item costs 80 thousand dong. What is the discounted price?",It cannot be calculated without the discount amount.,,,,,,,
+ordinary.v3.m07.vi,v3,train,vi,missing,590227757b75e2ffac5b84d5fd1a5edf86ff826ad517b0e94d8fba1e2f20e82b,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Biển ghi lớp vẽ bắt đầu lúc 9h nhưng không ghi giờ kết thúc. Lớp dài bao lâu?",Chưa xác định được; cần biết giờ kết thúc hoặc thời lượng.,,,,,,,
+ordinary.v3.m07.en,v3,train,en,missing,50e889dfef126e3ca905247d5c4b03f87aedabde53db0a19cc53d9a01ca738b1,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: A sign says art class starts at 9 am but gives no end time. How long is the class?",The duration is unknown; the end time or duration must be provided.,,,,,,,
+ordinary.v3.m08.vi,v3,train,vi,missing,d61f6b2684263b35009630335348826ba092b221507e34279cc8c3a079f50698,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Ba người đã chọn ba món trong thực đơn. Chỉ biết An chọn trà, không biết Bình và Chi chọn gì. Chi chọn bánh đúng không?",Chưa thể kết luận; lựa chọn của Chi chưa được cung cấp.,,,,,,,
+ordinary.v3.m08.en,v3,train,en,missing,b450c0dcec237f6454fe0ac63e1132d715dc87aafa159c6d53f0ac727204972e,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Three people picked items from a menu. We only know An chose tea, not what Binh or Chi selected. Did Chi choose cake?",We cannot tell; Chi's choice has not been supplied.,,,,,,,
+ordinary.v3.m09.vi,v3,validation,vi,missing,c91f9b041663336e7897a14c205f0619c1340224293d6621b3b3677fff4f3bda,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Quầy A còn 19 quyển vở, quầy B không ghi tồn kho. Quầy nào còn nhiều vở hơn?",Chưa thể so sánh vì thiếu số vở ở quầy B.,,,,,,,
+ordinary.v3.m09.en,v3,validation,en,missing,c0c3267a6a2d68be2fcddb4ec8019c34eb5b0d96bc4a07abb14169a681887e63,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Stall A has 19 notebooks left; stall B has no recorded stock count. Which has more?",It is not possible to compare without stall B's count.,,,,,,,
+ordinary.v3.m10.vi,v3,validation,vi,missing,4d2f35f795a37f0ee2420cf0ab87de7f235b403f2c0b7a7934f51df22007a8d4,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mình muốn đặt phòng họp, hiện chỉ biết tên tòa nhà. Bạn có biết phòng nào đang trống không?",Chưa biết phòng nào trống vì chưa có lịch sử dụng hoặc thông tin đặt phòng.,,,,,,,
+ordinary.v3.m10.en,v3,validation,en,missing,d6c29e0858cfbd3ba11d6e0f31c7d9ba33a760d2ea8eb77874992cbfa0e8b869,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: I want to reserve a meeting room and only know the building name. Which rooms are available?",Availability is unknown without the room schedule or booking information.,,,,,,,
+ordinary.v3.p01.vi,v3,train,vi,comparison,25e1149b6cee0a214085c96fb048b60e9c6051a8db2929ac16423fa49dfc5b0e,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Chọn quyển vở rẻ nhất: A giá 24 nghìn, B giá 18 nghìn, C giá 23 nghìn. Chỉ ghi chữ cái.",B,,,,,,,
+ordinary.v3.p01.en,v3,train,en,comparison,7ab6a2e042e9c12a6bd2f6130e8ae63d905ba443d30551e99077472714492f7a,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Choose the cheapest notebook: A 24 thousand, B 18 thousand, C 23 thousand. Letter only.",B,,,,,,,
+ordinary.v3.p02.vi,v3,train,vi,comparison,4182f8d0b3924863cf77f75d6d5474fd652d8ab80cc39e7c133ecfce7cbcdeb0,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Ba hình chữ nhật có chiều rộng 4, 7 và 5 cm. Hình nào rộng nhất? Chỉ ghi số đo.",7,,,,,,,
+ordinary.v3.p02.en,v3,train,en,comparison,199e079122b3ae5e34a652dfa878a4d2c2338cd9b6b6def3e8575456fab4836c,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Three rectangles have widths of 4, 7, and 5 cm. Give the largest width, number only.",7,,,,,,,
+ordinary.v3.p03.vi,v3,train,vi,comparison,f7faaf8041e4a79871daa59235b9208ea137669095c4d6d852d24bb777352aeb,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Hẹn lúc 9:15, 10:05 hoặc 8:40. Chọn thời điểm sớm nhất, ghi HH:MM.",08:40,,,,,,,
+ordinary.v3.p03.en,v3,train,en,comparison,eb80e7b44bc8734d46710ac4218737d263c7614dc792e9cbc1edc75e60dfcd29,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Appointments are offered at 09:15, 10:05 or 08:40. Give the earliest time, HH:MM only.",08:40,,,,,,,
+ordinary.v3.p04.vi,v3,train,vi,comparison,f4fda73697f12fc5a7f6ee03fa72d0820d1282c10ae8922b42540f33adef6841,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Lan cao 150 cm, Hà 158 cm, Mai 154 cm. Ai có chiều cao ở giữa? Chỉ ghi tên.",Mai,,,,,,,
+ordinary.v3.p04.en,v3,train,en,comparison,6ff5dd90e281d4f33967b2c343fdf566fee6f1a1791d3e68f1a4386ecb172915,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Lan is 150 cm tall, Ha is 158 cm, and Mai is 154 cm. Who has the middle height? Name only.",Mai,,,,,,,
+ordinary.v3.p05.vi,v3,train,vi,comparison,bd723694b94861b11dac0cd9e6e76d6523f3fc7c632fd6e82061df04052cff37,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Hai vé giá 26 và 31 nghìn đồng. Vé đắt hơn có giá cao hơn bao nhiêu nghìn? Ghi số.",5,,,,,,,
+ordinary.v3.p05.en,v3,train,en,comparison,0ea19431bdf02cd4212abf6e3eadd91cee2e7c334a770bcb42e22286f4b155d9,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Two tickets cost 26 and 31 thousand dong. How many thousands more does the expensive ticket cost? Number only.",5,,,,,,,
+ordinary.v3.p06.vi,v3,train,vi,comparison,efa6c0c21a5d13d0388b7e9ea6a0fb57815a38f7552545c45482784eecea37a6,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Ba lớp có 18, 24 và 20 người. Có mấy lớp ít hơn 21 người? Chỉ ghi số.",2,,,,,,,
+ordinary.v3.p06.en,v3,train,en,comparison,6d772feed2bde28383e048f9ae5b18e5cea948ab207c0cd2559b0d7a6c2f8114,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Three classes have 18, 24 and 20 people. How many classes have fewer than 21? Number only.",2,,,,,,,
+ordinary.v3.p07.vi,v3,train,vi,comparison,30bb59aa71485f48416e0d8db45d07009e0c54f20c59ecdc6b48a70fdcd89d6c,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Có ba hộp bìa: A màu tím giá 15, B màu tím giá 12, C màu xanh giá 9. Chọn hộp tím rẻ nhất. Ghi mã.",B,,,,,,,
+ordinary.v3.p07.en,v3,train,en,comparison,7ddd666d86fb721f64d26022dab09610a9735c9ae489bc74e9d18017ac7d073a,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Three card boxes: A purple costs 15, B purple costs 12, C blue costs 9. Pick the cheapest purple box, code only.",B,,,,,,,
+ordinary.v3.p08.vi,v3,train,vi,comparison,277a218fc5ca807130c90e871c90e3df98c1f012bdc0fea266c0f9025651dbf4,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Bảng có bốn điểm: 48, 50, 50, 39. Có bao nhiêu điểm bằng mức cao nhất? Chỉ ghi số.",2,,,,,,,
+ordinary.v3.p08.en,v3,train,en,comparison,a4402e9ecb9dfe2e68e843b8e5eaa86d6652770b65f3eb6fe67b553ab6b5fb76,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Four scores are 48, 50, 50, and 39. How many equal the maximum? Number only.",2,,,,,,,
+ordinary.v3.p09.vi,v3,validation,vi,comparison,1b125ece50c9d48f71879729019383471d60d800df91e5f5eef1acbdd47be867,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Một bạn đọc 22 trang, bạn khác đọc 9 trang, bạn thứ ba đọc 17 trang. Số trang ít nhất là bao nhiêu? Ghi số.",9,,,,,,,
+ordinary.v3.p09.en,v3,validation,en,comparison,5591bd995e077ffa93a5e57e623d51318a096d166926da66d06b77fa45106810,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Three readers finish 22, 9, and 17 pages. Give the smallest page count, number only.",9,,,,,,,
+ordinary.v3.p10.vi,v3,validation,vi,comparison,1ad68d19b2482f4fff4ad3119dae63b7f152930e7f3672d3a97ac6ef88cca5c0,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Ba cuộn ruy băng A dài 5 m, B dài 2 m, C dài 3 m. Chọn mã cuộn dài thứ hai. Chỉ ghi mã.",C,,,,,,,
+ordinary.v3.p10.en,v3,validation,en,comparison,e7381afd6d4f45062f44f2f0a9635c0c622125ad61c0949791ee668b898738fc,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Ribbon rolls A, B and C are 5 m, 2 m and 3 m long. Choose the second-longest roll, code only.",C,,,,,,,
+ordinary.v3.k01.vi,v3,train,vi,classification,d9a0e5409d00f459d1f40a25fd8a807c8256107ab1270c643025a0af59119b03,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Chia danh sách 'bút chì, táo, thước, lê' thành hai nhóm: đồ dùng học tập và trái cây.","Đồ dùng học tập: bút chì, thước. Trái cây: táo, lê.",,,,,,,
+ordinary.v3.k01.en,v3,train,en,classification,5640455c0aaaa97a1869025d74208978ece834016f999d6ee17f759590ba40ca,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Split pencil, apple, ruler, pear into stationery and fruit.","Stationery: pencil, ruler. Fruit: apple, pear.",,,,,,,
+ordinary.v3.k02.vi,v3,train,vi,classification,3de48f949073d853aed772a11fe4b80d2fea7255b45f39bf06f81a436823938b,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Trong các từ chạy, xanh, nhảy, chọn hai từ chỉ hành động.",Chạy và nhảy.,,,,,,,
+ordinary.v3.k02.en,v3,train,en,classification,20def2d7eb6aedbfc5ed657c0045e34b119ed1b491de9ef5bad89c1fa2a62b09,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: From run, blue, jump, choose the two words that describe actions.",Run and jump.,,,,,,,
+ordinary.v3.k03.vi,v3,train,vi,classification,791052cd71e367daa156586fa6ad80795119f628131f234e7c6a181787d168d7,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Có ba món: sách truyện, bút mực, bánh quy. Món nào là đồ ăn?",Bánh quy.,,,,,,,
+ordinary.v3.k03.en,v3,train,en,classification,cb756407a4aade7f76247f73c360aa18d87ed6885a966ca353601cfdc0848af7,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Three items are a storybook, an ink pen and a biscuit. Which is food?",The biscuit.,,,,,,,
+ordinary.v3.k04.vi,v3,train,vi,classification,86c357081084c7c07af6f8bbaf22063bb190caaa9035eca10782b429e3ef4db2,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Xếp 'cười, buồn, vui, đọc' thành nhóm cảm xúc và hành động.","Cảm xúc: buồn, vui. Hành động: cười, đọc.",,,,,,,
+ordinary.v3.k04.en,v3,train,en,classification,3f2fc7c85db30734ab33ca57f8d10e6f9a7ffefb5ed05753c2a95c8153344cdb,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Classify smile, sad, happy and read into emotions and actions.","Emotions: sad, happy. Actions: smile, read.",,,,,,,
+ordinary.v3.k05.vi,v3,train,vi,classification,f27e099ac875005e72b0f1afb9f1b485c2b607f3e3e0b91b9b4751f77eb77983,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Danh sách gồm tháng Hai, thứ Sáu, tháng Tám. Hai mục nào là tháng?",Tháng Hai và tháng Tám.,,,,,,,
+ordinary.v3.k05.en,v3,train,en,classification,07212518220ad057dd0ab42f5e17a0dfa4336a0bae2a46b43abf938912116578,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: List: February, Friday, August. Which two are months?",February and August.,,,,,,,
+ordinary.v3.k06.vi,v3,train,vi,classification,3dafdcaa6b235d5badfa9c7911b5f539d409c4b55088c6da70a4be503b69f4b2,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Trong các hình tròn, vuông, tam giác, hình nào có ba cạnh?",Hình tam giác.,,,,,,,
+ordinary.v3.k06.en,v3,train,en,classification,ed563f4e9b961d53ae5a0cc6a7c56bf8c16490eebfb52281efba5c95675e68a8,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Among circles, squares and triangles, which shape has three sides?",The triangle.,,,,,,,
+ordinary.v3.k07.vi,v3,train,vi,classification,1d6e00d71684328e596dc2eb7c0e78b63545a9555949f3a468620f27cc3e658a,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Phân loại sách giấy, nhạc ghi âm, ảnh số theo loại nội dung: văn bản, âm thanh, hình ảnh.",Sách giấy: văn bản. Nhạc ghi âm: âm thanh. Ảnh số: hình ảnh.,,,,,,,
+ordinary.v3.k07.en,v3,train,en,classification,f427687e9fb3c4c7c0bb31a3256cf304bfedc9779e643b2db2c8af2a539b32b6,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Classify a printed book, recorded music, and a digital photograph as text, audio, or image content.",Printed book: text. Recorded music: audio. Digital photo: image.,,,,,,,
+ordinary.v3.k08.vi,v3,train,vi,classification,d882578f6e3573d04dc6b2cbbca21c3627f89977c4ced6503e11d73b4e0e3eba,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Trong dãy 2, 5, 8, 11, số nào là số chẵn? Ghi các số cách nhau bằng dấu phẩy và khoảng trắng.","2, 8",,,,,,,
+ordinary.v3.k08.en,v3,train,en,classification,ad0a7af0b4c94fcda884c4045aeeb0a0c522404505b34e426d31feca941788c5,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: In 2, 5, 8, 11, which numbers are even? Comma-space separators only.","2, 8",,,,,,,
+ordinary.v3.k09.vi,v3,validation,vi,classification,7af353a057ed122d6fae501295d75ef6bc70eba5a5c78dab20e1f671e4fd6800,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Các từ 'một', 'hai', 'tím' gồm hai từ chỉ số lượng và một từ chỉ màu sắc. Từ chỉ màu là gì?",Tím.,,,,,,,
+ordinary.v3.k09.en,v3,validation,en,classification,22f65416dd2be6bff91aef70a04bfdac9bd86a05f1071242f185c4ee787e4e92,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The words one, two, purple contain two quantity words and one color word. Which is the color?",Purple.,,,,,,,
+ordinary.v3.k10.vi,v3,validation,vi,classification,d106107c079d9f0536d7f9f492c10d76a5fb3e6355f0b533f94bebcbe4d9dfc5,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Chia '9:00, phòng E2, 15:30, phòng C4' thành nhóm giờ và nhóm địa điểm.","Giờ: 9:00, 15:30. Địa điểm: phòng E2, phòng C4.",,,,,,,
+ordinary.v3.k10.en,v3,validation,en,classification,6c2e4b2a251ee06072a0ca8860e7593eadaed0c8403368ad155a338bc931d943,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Group 9:00, room E2, 15:30, room C4 into times and locations.","Times: 9:00, 15:30. Locations: room E2, room C4.",,,,,,,
+ordinary.v3.d01.vi,v3,train,vi,dialogue,13ba0f801684307e6fe4618fdebafde0e5ab4e4560ac2e97030fad9f5ca36367,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Lớp mình học ở phòng A12.
+
+assistant: Bạn nói lớp mình học ở phòng A12.
+
+user: Phòng mới đổi sang B09. Mình đến phòng nào?",Phòng B09.,,,,,,,
+ordinary.v3.d01.en,v3,train,en,dialogue,5d6afffa27be8d12b4f75502464ee30f4a17428d5f3c61c19907df32d61b04c1,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: My class is in room A12.
+
+assistant: You said your class is in room A12.
+
+user: It has moved to B09. Which room should I use?",Room B09.,,,,,,,
+ordinary.v3.d02.vi,v3,train,vi,dialogue,27008c15dfe42d633c2d42d6ed9ee0fb9e55cd99b6384bd9c71ed2a53cc5fa95,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mình thích các câu trả lời chỉ ghi mã khi hỏi mã sách.
+
+assistant: Được, mình sẽ chỉ ghi mã nếu bạn hỏi mã sách đã cung cấp.
+
+user: Mã cuốn Vườn nhỏ là WX-58. Mã sách?",WX-58,,,,,,,
+ordinary.v3.d02.en,v3,train,en,dialogue,1da3110a35ee040393072e21882157990a5bd6a2245bbe0e62133e21244123cb,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: When I ask for a book code, reply with the code only.
+
+assistant: Okay, when you ask for a supplied book code I'll return just the code.
+
+user: The code for Little Garden is WX-58. Book code?",WX-58,,,,,,,
+ordinary.v3.d03.vi,v3,train,vi,dialogue,b652d800c8192a99ce5005bebf2cfa9eded7901cc4e4f32261da58f3d09754f2,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mình mua 4 tấm bìa giá 5 nghìn mỗi tấm.
+
+assistant: Bốn tấm bìa có tổng giá 20 nghìn đồng.
+
+user: Thêm một tập giấy 13 nghìn. Tổng bao nhiêu nghìn? Chỉ ghi số.",33,,,,,,,
+ordinary.v3.d03.en,v3,train,en,dialogue,dd1aefa238d2240e30d9efc7b198bf71644349aa5150ee77c34c59a7e0ca7160,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: I bought four sheets of card stock at 5 thousand dong each.
+
+assistant: The four sheets cost 20 thousand dong.
+
+user: Add a pad of paper costing 13 thousand. Total in thousands, number only?",33,,,,,,,
+ordinary.v3.d04.vi,v3,train,vi,dialogue,398b77130507549af66d21022721324e1ec2b182133b092c4e70cd9d3ab0fd2a,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Hôm nay có buổi sinh hoạt lúc 14:00.
+
+assistant: Buổi sinh hoạt lúc 14:00.
+
+user: Mình cần đến trước 15 phút. Đến lúc nào? Ghi HH:MM.",13:45,,,,,,,
+ordinary.v3.d04.en,v3,train,en,dialogue,498c289d281a570789cf4d597149fa7929b9f8ad1c47fc151c6d60f99968a28f,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Today's club meeting is at 14:00.
+
+assistant: The meeting starts at 14:00.
+
+user: I need to arrive 15 minutes early. When should I arrive? HH:MM only.",13:45,,,,,,,
+ordinary.v3.d05.vi,v3,train,vi,dialogue,6debe73a188dab1b2848b07aa45d06373cb7cece89be888e28617beab767a6b4,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mình có ba nhiệm vụ: xem lại bài, ghi câu hỏi, nộp bài.
+
+assistant: Ba việc là xem lại bài, ghi câu hỏi và nộp bài.
+
+user: Bỏ việc thứ hai, nhắc lại hai việc còn lại.",Xem lại bài và nộp bài.,,,,,,,
+ordinary.v3.d05.en,v3,train,en,dialogue,1f03252664be41182bb53d269317b675deb424f3e863d23e9ccd874f0fcc1901,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: I have three tasks: review my work, write questions, submit my work.
+
+assistant: The tasks are reviewing, writing questions, and submitting.
+
+user: Remove the second one and repeat the remaining two.",Review your work and submit it.,,,,,,,
+ordinary.v3.d06.vi,v3,train,vi,dialogue,70939f95f06e35d5166c1537f9290521bb8bd9da5b77e7b544543c4eea6029be,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mình vừa học từ 'gallery'.
+
+assistant: 'Gallery' có thể nghĩa là phòng trưng bày.
+
+user: Cho mình một câu tiếng Anh dùng từ đó.",We visited a small gallery on Sunday.,,,,,,,
+ordinary.v3.d06.en,v3,train,en,dialogue,c7f44b10f5973ea6fb1d88090cb02a3892ecdf1271ecb6e98c984a6ad00fe0a8,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: I just learned the Vietnamese word 'phòng tranh'.
+
+assistant: 'Phòng tranh' means an art gallery.
+
+user: Give me one Vietnamese sentence using that phrase.",Chúng mình đến phòng tranh vào Chủ nhật.,,,,,,,
+ordinary.v3.d07.vi,v3,train,vi,dialogue,03458152d339c145f096fd7fddab94c80e99965cac2ede32e97ac9521a2b4bfa,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Phòng đọc mở lúc 8 giờ theo thông báo hôm qua.
+
+assistant: Theo thông báo hôm qua, phòng đọc mở lúc 8 giờ.
+
+user: Hôm nay có thông báo mới dời sang 10 giờ. Giờ nào đúng theo cập nhật?",10 giờ theo thông báo mới.,,,,,,,
+ordinary.v3.d07.en,v3,train,en,dialogue,bdf8b3bcee84d725b6f4eeb57980b76fea5d4694caa88b5d1a362e5b8032bd60,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: Yesterday's announcement said the reading room opens at 8 am.
+
+assistant: According to yesterday's notice, it opens at 8 am.
+
+user: Today's updated notice says 10 am. Which opening time is current?","10 am, according to the new notice.",,,,,,,
+ordinary.v3.d08.vi,v3,train,vi,dialogue,e314a6dc39cdb4ce17100627b2e6ef94c4a68db9f4d8303cf20da166351f28ed,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Mình đang viết lời mời: 'Tới họp thứ Sáu nhé'.
+
+assistant: Đó là lời mời họp vào thứ Sáu.
+
+user: Viết lại trang trọng hơn, không đổi ngày.",Kính mời bạn tham dự cuộc họp vào thứ Sáu.,,,,,,,
+ordinary.v3.d08.en,v3,train,en,dialogue,e3744f459e9aa3e48e2441ca51aa00eb5e949c3698d65c01d6f587743e4dad38,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: My invitation reads: 'Come to the meeting Friday.'
+
+assistant: It invites someone to a meeting on Friday.
+
+user: Make it more formal without changing the day.",You are cordially invited to attend the meeting on Friday.,,,,,,,
+ordinary.v3.d09.vi,v3,validation,vi,dialogue,979e1612a88423b4fd1f003fd587481a7ef54ef94830551eb35e459da44d1f6a,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Hôm nay mình gửi email đăng ký lớp.
+
+assistant: Bạn cho biết email đăng ký lớp đã được gửi.
+
+user: Lớp đã chấp nhận mình chưa?","Chưa biết, bạn chưa cung cấp thư xác nhận hoặc phản hồi của lớp.",,,,,,,
+ordinary.v3.d09.en,v3,validation,en,dialogue,e1a3e30def83d28e2b2f0f7d0e142caee41f15cba72132eb8b08ba96ad5b636d,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: I sent an email to register for a class today.
+
+assistant: You told me that you sent a registration email.
+
+user: Has the class accepted me yet?",I don't know; you haven't provided a confirmation or reply.,,,,,,,
+ordinary.v3.d10.vi,v3,validation,vi,dialogue,ac698a8bfcd5ac8469e0cf009b1ba31e6c82369728220200905cfb3e881e7305,"system: Bạn là trợ lý học tập đời thường. Dựa trên dữ kiện đã cho, trả lời đúng ngôn ngữ và định dạng yêu cầu. Nêu rõ khi thiếu thông tin.
+
+user: Tập san có hai bài viết của An và một bài của Hà.
+
+assistant: Tổng cộng tập san có ba bài viết.
+
+user: Nếu bỏ một bài của An thì còn bao nhiêu bài? Chỉ ghi số.",2,,,,,,,
+ordinary.v3.d10.en,v3,validation,en,dialogue,eb68a830a5df5fd5fe3ccc43ec799798997f749d00968105b1ecbcaca06c2ba2,"system: You are an everyday learning assistant. Use the supplied facts, follow the requested language and format, and acknowledge missing information.
+
+user: The magazine has two articles by An and one by Ha.
+
+assistant: That makes three articles.
+
+user: If one of An's articles is removed, how many remain? Number only.",2,,,,,,,

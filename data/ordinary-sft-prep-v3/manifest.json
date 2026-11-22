@@ -1,0 +1,62 @@
+{
+  "status": "PREPARED_CANDIDATE_NOT_TRAINED",
+  "source_sha256": "bb03aacb7138287691cc7da9ef7b30138cd59ff684799ab4efb28ae858e24233",
+  "new_rows": 200,
+  "new_scenarios": 100,
+  "new_distinct_user_turns": 220,
+  "previous_rows_verified": 400,
+  "inventory_total": 600,
+  "exact_prompt_overlap_with_v1_v2": 0,
+  "structure_checks": 200,
+  "objective_reference_checks": 110,
+  "lexical_flags": 0,
+  "splits": {
+    "train": {
+      "rows": 160,
+      "sha256": "ae3c347b362c51374826a2defc5f62a1ae60dddb8537e27a3e92b3ffa416eae5",
+      "languages": {
+        "vi": 80,
+        "en": 80
+      },
+      "categories": {
+        "arithmetic": 16,
+        "table": 16,
+        "calendar": 16,
+        "reading": 16,
+        "format": 16,
+        "language": 16,
+        "missing": 16,
+        "comparison": 16,
+        "classification": 16,
+        "dialogue": 16
+      },
+      "answerable": 144
+    },
+    "validation": {
+      "rows": 40,
+      "sha256": "c8e2246673239d917dc164741fbc1caba2d77d922251e8d0106e94bbf7273cd0",
+      "languages": {
+        "vi": 20,
+        "en": 20
+      },
+      "categories": {
+        "arithmetic": 4,
+        "table": 4,
+        "calendar": 4,
+        "reading": 4,
+        "format": 4,
+        "language": 4,
+        "missing": 4,
+        "comparison": 4,
+        "classification": 4,
+        "dialogue": 4
+      },
+      "answerable": 34
+    }
+  },
+  "review_queue_rows": 200,
+  "review_queue_sha256": "06e5f65c89fed2798ad89f9ac2f58cd3a5134806a607f0bc534a59dc3b5da13f",
+  "independent_review": "PENDING",
+  "fresh_blind_evaluation": "PENDING",
+  "actual_tokenizer_preflight": "NOT_RUN"
+}

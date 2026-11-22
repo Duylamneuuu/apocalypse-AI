@@ -1,0 +1,5 @@
+{
+  "method": "same-language word trigram Jaccard >= 0.75; heuristic only",
+  "count": 0,
+  "pairs": []
+}
