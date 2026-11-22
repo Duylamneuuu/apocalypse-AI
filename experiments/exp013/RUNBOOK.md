@@ -13,3 +13,7 @@
 ## Runtime
 
 One CPU-only ml.m5.2xlarge job `lastsignal-cpu-ab-20261122-a`, hard timeout 2400 s, prior private verified EXP-004 artifact and pinned official LFM artifact and llama.cpp as EXP-012. Stop both loopback processes; no persistent endpoint. Preflight: 8 grants, $217.91 posted / $216.724972 estimated SageMaker-eligible; zero active EC2, training, processing, endpoints in us-east-1. 21 Nov estimated SageMaker aggregate Usage $0.8044071383 and Credit -$0.8044071384; current day posting incomplete, not proof per-run offset. No concurrent additional jobs. Record exact staged hashes and status, actual results and cleanup before closing. No launch if preflight or staging fails.
+
+## Outcome
+
+Completed; see [results](RESULTS.md). 0/3 strict diagnostic hurdles passed. No promotion.

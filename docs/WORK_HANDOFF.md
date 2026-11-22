@@ -369,3 +369,8 @@ Direct authorized download of the candidate succeeded: 217,299 bytes, SHA256 `58
 ## M2.6-DEV — EXP-013 preregistration, 22 Nov
 
 Owner resumed model research while Cursor handles independent web UX; EXP-013 [frozen protocol](../experiments/exp013/RUNBOOK.md) is specifically the measured follow-up to EXP-012 over-abstention. 16 new bilingual classroom cases, 8 answerable/8 insufficient per language, A/B control, 96 planned CPU calls across Qwen VI/EN and LFM EN; 10/10 local mock tests, 32 unique normalized prompts/601 prior rows checked, no whole-string overlaps. Preflight $216.724972 estimated / $217.91 posted; zero active compute; aggregate 21 Nov SageMaker charge/credit match. No inference result yet; no new training, production prompt promotion, hazard evaluation, publication or Android. K1 and independent M2.6/M2.7 gates remain open. Cursor web UI scope is separate.
+
+
+## EXP-013 ordinary A/B completed — 22 Nov
+
+[Results](../experiments/exp013/RESULTS.md): real 96/96 replies, 325 billed CPU seconds, model and stage hashes verified; pre-registered strict A→B Qwen VI 9→9/16, Qwen EN 9→9/16, LFM EN 8→7/16; 0/3 diagnostic-positive. Qwen EN answerable exact unknown 7→2/8, four correct arithmetic contents missed strict format. Separate post-hoc agent content view answerable Qwen VI 2→5/8, Qwen EN 1→5/8, LFM EN 3→0/8; not independent or preregistered. No production prompt/weights changed. Postflight zero active compute, $216.724972 estimated/$217.91 posted; per-job offset pending. Independent M2.6/M2.7 and original corpus review still open. Cursor's separate W1.3/W1.6 UI scope untouched.
