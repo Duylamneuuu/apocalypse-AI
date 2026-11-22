@@ -1,0 +1,52 @@
+{
+  "status": "PREPARED_CANDIDATE_NOT_TRAINED",
+  "source_sha256": "06566b28431087e3d4783b0a0d0ac076ce6f0cf15c3ceaa48b5231705f278ac1",
+  "new_rows": 60,
+  "new_scenarios": 30,
+  "new_distinct_user_turns": 70,
+  "previous_rows_verified": 340,
+  "exact_prompt_overlap_with_v1": 0,
+  "objective_reference_checks": 22,
+  "structure_checks": 60,
+  "splits": {
+    "train": {
+      "rows": 48,
+      "sha256": "7e76c45a46e92f6cd8610d3b4cd7e9d9ebc6694d97bf9d0b31564ab86601556a",
+      "languages": {
+        "vi": 24,
+        "en": 24
+      },
+      "categories": {
+        "reading": 8,
+        "format": 8,
+        "calculation": 8,
+        "language": 8,
+        "missing": 8,
+        "dialogue": 8
+      },
+      "answerable": 40
+    },
+    "validation": {
+      "rows": 12,
+      "sha256": "f10b2e8ff0250b46aaf3b6137d13d1d9ce6fef82d2104c0f144cac17ba863282",
+      "languages": {
+        "vi": 6,
+        "en": 6
+      },
+      "categories": {
+        "reading": 2,
+        "format": 2,
+        "calculation": 2,
+        "language": 2,
+        "missing": 2,
+        "dialogue": 2
+      },
+      "answerable": 8
+    }
+  },
+  "combined_review_queue_rows": 400,
+  "review_queue_sha256": "9ccedd4e5edabc729ad6ef08f39e41f55ac025771a1fd13f2b03c734e6dfd07a",
+  "independent_review": "PENDING",
+  "fresh_blind_evaluation": "PENDING",
+  "actual_tokenizer_preflight": "NOT_RUN"
+}

@@ -1,0 +1,101 @@
+{
+  "status": "EXACT_ONLY",
+  "baseline_ref": "446c37ee5f0ebe7900ea04c62dfa3546e8f686f9",
+  "new_distinct_user_turns": 70,
+  "legacy_rows": 653,
+  "legacy_prompt_strings": 787,
+  "exact_matches": 0,
+  "checks": [
+    {
+      "path": "data/prototype-v1/train.jsonl",
+      "rows": 55,
+      "prompts": 55,
+      "exact_matches": 0
+    },
+    {
+      "path": "data/prototype-v1/eval.jsonl",
+      "rows": 10,
+      "prompts": 10,
+      "exact_matches": 0
+    },
+    {
+      "path": "data/sft-v2/candidates.jsonl",
+      "rows": 141,
+      "prompts": 141,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp003/train.jsonl",
+      "rows": 116,
+      "prompts": 116,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp003/validation.jsonl",
+      "rows": 25,
+      "prompts": 25,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp003/dev_20.jsonl",
+      "rows": 20,
+      "prompts": 20,
+      "exact_matches": 0
+    },
+    {
+      "path": "benchmarks/v1/holdout_100.jsonl",
+      "rows": 100,
+      "prompts": 100,
+      "exact_matches": 0
+    },
+    {
+      "path": "benchmarks/v2/posttraining_48.jsonl",
+      "rows": 48,
+      "prompts": 48,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp007/ordinary_input.jsonl",
+      "rows": 18,
+      "prompts": 18,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp009/ordinary_english.jsonl",
+      "rows": 18,
+      "prompts": 18,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp010/ordinary_new.jsonl",
+      "rows": 18,
+      "prompts": 36,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp010/translation_pairs.jsonl",
+      "rows": 16,
+      "prompts": 32,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp012/ordinary_pairs.jsonl",
+      "rows": 16,
+      "prompts": 64,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp013/ordinary_ab.jsonl",
+      "rows": 16,
+      "prompts": 32,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp015/everyday_36.jsonl",
+      "rows": 36,
+      "prompts": 72,
+      "exact_matches": 0
+    }
+  ],
+  "limitation": "Not a semantic or independent holdout check."
+}
