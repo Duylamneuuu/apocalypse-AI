@@ -220,3 +220,8 @@ Hosted [CI #44975295834](https://github.com/Duylamneuuu/apocalypse-AI/actions/ru
 ## K1.2 — agent source and terms cross-check
 
 Agent used TinyFish, Exa and official publisher sources to cross-check the Vietnamese NEMA candidate. Get Ready CC BY 4.0 default and exceptions differ from the separate Media Library platform terms; similar file names do not prove byte identity. PDF contains NZ-specific/operational material, requiring scope distinction. Agent research is not independent human approval. The owner need not personally perform initial research. [Evidence and limits](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md). No actual original ingested, no new AWS/model work; rights and independent review gates remain open.
+
+
+## K1.2 — page-level source proposal
+
+Agent visually inspected all eight pages of a search-provider render of the Get Ready Vietnamese PDF and created a bounded [selection proposal](../knowledge/sources/NEMA_PAGE_REVIEW_2026-11-22.md). Search render was reported seven months old; no current bytes or hash. Ordinary blank coordination labels on pages 1, 3, 4 and 5 are only candidates, not approved or substantive corpus coverage; all other pages excluded from this narrow proposal. Rights and independent human content/scope review remain open, 0 approved original passages. No model, AWS or Android changes.
