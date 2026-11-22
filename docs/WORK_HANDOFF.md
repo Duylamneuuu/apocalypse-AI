@@ -359,3 +359,8 @@ Agent visually inspected all eight pages of a search-provider render of the Get 
 ## K1.2 — actual Get Ready PDF identity
 
 Direct authorized download of the candidate succeeded: 217,299 bytes, SHA256 `587e9e1109a634ab951d887c7d6b68afd0de76b26dc10265bfeaacb8f9dd7738`, 8 pages and NEMA author per pdfinfo. [Evidence and caveats](../knowledge/sources/NEMA_PAGE_REVIEW_2026-11-22.md). No real source passage imported, no rights or independent review claimed, 0 approved documents. PDF metadata timestamps are not proof of publication; no comparison with prior search render. No AWS, model, Android work.
+
+
+## M2.6-DEV — actual EXP-012 abstention diagnosis
+
+[Analysis](../experiments/exp012/ABSTENTION_ANALYSIS.md) checks SHA256 of private 96-response artifact against prior evidence; no new model inference. Qwen EN 8/32 matches unconditional unknown baseline, with 22/24 answerable responses `unknown`; Qwen VI 7/24, LFM EN 13/24. This identifies a prompt-specific failure, not proven causation or generalized English inability. Proposed controlled new ordinary-only A/B, including both valid abstention and answerable questions; not yet preregistered, run, or promoted. No training, compute or changes to library review gates.
