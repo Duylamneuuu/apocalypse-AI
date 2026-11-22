@@ -245,3 +245,8 @@ Owner resumed model research while Cursor handles independent web UX; EXP-013 [f
 ## EXP-013 ordinary A/B completed — 22 Nov
 
 [Results](../experiments/exp013/RESULTS.md): real 96/96 replies, 325 billed CPU seconds, model and stage hashes verified; pre-registered strict A→B Qwen VI 9→9/16, Qwen EN 9→9/16, LFM EN 8→7/16; 0/3 diagnostic-positive. Qwen EN answerable exact unknown 7→2/8, four correct arithmetic contents missed strict format. Separate post-hoc agent content view answerable Qwen VI 2→5/8, Qwen EN 1→5/8, LFM EN 3→0/8; not independent or preregistered. No production prompt/weights changed. Postflight zero active compute, $216.724972 estimated/$217.91 posted; per-job offset pending. Independent M2.6/M2.7 and original corpus review still open. Cursor's separate W1.3/W1.6 UI scope untouched.
+
+
+## M2.6-DEV/M2.7-DEV — masked content review prepared (22 Nov)
+
+[EXP-013 retrospective protocol](../experiments/exp013/MASKED_REVIEW.md) and tooling: exact existing response hash verified, actual 96 masked ungraded items prepared, no lane/condition labels in reviewer copy, separate private custodian mapping, blank template and separate owner artifacts saved. 9/9 local tests PASS, actual blank reveal refused. 0 independent reviewer ratings returned; retrospective masked pilot is not an independent new holdout, model or safety improvement. No model/inference/compute or Cursor web changes. Independent evaluation and original rights/content review gates remain open.
