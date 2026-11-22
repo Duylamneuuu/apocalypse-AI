@@ -394,3 +394,8 @@ Owner resumed model research while Cursor handles independent web UX; EXP-013 [f
 ## EXP-014 B completed — 22 Nov
 
 [Actual result](../experiments/exp014/RESULTS.md): 128/128 real responses, no request errors, one base length cap. Base 34/64 strict vs V2 36/64; VI A/B tied 9/16, EN A/B base 8 vs V2 9/16. All 64 V2 texts replay identically to EXP-013. Separate recomputation agrees; no new independent quality claim, causal fine-tune or promotion conclusion. A typo failed before inference (431 s), corrected B 430 s completed, 861 total billed CPU sec; zero active compute, $216.724972 estimated / $217.91 posted, per-job cost pending. No more repeated dev prompt probes on this frozen set; independent review gates remain open. No model weights, app, Cursor, Android or release changes.
+
+
+## EXP-015 broader ordinary screen preregistered — 22 Nov
+
+[Protocol](../experiments/exp015/RUNBOOK.md): new 36 bilingual ordinary items, six categories, 30 answerable/6 insufficient, fixed original prompt and 108 planned calls (V2 VI/EN, LFM EN), 72 unique /617 prior rows / zero whole-string matches; not independent or semantic leakage review. 11/11 local tests. Preflight $216.724972 estimated, zero active compute. Actual run pending; no training, prompt promotion or hazard generation. Cursor UI separate.
