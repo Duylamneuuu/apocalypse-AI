@@ -15,10 +15,18 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | Model quality | **Research-only**; EXP-006 ordinary subset: raw 10/18 PASS; app 8/18 PASS + 1 routing false positive. 30 hazard cases static guard audit only (16/30 matched); no independent or blinded score |
 | Current browser | Real GGUF + loopback web app + Chromium 9/9 PASS on AWS CPU (EXP-005 C); added link-only 19-source catalog tested in actual Chromium with stub AI; 0 approved originals |
 | Android | **HOLD until W1.7 and K1.6/K1.7**; no device testing or APK work now |
-| AWS | 0 active EC2/training/processing/endpoint at 22 Nov 04:34 VN; posted $217.91 / estimated $217.03; [21 Nov SageMaker Usage/Credit matched by usage type](BILLING_RECONCILIATION_2026-11-22.md); per-job allocation pending |
+| AWS | 0 active EC2/training/processing/endpoint after EXP-012 at 22 Nov 08:31 VN; posted $217.91 / estimated $216.72; [21 Nov SageMaker Usage/Credit matched by usage type](BILLING_RECONCILIATION_2026-11-22.md); per-job allocation pending |
 | Public release | **HOLD**; no Hugging Face model repo published |
 | Work-in-progress limit | **1 main task + 1 truly independent auxiliary task** |
 | New paid GPU jobs | **HOLD until Usage/Credit reconciliation and M2 evaluation readiness** |
+
+## Next execution sequence (22 Nov — owner reaffirmed anti-drift)
+
+1. **EXP-012 ordinary development screen** — terminal, documented below. No automatic EXP-013, new training or prompt promotion.
+2. **K1.2/K1.3/K1.4 → K1.5/K1.6/K1.7 + W1.4/W1.7** — main product critical path. Rights check and independent reviewer approval first; actual approved corpus currently zero. Scope safe reference metadata and ordinary information, do not treat draft/unreviewed content as trusted. Integrate and test only genuinely approved content, then web acceptance.
+3. **M2.6/M2.7 independent evaluation protocol** — auxiliary, keep preregistered development items out of training. No model change justified by narrow non-blind screens; later quality decisions require independent evidence. Qwen V2 main, LFM EN separate candidate. Android M4/M5 and publication M6 held at existing gates.
+
+**Do not expand scope** while the product critical path is blocked; report the actual rights/reviewer or runtime blocker and keep the queue to one main + one auxiliary.
 
 ## Immediate active queue — OWNER PIVOT: WEB + DOCUMENTS FIRST
 
@@ -38,7 +46,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | **11 (owner-directed active screen)** | **M2.6-DEV / M2.7-DEV / LITE-TR** | New ordinary prompt probe on both tracks and accurate offline translation comparison | CHAT | EXP-009 and owner request | MODEL DEV SCREEN COMPLETE — no prompt promoted | [EXP-010](../experiments/exp010/RESULTS.md) 72/72 model responses, no prompt promotion; EXP-010 translation blocked, recovered in EXP-011 |
 | **11b (completed screen)** | **LITE-TR** | Translation-only official EnViT5 and OPUS-MT | CHAT | EXP-010 observed failures | DONE — scoped screen, neither candidate passed | [EXP-011](../experiments/exp011/RESULTS.md): 64/64 valid, EnViT5 27/32 PASS vs OPUS 11/32; no integration |
 | **12 (next independent model research)** | **M2.6/M2.7** | Preregister new ordinary-only holdout and measured gates | CHAT / reviewer | M2.4 | TODO / independent review needed | Immutable evaluation, no training on prior holdout, evidence-based gates |
-| **12b (active ordinary-only screen)** | **M2.6-DEV / M2.7-DEV** | Frozen short-answer paired-wording evaluation on Qwen VI/EN and LFM EN | CHAT | EXP-010 + owner request | **BLOCKED — AWS connector upload unavailable; no inference** | [EXP-012](../experiments/exp012/RESULTS.md): frozen 16 pairs; 6/6 local + hosted CI PASS; 96 intended calls unrun |
+| **12b (active ordinary-only screen)** | **M2.6-DEV / M2.7-DEV** | Frozen short-answer paired-wording evaluation on Qwen VI/EN and LFM EN | CHAT | EXP-010 + owner request | **DONE — scoped run; all screen hurdles fail** | [EXP-012](../experiments/exp012/RESULTS.md): 96/96 replies, 13/32 Qwen VI, 8/32 Qwen EN, 14/32 LFM EN; no promotion |
 | **12a (completed scoped dev)** | **W1.6-CALC** | Ordinary exact arithmetic tool separate from model chat, shared by Standard and Lite | CHAT | W1.6 + EXP-010 arithmetic errors | **DONE — UNIT/HTTP/DOM + CHROMIUM PASS (scoped)** | [Calculator](../web/CALCULATOR.md): 8 Node groups, 88 Python tests; no change to model weights |
 | **Independent W1.5** | **W1.5** | Browser local opt-in chat persistence and deletion | CHAT | W1.1 | DONE — FUNCTIONAL BROWSER PASS (stub model) | [Web README](../web/README.md) |
 | Billing | **G0.1** | EXP-002/003/004/005/006 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | PARTIAL (21 Nov matched by usage type; per-job pending) | [Billing audit 22 Nov](BILLING_RECONCILIATION_2026-11-22.md); exact per-job Usage/Credit when available |
@@ -175,3 +183,7 @@ Only interrupt owner for physical-phone/device or Work access, major plan pivot,
 New 16 paired ordinary items per language, freeze before inference; 64 unique VI/EN strings and zero whole-prompt matches across 585 rows from 12 prior file blobs, not proof of semantic independence. One bounded CPU job only. Keep M2.6/M2.7 independent/blind/full quality gates and Android/GPU/public release on HOLD. [EXP-012 runbook](../experiments/exp012/RUNBOOK.md).
 
 - EXP-012 current: [blocked report](../experiments/exp012/RESULTS.md). Repeated S3 upload UNAVAILABLE; last successful read empty prefix/no job; final probe unavailable. No CreateTrainingJob submitted, no model measurements. Resume when AWS connector restored, check staged prefix and preflight first. No change to independent M2 gates or other release holds.
+
+## EXP-012 completed — 22 Nov
+
+EXP-012 Completed: 325 billed CPU seconds, 96/96 nonempty replies / zero errors. Exact Qwen VI 13/32, Qwen EN 8/32, LFM EN 14/32; both-wording exact 6/16, 4/16, 5/16. All three 8/8 missing-information but 0/8 strict arithmetic, answerable unnecessary unknown 7/24, 22/24, 13/24. All fail development screen; no training, promotion or final score. Zero active compute, $216.724972 estimated/$217.91 posted, per-job credit pending. [Actual results](../experiments/exp012/RESULTS.md), [verification](../experiments/exp012/verification.json). Prior availability issue recovered; 1/10,000 buckets and tiny/21KB test writes, no storage quota issue. Exact failure cause not known. Roadmap reviewed and next sequence clarified above. K1 corpus rights/reviewer remains a real product blocker; independent M2 gates open, Android/public/GPU hold.

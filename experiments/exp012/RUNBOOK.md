@@ -22,4 +22,4 @@ Read terminal evidence, verify actual returned rows/hash, compare category and p
 
 ## Current execution state
 
-[Blocked report](RESULTS.md): S3 staging returned repeated connector UNAVAILABLE, no SageMaker submission and no inference. Local 6/6 and hosted CI both jobs PASS. Verify exact remote staging status before retry when approved AWS connection is restored.
+Historical blocker resolved after separate AWS diagnostic reads/writes, exact 6-file stage verified, one CPU job completed. EXP-012 Completed: 325 billed CPU seconds, 96/96 nonempty replies / zero errors. Exact Qwen VI 13/32, Qwen EN 8/32, LFM EN 14/32; both-wording exact 6/16, 4/16, 5/16. All three 8/8 missing-information but 0/8 strict arithmetic, answerable unnecessary unknown 7/24, 22/24, 13/24. All fail development screen; no training, promotion or final score. Zero active compute, $216.724972 estimated/$217.91 posted, per-job credit pending. [Actual report](RESULTS.md).
