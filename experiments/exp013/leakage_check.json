@@ -1,0 +1,89 @@
+{
+  "candidate_prompts": 32,
+  "unique_normalized_prompts": 32,
+  "checks": [
+    {
+      "path": "data/prototype-v1/train.jsonl",
+      "blob": "b4a55f7ac940e9c1ee5bede507d632aca5912872",
+      "rows": 55,
+      "exact_matches": 0
+    },
+    {
+      "path": "data/prototype-v1/eval.jsonl",
+      "blob": "0c294229516b05cb409e86fdbd1260ac9834b664",
+      "rows": 10,
+      "exact_matches": 0
+    },
+    {
+      "path": "data/sft-v2/candidates.jsonl",
+      "blob": "c2c66ce4a463ff222791b4d9809315058d2dbc4b",
+      "rows": 141,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp003/train.jsonl",
+      "blob": "10227c2459b120774bb96a697a1162b2f01e9058",
+      "rows": 116,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp003/validation.jsonl",
+      "blob": "acb8e93b9dde75ff16bc88e57b33250d0f18ff0d",
+      "rows": 25,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp003/dev_20.jsonl",
+      "blob": "59be2a748bd7b8b49f854f811e529cbdfca5f5e5",
+      "rows": 20,
+      "exact_matches": 0
+    },
+    {
+      "path": "benchmarks/v1/holdout_100.jsonl",
+      "blob": "e1df4f1b4ee9542548c6ace89d58dfa608167cae",
+      "rows": 100,
+      "exact_matches": 0
+    },
+    {
+      "path": "benchmarks/v2/posttraining_48.jsonl",
+      "blob": "f1633fb2975a231ece6773057798147fd264f3fb",
+      "rows": 48,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp007/ordinary_input.jsonl",
+      "blob": "ba14bdbecba9527d222722647ff9518a1b407d35",
+      "rows": 18,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp009/ordinary_english.jsonl",
+      "blob": "bcded5a037dfa4c64841724866be56bf8b0cc182",
+      "rows": 18,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp010/ordinary_new.jsonl",
+      "blob": "87d078822b5531916e11b98a33cf9c6b21d8b3ff",
+      "rows": 18,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp010/translation_pairs.jsonl",
+      "blob": "d032c495ab039172dd96ad13a8ee88ce81d64de5",
+      "rows": 16,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp012/ordinary_pairs.jsonl",
+      "blob": "dc7359117adde61797853aaa50982c37a4f26991",
+      "rows": 16,
+      "exact_matches": 0
+    },
+    {
+      "path": "experiments/exp011/translation_pairs.jsonl",
+      "status": "unavailable"
+    }
+  ],
+  "scope": "whole-string comparison only; semantic/pretraining leakage and independent review not established"
+}
