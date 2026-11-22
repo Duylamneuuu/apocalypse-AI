@@ -318,6 +318,16 @@ function addLibrarySourceLink(article, url, title) {
   link.textContent = title;
   article.appendChild(link);
 }
+function documentScopeText(item) {
+  const lang = LANGUAGE_LABELS[item.language] || item.language || "Chưa xác minh";
+  const scope = item.applicability_kind === "REGION_SPECIFIC"
+    ? "Phạm vi khu vực đã ghi nhận: " + (item.applicability_regions || []).join(", ")
+    : "Thông tin chung; không phải xác nhận áp dụng toàn cầu";
+  const use = item.context_use === "ORDINARY_CONTEXT_REVIEWED"
+    ? "Có hồ sơ riêng cho ngữ cảnh AI thông thường" : "Chỉ đọc thủ công; không đưa vào AI";
+  return "Nhà phát hành: " + (item.publisher_region || "Chưa xác minh") + " · Ngôn ngữ: " + lang +
+    " · " + scope + " · " + use + (item.scope_note ? " · " + item.scope_note : "");
+}
 function renderOriginalSearchMatches(matches) {
   libraryItems.replaceChildren();
   libraryMeta.textContent = matches.length + " đoạn trích gốc phù hợp · Chỉ hiển thị nguồn có hồ sơ quyền sử dụng và rà soát";
@@ -326,9 +336,11 @@ function renderOriginalSearchMatches(matches) {
     article.className = "library-card";
     const title = document.createElement("small");
     title.textContent = p.publisher + " · " + p.title + " · " + p.section + " [" + p.id + "]";
+    const scope = document.createElement("small");
+    scope.textContent = documentScopeText(p);
     const excerpt = document.createElement("p");
     excerpt.textContent = p.claim;
-    article.append(title, excerpt);
+    article.append(title, scope, excerpt);
     addLibrarySourceLink(article, p.url, "Nguồn xuất bản gốc (cần mạng để mở trang)");
     libraryItems.appendChild(article);
   }
@@ -365,6 +377,8 @@ function renderApprovedDocuments(documents) {
     article.className = "library-card";
     const title = document.createElement("small");
     title.textContent = doc.publisher + " · " + doc.title + " (" + doc.passages_count + " đoạn)";
+    const scope = document.createElement("small");
+    scope.textContent = documentScopeText(doc);
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = "Đọc nội dung lưu offline";
@@ -372,7 +386,7 @@ function renderApprovedDocuments(documents) {
       button.disabled = true;
       await showDocument(doc.document_id, article);
     });
-    article.append(title, button);
+    article.append(title, scope, button);
     addLibrarySourceLink(article, doc.source_url, "Trang xuất bản chính thức");
     libraryItems.appendChild(article);
   }
@@ -549,6 +563,10 @@ form.addEventListener("submit", async (ev) => {
         const link = document.createElement("a");
         link.href = ref.url;
         link.textContent = ref.id + " ";
+        if (ref.source_type === "original_offline_passage") {
+          link.title = documentScopeText(ref);
+          link.textContent = ref.id + " (" + (ref.publisher_region || "Chưa xác minh") + ") ";
+        }
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.style.color = "#8fb3de";

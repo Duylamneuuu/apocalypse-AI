@@ -125,6 +125,10 @@ def original_passage_sources(passages: list[dict]) -> list[dict]:
             "source_type": "original_offline_passage",
             "review_status": p["review_status"],
             "claim": p["text"],
+            "language": p["language"], "publisher_region": p["publisher_region"],
+            "applicability_kind": p["applicability_kind"],
+            "applicability_regions": p["applicability_regions"],
+            "scope_note": p["scope_note"], "context_use": p["context_use"],
         } for p in passages
     ]
 
@@ -256,12 +260,9 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Latest message must be user")
             mode = select_mode(payload.get("mode", "auto"))
             # Draft AI-authored cards are only browsable, NOT authoritative RAG.
-            # In 'auto' mode, only locally stored rights-cleared/reviewed source
-            # passages may enter model context and citations.
+            # Manual browsing and AI context have different approval gates.
             knowledge = (KNOWLEDGE.search(sanitized[-1]["content"], limit=3)
                          if mode == "library" else [])
-            reviewed = (LIBRARY.search(sanitized[-1]["content"], limit=3)
-                        if mode == "auto" else [])
             if mode == "library":
                 message = (
                     "Thư viện hiện chưa có thẻ phù hợp với câu hỏi này."
@@ -281,6 +282,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(200, {**guarded, "local_only": True,
                                      "mode": mode, "guard_override": True})
                 return
+            # Region-specific and manual-only material never enters model context.
+            reviewed = (LIBRARY.search_context(sanitized[-1]["content"], limit=3)
+                        if mode == "auto" else [])
             if reviewed:
                 context = "\n".join(
                     f"[{p['passage_id']}] {p['title']} / {p['section']}: {p['text']}"

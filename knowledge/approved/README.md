@@ -2,7 +2,7 @@
 
 **CURRENT STATE: 0 approved documents / 0 original offline passages.** No actual publisher text is included here. This directory contains *instructions only*, not a safety-verified corpus.
 
-The pre-existing 25 `knowledge/v1/facts.jsonl` cards are **assistant-authored drafts**, not trusted original passages. Those remain separately viewable in the UI. The web app's **Auto AI + documents** mode can only feed passages from this folder into the model's cited-context field.
+The pre-existing 25 `knowledge/v1/facts.jsonl` cards are **assistant-authored drafts**, not trusted original passages. Those remain separately viewable in the UI. The web app's **Auto AI + documents** mode can only feed separately approved ordinary/general-context passages from this folder into the model's cited-context field. Manual browsing approval is insufficient.
 
 ## Offline corpus contract
 
@@ -13,7 +13,7 @@ Provide exactly two UTF-8 JSONL files **only after individual human review of th
 ```json
 {
   "document_id": "EXAMPLE:DOC-1",
-  "topic": "water",
+  "topic": "supplies_planning",
   "title": "Exact publisher document title",
   "publisher": "Publisher name",
   "source_url": "https://publisher.example/document",
@@ -24,7 +24,15 @@ Provide exactly two UTF-8 JSONL files **only after individual human review of th
   "rights_verified_by": "name-of-human-reviewer",
   "source_fact_review": "INDEPENDENT_REVIEWED",
   "fact_review_evidence": "link-to-documented-factual-review",
-  "fact_reviewed_by": "name-of-independent-reviewer"
+  "fact_reviewed_by": "name-of-independent-reviewer",
+  "publisher_region": "NZ",
+  "applicability_kind": "REGION_SPECIFIC",
+  "applicability_regions": ["NZ"],
+  "scope_note": "Reviewer-written applicable-jurisdiction limitation; not global certification",
+  "scope_review": "INDEPENDENT_REVIEWED",
+  "scope_review_evidence": "link-to-documented-applicability-review",
+  "scope_reviewed_by": "name-of-independent-scope-reviewer",
+  "context_use": "MANUAL_ONLY"
 }
 ```
 
@@ -49,7 +57,7 @@ These snippets are **schema examples**, not licenses or approved material. Never
 - The static test fixture uses synthetic placeholder text; test PASS means the gates work, **not** that any safety knowledge has passed review.
 - Load on startup via `DocumentLibrary.load(ROOT / 'knowledge/approved')`. If both JSONL files are absent, the returned library is intentionally empty.
 - The app exposes `GET /library/documents`, `GET /library/documents/<document_id>` and `GET /library/search?q=...` for genuine local passages; no model or Internet needed to browse/search those.
-- Auto AI mode uses only these approved original passages for its cited-source context. The older draft cards can be browsed separately and are NOT used to supply citations to the model.
+- Auto AI mode uses a separate eligibility index; only general non-location-specific ordinary passages with explicit separate context rights/review may enter cited model context. Region-specific and manual-only documents remain accessible for manual read/search and never enter that index. The older draft cards can be browsed separately and are NOT used to supply citations to the model.
 - If nothing is approved, browser library explicitly says **0 verified documents**. The model may still respond in research AI-only style, with no false verified citations.
 - Avoid publishing/packaging PDFs or copyrighted full articles merely because an official organization authored them. Keep downloaded source materials private until permission is established.
 
@@ -74,4 +82,12 @@ The web app also browses `knowledge/sources/source_review_v1.jsonl` through `/li
 
 ## Global audience requirement (22 Nov)
 
-Language is not location. Before admitting any real source, the independent reviewer must document the intended jurisdiction and local applicability limitations in the review evidence; extend the approved manifest/display contract to carry this explicit scope before first real-source ingestion. No automatic location inference or globally applicable claim. The link catalog now treats publisher region and observed source language independently; this metadata cannot establish permission, factual or local review. [Global source metadata](../sources/GLOBAL_SCOPE_2026-11-22.md).
+Language is not location. Before admitting any real source, the independent reviewer must document the intended jurisdiction and local applicability limitations in the review evidence; the approved manifest/display contract now carries this explicit scope. Missing legacy fields fail closed; no blanket upgrade of existing private manifests. No automatic location inference or globally applicable claim. The link catalog now treats publisher region and observed source language independently; this metadata cannot establish permission, factual or local review. [Global source metadata](../sources/GLOBAL_SCOPE_2026-11-22.md).
+
+## Context-use and applicability contract (K1.3, 22 Nov)
+
+`publisher_region` records a two-letter uppercase country code (structural check, not a legal or geographic validation), `MULTI_REGION` or `PRODUCT`. `applicability_kind` is `REGION_SPECIFIC` with one or more independently reviewed country codes in `applicability_regions`, or `GENERAL_INFORMATION` with an empty list. The latter is not a universal guarantee. `scope_note`, review evidence and actual reviewer are mandatory. Language remains separate from jurisdiction; no lookup of user location.
+
+For human-reviewed manual browsing, explicitly use `context_use: MANUAL_ONLY`; do not supply AI context approval fields. Region-specific sources are always manual-only under the current architecture. To permit **ordinary, non-hazardous general information** to enter model context, the exact selected text needs separate documented permission and independent context review; use `ORDINARY_CONTEXT_REVIEWED` with HTTPS `context_rights_evidence_url`, `context_review_evidence` and `context_reviewed_by` only if those actual decisions exist. All other or missing values fail closed. These fields provide structural gates only; they do not verify real reviewers, certify emergency accuracy or classify content. No real originals have been admitted. Do not reuse the synthetic test values as reviewer approval.
+
+Manual search and context search use separate local indexes; the fixed conservative guard runs before context search. Scope and context-use labels are shown in the original document catalog and search result UI, and provenance is available for the already-eligible context citation. No external network or new inference, no new content. See [K1.3 evidence](SCOPE_CONTEXT_CONTRACT_2026-11-22.md).

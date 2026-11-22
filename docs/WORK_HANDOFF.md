@@ -328,3 +328,7 @@ Main K1.2 only; [rights docket](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md
 ### K1.7-GLOBAL terminal scoped browser evidence
 
 [Hosted CI #44973721594](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44973721594) **SUCCESS** on source commit `925db53185def88b6af69b5f473781250568a27b`; local-web and real Chromium (stub AI) jobs both passed. Browser tests verified default All/All, NZ=3, NZ+VI=1, US+VI=0, unknown=5, search, displayed labels and applicability warning, and hidden filters in approved view. This is metadata/UI verification only, not approved original documents, model accuracy or full multilingual app. Next owner-reviewed K1.2 exact source rights/context, then actual K1.3/K1.4 ingestion only after approval. Keep Android, GPU, release holds.
+
+## 2026-11-22 — K1.3 global scope and separate context rights contract
+
+[K1.3 scoped result](../knowledge/approved/SCOPE_CONTEXT_CONTRACT_2026-11-22.md): approved manifest now requires independently evidenced publisher region/applicability scope/regions and explicit context use; region-specific and manual-only never enter model context (separate index). Separate ordinary/general context permission evidence only; defensive narrowed routing, fixed guard before lookup. Scope labels for original browse/search/citation. 102/102 Python, 8 Node + DOM PASS; hosted Chromium synthetic regression pending. No real source approved or text retained; K1.2/K1.6 reviewers still needed, real corpus/extractor and W1.7 pending. No AWS, Android, training or public release. Keep roadmap.

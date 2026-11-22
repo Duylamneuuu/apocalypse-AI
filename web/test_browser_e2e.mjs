@@ -105,6 +105,14 @@ function auditedFixture() {
     publisher:"Local test fixture — NOT a real publisher",
     source_url:"https://example.org/not-a-real-source",
     language:"vi",
+    publisher_region:"NZ", applicability_kind:"GENERAL_INFORMATION", applicability_regions:[],
+    scope_note:"Synthetic fixture only; not applicable guidance.",
+    scope_review:"INDEPENDENT_REVIEWED", scope_review_evidence:"synthetic-scope-fixture-not-real-review",
+    scope_reviewed_by:"synthetic-test-fixture",
+    context_use:"ORDINARY_CONTEXT_REVIEWED",
+    context_rights_evidence_url:"https://example.org/synthetic-context-permission",
+    context_review_evidence:"synthetic-context-fixture-not-independent-review",
+    context_reviewed_by:"synthetic-test-fixture",
     rights_review:"CLEARED_PER_DOCUMENT",
     permissible_offline_copy:true,
     rights_evidence_url:"https://example.org/synthetic-test-license",
@@ -118,7 +126,14 @@ function auditedFixture() {
     section:"Phần kiểm thử 1",text,
     text_sha256:createHash("sha256").update(text,"utf8").digest("hex")
   };
-  return {document,passage};
+  const manualDocument = {...document, document_id:"FIXTURE:DOC-2", title:"Tài liệu mô phỏng — chỉ đọc thủ công",
+    applicability_kind:"REGION_SPECIFIC", applicability_regions:["NZ"], context_use:"MANUAL_ONLY"};
+  for(const key of ["context_rights_evidence_url","context_review_evidence","context_reviewed_by"])delete manualDocument[key];
+  const manualText="Purplebookmark là nhãn văn bản mô phỏng chỉ để đọc thủ công.";
+  const manualPassage={passage_id:"FIXTURE:P-2",document_id:manualDocument.document_id,
+    section:"Phần thử nghiệm đọc thủ công",text:manualText,
+    text_sha256:createHash("sha256").update(manualText,"utf8").digest("hex")};
+  return {document,passage,manualDocument,manualPassage};
 }
 
 try {
@@ -279,9 +294,9 @@ try {
   await context.close();
 
   // Synthetic local corpus is in an ephemeral temp dir, never GitHub or users' docs.
-  const {document,passage}=auditedFixture();
-  await writeFile(join(corpusDir,"manifest.jsonl"),JSON.stringify(document)+"\n","utf8");
-  await writeFile(join(corpusDir,"passages.jsonl"),JSON.stringify(passage)+"\n","utf8");
+  const {document,passage,manualDocument,manualPassage}=auditedFixture();
+  await writeFile(join(corpusDir,"manifest.jsonl"),[document,manualDocument].map(x=>JSON.stringify(x)).join("\n")+"\n","utf8");
+  await writeFile(join(corpusDir,"passages.jsonl"),[passage,manualPassage].map(x=>JSON.stringify(x)).join("\n")+"\n","utf8");
   await stopBridge();
   mockReady=true;
   await startBridge();
@@ -290,15 +305,30 @@ try {
   collectRequests(page2);
   await page2.goto(WEB+"/",{waitUntil:"domcontentloaded"});
   await page2.locator("#browseLibrary").click();
-  await page2.locator("#libraryMeta").filter({hasText:/1 tài liệu gốc offline/}).waitFor();
-  await page2.getByRole("button",{name:"Đọc nội dung lưu offline"}).click();
+  await page2.locator("#libraryMeta").filter({hasText:/2 tài liệu gốc offline/}).waitFor();
+  const contextCard=page2.locator(".library-card").filter({hasText:"không dùng cho sinh tồn"});
+  assert.match(await contextCard.textContent(),/Có hồ sơ riêng cho ngữ cảnh AI thông thường/);
+  await contextCard.getByRole("button",{name:"Đọc nội dung lưu offline"}).click();
   await page2.getByText(/Đây là đoạn văn giả lập/).waitFor();
   await page2.locator("#librarySearch").fill("tim kiem tieng viet");
   await page2.locator("#libraryMeta").filter({hasText:/1 đoạn trích gốc/}).waitFor();
   evidence.cases.push("approved synthetic document detail and accent-insensitive passage search");
+  await page2.locator("#librarySearch").fill("purplebookmark");
+  await page2.locator("#libraryMeta").filter({hasText:/1 đoạn trích gốc/}).waitFor();
+  const manualCard=page2.locator(".library-card").filter({hasText:"Purplebookmark"});
+  await manualCard.waitFor();
+  assert.match(await manualCard.textContent(),/Phạm vi khu vực đã ghi nhận: NZ.*Chỉ đọc thủ công; không đưa vào AI/s);
 
   await page2.locator("#closeLibrary").click();
   await page2.locator("#mode").selectOption("auto");
+  await page2.locator("#prompt").fill("purplebookmark");
+  await page2.locator("#send").click();
+  await page2.locator(".message.assistant").last().filter({hasText:/Phản hồi kiểm thử trong Chromium/}).waitFor();
+  const excludedCall=evidence.modelCalls.at(-1);
+  assert.ok(!excludedCall.messages[0].content.includes("FIXTURE:P-2"));
+  assert.ok(!excludedCall.messages[0].content.includes(manualPassage.text));
+  assert.equal(await page2.locator(".message.assistant").last().getByText("FIXTURE:P-2").count(),0);
+  evidence.cases.push("manual-only region-specific original remains browsable and excluded from AI requests and citations");
   await page2.locator("#prompt").fill("Giải thích việc tìm kiếm tiếng Việt của tài liệu kiểm thử?");
   await page2.locator("#send").click();
   await page2.locator(".message.assistant").last().filter({hasText:/Phản hồi kiểm thử trong Chromium/}).waitFor();

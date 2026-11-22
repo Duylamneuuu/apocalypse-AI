@@ -45,3 +45,7 @@ Only after the required human rights and independent content/localization review
 ## Owner's global audience clarification
 
 See [global source metadata](GLOBAL_SCOPE_2026-11-22.md). Three NEMA links remain pending; Vietnamese source language and New Zealand publisher scope are distinct. Review for the actual intended jurisdiction, not Vietnam-only. No approvals or source text added.
+
+## Approved contract follow-up
+
+[Updated K1.3 schema](../approved/SCOPE_CONTEXT_CONTRACT_2026-11-22.md) now requires independent jurisdiction metadata and separate lawful ordinary-context permission. If the NEMA Vietnamese plan is approved for exact benign manual excerpts, classify its region-specific scope and keep it `MANUAL_ONLY`. Metadata is not acceptance, no original text has been retained or approved.

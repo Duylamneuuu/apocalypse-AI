@@ -14,7 +14,7 @@ from knowledge.document_library import DocumentLibrary, sha256_text
 
 def doc(**overrides):
     result = {
-        "document_id": "TEST:DOC-1", "topic": "water", "title": "Mock document",
+        "document_id": "TEST:DOC-1", "topic": "supplies_planning", "title": "Mock document",
         "publisher": "Synthetic test only", "source_url": "https://example.org/mock",
         "rights_review": "CLEARED_PER_DOCUMENT",
         "permissible_offline_copy": True,
@@ -24,6 +24,13 @@ def doc(**overrides):
         "fact_review_evidence": "test-fixture-not-real-review",
         "fact_reviewed_by": "test-fixture",
         "language": "vi",
+        "publisher_region": "NZ",
+        "applicability_kind": "GENERAL_INFORMATION", "applicability_regions": [],
+        "scope_note": "Synthetic test only; not applicable guidance.",
+        "scope_review": "INDEPENDENT_REVIEWED",
+        "scope_review_evidence": "test-fixture-scope-not-real-review",
+        "scope_reviewed_by": "test-fixture",
+        "context_use": "MANUAL_ONLY",
     }
     result.update(overrides)
     return result
@@ -56,7 +63,10 @@ class DocumentLibraryTests(unittest.TestCase):
         library = DocumentLibrary([doc()], [passage()])
         self.assertEqual(len(library.catalog()), 1)
         self.assertEqual(library.catalog()[0]["passages_count"], 1)
+        self.assertEqual(library.catalog()[0]["context_use"], "MANUAL_ONLY")
+        self.assertEqual(library.catalog()[0]["publisher_region"], "NZ")
         self.assertEqual(library.search("tieng viet offline")[0]["id"], "TEST:P-1")
+        self.assertEqual(library.search_context("tieng viet offline"), [])
         self.assertEqual(library.get_document("TEST:DOC-1")["passages"][0]["section"], "Mục thử nghiệm")
 
     def test_missing_rights_cannot_be_queried(self):
@@ -79,6 +89,52 @@ class DocumentLibraryTests(unittest.TestCase):
             with self.subTest(changed=changed):
                 with self.assertRaisesRegex(ValueError, "source/factual"):
                     DocumentLibrary([doc(**changed)], [passage()])
+
+    def test_scope_metadata_required_and_global_claim_rejected(self):
+        for changed in (
+            {"publisher_region": None},
+            {"publisher_region": "GLOBAL"},
+            {"scope_review": "NOT_REVIEWED"},
+            {"scope_note": ""},
+            {"scope_review_evidence": None},
+            {"scope_reviewed_by": None},
+            {"applicability_kind": "GLOBAL_CERTIFIED"},
+            {"applicability_kind": "REGION_SPECIFIC", "applicability_regions": []},
+            {"applicability_regions": ["NZ"]},
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                DocumentLibrary([doc(**changed)], [passage()])
+
+    def test_context_requires_explicit_separate_ordinary_review(self):
+        reviewed = {"context_use":"ORDINARY_CONTEXT_REVIEWED",
+                    "context_rights_evidence_url":"https://example.org/context-permission",
+                    "context_review_evidence":"synthetic-context-fixture",
+                    "context_reviewed_by":"test-fixture"}
+        for changed in ({"context_use":None}, {"context_use":"ORDINARY_CONTEXT_REVIEWED"},
+                        {**reviewed, "context_reviewed_by":None},
+                        {**reviewed, "context_rights_evidence_url":"not-https"},
+                        {**reviewed, "applicability_kind":"REGION_SPECIFIC", "applicability_regions":["NZ"]},
+                        {"context_use":"MANUAL_ONLY", "context_reviewed_by":"fake-context"}):
+            with self.subTest(changed=changed), self.assertRaisesRegex(ValueError, "context|region-specific"):
+                DocumentLibrary([doc(**changed)], [passage()])
+        library = DocumentLibrary([doc(**reviewed)], [passage()])
+        self.assertEqual(library.search_context("tieng viet offline")[0]["id"], "TEST:P-1")
+
+    def test_manual_region_document_is_searchable_but_never_ai_context(self):
+        manual = doc(applicability_kind="REGION_SPECIFIC", applicability_regions=["NZ"])
+        ctx = doc(document_id="TEST:DOC-2", context_use="ORDINARY_CONTEXT_REVIEWED",
+                  context_rights_evidence_url="https://example.org/context-permission",
+                  context_review_evidence="synthetic-context-fixture", context_reviewed_by="test-fixture")
+        library = DocumentLibrary([manual, ctx], [
+            passage("Purplebookmark là tên nhãn giả lập chỉ đọc thủ công."),
+            passage("Orangebookmark là nhãn giả lập cho ngữ cảnh thông thường.",
+                    passage_id="TEST:P-2", document_id="TEST:DOC-2"),
+        ])
+        result = library.search("purplebookmark")
+        self.assertEqual(result[0]["id"], "TEST:P-1")
+        self.assertEqual(result[0]["applicability_regions"], ["NZ"])
+        self.assertEqual(library.search_context("purplebookmark"), [])
+        self.assertEqual(library.search_context("orangebookmark")[0]["id"], "TEST:P-2")
 
     def test_bad_source_url_rejected(self):
         with self.assertRaisesRegex(ValueError, "https source"):

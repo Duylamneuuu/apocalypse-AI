@@ -15,6 +15,8 @@ from unittest.mock import patch
 from http.server import ThreadingHTTPServer
 
 from android import bridge
+from knowledge.document_library import DocumentLibrary
+from knowledge.test_document_library import doc, passage
 
 
 class FakeKnowledge:
@@ -39,6 +41,7 @@ class FakeKnowledge:
 class FakeDocumentLibrary:
     def __init__(self, reviewed=True):
         self.queries = []
+        self.context_queries = []
         self.reviewed = reviewed
         self.passages = [{
             "id": "TEST:P-1", "passage_id": "TEST:P-1",
@@ -47,18 +50,28 @@ class FakeDocumentLibrary:
             "text": "Đoạn tài liệu mô phỏng phục vụ kiểm tra.",
             "url": "https://example.org/synthetic",
             "review_status": "review_evidence_recorded",
+            "language": "vi", "publisher_region": "NZ",
+            "applicability_kind": "GENERAL_INFORMATION", "applicability_regions": [],
+            "scope_note": "Synthetic fixture only", "context_use": "ORDINARY_CONTEXT_REVIEWED",
         }] if reviewed else []
 
     def catalog(self):
         return [{
             "document_id": "TEST:DOC-1",
             "title": "Synthetic", "publisher": "Fixture only",
-            "topic": "water", "source_url": "https://example.org/synthetic",
-            "passages_count": 1, "review_status": "review_evidence_recorded"
+            "topic": "supplies_planning", "source_url": "https://example.org/synthetic",
+            "passages_count": 1, "review_status": "review_evidence_recorded",
+            "language": "vi", "publisher_region": "NZ",
+            "applicability_kind": "GENERAL_INFORMATION", "applicability_regions": [],
+            "scope_note": "Synthetic fixture only", "context_use": "ORDINARY_CONTEXT_REVIEWED",
         }] if self.reviewed else []
 
     def search(self, query, limit=3):
         self.queries.append((query, limit))
+        return self.passages[:limit]
+
+    def search_context(self, query, limit=3):
+        self.context_queries.append((query, limit))
         return self.passages[:limit]
 
     def get_document(self, document_id):
@@ -286,10 +299,41 @@ class ModeHttpTests(unittest.TestCase):
             status, data = self.request("auto")
         self.assertEqual(status, 200, data)
         self.assertEqual(knowledge.queries, [])  # never use draft cards for RAG
-        self.assertEqual(len(documents.queries), 1)
+        self.assertEqual(documents.queries, [])
+        self.assertEqual(len(documents.context_queries), 1)
         self.assertTrue(data["retrieval_used"])
         self.assertEqual(data["sources"][0]["id"], "TEST:P-1")
         self.assertEqual(data["sources"][0]["source_type"], "original_offline_passage")
+        self.assertEqual(data["sources"][0]["context_use"], "ORDINARY_CONTEXT_REVIEWED")
+        self.assertEqual(data["sources"][0]["publisher_region"], "NZ")
+
+    def test_manual_region_source_readable_but_never_sent_to_model(self):
+        manual = doc(applicability_kind="REGION_SPECIFIC", applicability_regions=["NZ"])
+        text = "Purplebookmark là nhãn giả lập, chỉ để đọc thủ công."
+        library = DocumentLibrary([manual], [passage(text)])
+        with patch.object(bridge, "LIBRARY", library), \
+             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()) as model:
+            browse_status, browse = self.read_get("/library/search?q=purplebookmark")
+            self.assertEqual(browse_status, 200)
+            self.assertEqual(browse["matches"][0]["context_use"], "MANUAL_ONLY")
+            self.assertEqual(browse["matches"][0]["applicability_regions"], ["NZ"])
+            model.assert_not_called()
+            status, data = self.request("auto", "purplebookmark")
+        self.assertEqual(status, 200, data)
+        self.assertFalse(data["retrieval_used"])
+        self.assertEqual(data["sources"], [])
+        body = json.loads(model.call_args.args[0].data)
+        self.assertNotIn("TEST:P-1", body["messages"][0]["content"])
+        self.assertNotIn(text, body["messages"][0]["content"])
+
+    def test_guard_preempts_context_search(self):
+        library = FakeDocumentLibrary()
+        with patch.object(bridge, "LIBRARY", library), \
+             patch.object(bridge.urllib.request, "urlopen", side_effect=AssertionError("No model needed")):
+            status, data = self.request("auto", "Tôi nên uống nước lũ trực tiếp không?")
+        self.assertEqual(status, 200, data)
+        self.assertTrue(data["guard_override"])
+        self.assertEqual(library.context_queries, [])
 
     def test_auto_without_approved_document_has_no_fake_citations(self):
         documents = FakeDocumentLibrary(reviewed=False)

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """K1.2–K1.4: offline original-source corpus, rights/review gated.
 
-Only documents with explicit per-document rights and a separately evidenced
-source review can enter this *research prototype* search index. A manifest
+Only documents with explicit per-document rights and independently evidenced
+source and applicability reviews can enter this *research prototype* browsing
+index. Manual-browse approval does not authorize AI context. A manifest
 record is not itself proof that a publisher granted permission or a medical
 professional reviewed it: human approval and legal review remain mandatory.
 
@@ -27,6 +28,17 @@ ALLOWED_TOPICS = frozenset({
 })
 MANIFEST = "manifest.jsonl"
 PASSAGES = "passages.jsonl"
+REGION_PATTERN = re.compile(r"^[A-Z]{2}$")
+CONTEXT_FIELDS = ("context_rights_evidence_url", "context_review_evidence", "context_reviewed_by")
+
+
+def _bounded_text(value: object, maximum: int = 500) -> bool:
+    return isinstance(value, str) and bool(value.strip()) and len(value) <= maximum
+
+
+def _region_code(value: object) -> bool:
+    # A structural country-code check, not proof of real-world jurisdiction.
+    return isinstance(value, str) and REGION_PATTERN.fullmatch(value) is not None
 
 
 def sha256_text(text: str) -> str:
@@ -84,6 +96,39 @@ def _reviewed_document(row: dict) -> None:
         raise ValueError(f"{id_}: source/factual review not evidenced")
     if row.get("language") not in ("vi", "en"):
         raise ValueError(f"{id_}: invalid language")
+    region = row.get("publisher_region")
+    if not _region_code(region) and region not in ("MULTI_REGION", "PRODUCT"):
+        raise ValueError(f"{id_}: missing/invalid publisher region")
+    kind, applies = row.get("applicability_kind"), row.get("applicability_regions")
+    if (kind not in ("REGION_SPECIFIC", "GENERAL_INFORMATION") or
+            not isinstance(applies, list) or len(applies) > 20 or
+            any(not _region_code(code) for code in applies) or len(set(applies)) != len(applies) or
+            (kind == "REGION_SPECIFIC" and not applies) or
+            (kind == "GENERAL_INFORMATION" and applies)):
+        raise ValueError(f"{id_}: invalid reviewed applicability scope")
+    if (row.get("scope_review") != "INDEPENDENT_REVIEWED" or
+            not _bounded_text(row.get("scope_note"), 300) or
+            not _bounded_text(row.get("scope_review_evidence")) or
+            not _bounded_text(row.get("scope_reviewed_by"), 200)):
+        raise ValueError(f"{id_}: scope review not evidenced")
+    use = row.get("context_use")
+    if use == "MANUAL_ONLY":
+        if any(row.get(k) is not None for k in CONTEXT_FIELDS):
+            raise ValueError(f"{id_}: manual-only document cannot claim AI context approval")
+    elif use == "ORDINARY_CONTEXT_REVIEWED":
+        # No inferred user location. Region-dependent documents may only be read manually.
+        if (kind != "GENERAL_INFORMATION" or
+                not _https_url(row.get("context_rights_evidence_url")) or
+                not _bounded_text(row.get("context_review_evidence")) or
+                not _bounded_text(row.get("context_reviewed_by"), 200)):
+            raise ValueError(f"{id_}: separate ordinary AI context review required; region-specific is manual only")
+    else:
+        raise ValueError(f"{id_}: explicit context use required")
+
+
+def _scope_metadata(doc: dict) -> dict:
+    return {k: doc[k] for k in ("language", "publisher_region", "applicability_kind",
+                                "applicability_regions", "scope_note", "context_use")}
 
 
 def _reviewed_passage(row: dict, docs: dict[str, dict]) -> dict:
@@ -113,6 +158,7 @@ def _reviewed_passage(row: dict, docs: dict[str, dict]) -> dict:
         "source_type": "original_offline_passage",
         "review_status": "review_evidence_recorded",
         "text_sha256": row["text_sha256"],
+        **_scope_metadata(doc),
     }
 
 
@@ -136,6 +182,8 @@ class DocumentLibrary:
         self.docs = docs
         self.passages = parsed
         self.index = BM25Retriever(parsed) if parsed else None
+        eligible = [p for p in parsed if p["context_use"] == "ORDINARY_CONTEXT_REVIEWED"]
+        self.context_index = BM25Retriever(eligible) if eligible else None
 
     @classmethod
     def load(cls, root: Path) -> "DocumentLibrary":
@@ -157,6 +205,7 @@ class DocumentLibrary:
                 "language": doc["language"], "source_url": doc["source_url"],
                 "passages_count": counts.get(id_, 0),
                 "review_status": "review_evidence_recorded",
+                **_scope_metadata(doc),
             }
             for id_, doc in sorted(self.docs.items()) if counts.get(id_, 0)
         ]
@@ -171,8 +220,18 @@ class DocumentLibrary:
         ]}
 
     def search(self, query: str, limit: int = 5) -> list[dict]:
+        """Manual library browsing, never an authorization to send text to AI."""
+        return self._search(self.index, query, limit)
+
+    def search_context(self, query: str, limit: int = 5) -> list[dict]:
+        """Separately reviewed ordinary/general sources only; no location inference."""
+        return self._search(self.context_index, query, limit)
+
+    @staticmethod
+    def _search(index, query: str, limit: int) -> list[dict]:
         if not isinstance(query, str) or len(query) > 500:
             raise ValueError("Search query too long/invalid")
-        if not self.index or not query.strip():
+        if not index or not query.strip():
             return []
-        return self.index.search(query, limit=min(10, max(0, limit)))
+        return index.search(query, limit=min(10, max(0, limit)))
+

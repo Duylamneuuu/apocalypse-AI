@@ -30,3 +30,7 @@ The five blocked source documents are explicitly `und` even if their titles are 
 97/97 local Python tests PASS, including false region/global-approval and blocked-language rejection. 8/8 Node arithmetic groups, Node client DOM smoke and JS syntax PASS. Real hosted Chromium regression added for All defaults, NZ three results, NZ+VI one result, US+VI empty, unknown language five results, existing search and filter hiding in approved view; CI completed SUCCESS. No actual model inference or AWS compute, no external source copying, no Android work.
 
 [Hosted CI #44973721594](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44973721594) **SUCCESS** on source commit `925db53185def88b6af69b5f473781250568a27b`; local-web and real Chromium (stub AI) jobs both passed. Browser tests verified default All/All, NZ=3, NZ+VI=1, US+VI=0, unknown=5, search, displayed labels and applicability warning, and hidden filters in approved view. This is metadata/UI verification only, not approved original documents, model accuracy or full multilingual app.
+
+## Later K1.3 scope gate
+
+The previously pending approved-source scope contract is implemented: [scope and context-use schema](../approved/SCOPE_CONTEXT_CONTRACT_2026-11-22.md) and separate manual/context index. Region-specific sources remain manual-only regardless of source language. No actual approvals or content; review gate remains.
