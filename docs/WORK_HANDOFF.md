@@ -379,3 +379,8 @@ Owner resumed model research while Cursor handles independent web UX; EXP-013 [f
 ## M2.6-DEV/M2.7-DEV — masked content review prepared (22 Nov)
 
 [EXP-013 retrospective protocol](../experiments/exp013/MASKED_REVIEW.md) and tooling: exact existing response hash verified, actual 96 masked ungraded items prepared, no lane/condition labels in reviewer copy, separate private custodian mapping, blank template and separate owner artifacts saved. 9/9 local tests PASS, actual blank reveal refused. 0 independent reviewer ratings returned; retrospective masked pilot is not an independent new holdout, model or safety improvement. No model/inference/compute or Cursor web changes. Independent evaluation and original rights/content review gates remain open.
+
+
+## EXP-014 base/V2 ordinary diagnostic preregistered — 22 Nov
+
+[Runbook](../experiments/exp014/RUNBOOK.md): direct same-host comparison of exact Qwen base and V2 on existing frozen EXP-013 classroom set, unchanged A/B conditions, VI/EN, 128 planned turns. No new prompt tuning, training, hazard generation or release decision, no independent holdout claim. 12 targeted mock tests passed; $216.724972 estimated and zero active compute preflight. Actual run pending. Cursor W1.3/W1.6 scope untouched; all review/release holds unchanged.
