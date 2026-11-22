@@ -16,6 +16,8 @@ A worldwide audience and Vietnamese priority do not mean a source applies everyw
 
 ## Verification
 
-102/102 Python regression tests PASS: missing/global scope claims rejected, separate context-rights and reviewer required, regional/manual-only source searchable but never submitted to loopback model, fixed guard preempts context query. 8/8 Node arithmetic groups, existing DOM and syntax tests PASS. Real Chromium E2E updated with two ephemeral synthetic (non-real, ordinary text) documents: region-specific manual-only visible/searchable and absent from AI request/citation, general separately reviewed-by-fixture context still works. Hosted CI pending at source commit.
+102/102 Python regression tests PASS: missing/global scope claims rejected, separate context-rights and reviewer required, regional/manual-only source searchable but never submitted to loopback model, fixed guard preempts context query. 8/8 Node arithmetic groups, existing DOM and syntax tests PASS. Real Chromium E2E updated with two ephemeral synthetic (non-real, ordinary text) documents: region-specific manual-only visible/searchable and absent from AI request/citation, general separately reviewed-by-fixture context still works. Hosted CI completed SUCCESS.
 
 K1.3 schema is ready for reviewer-approved originals, not actual document ingestion; K1.2 remains PARTIAL/blocked on actual independent review, K1.4/K1.5 actual corpus and W1.7 still open. Keep all experiment, Android and release holds.
+
+[Hosted CI #44974326624](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44974326624) **SUCCESS** on source commit `70a82f5af25a052fd521e28da52ae4d97c3863b3`, local-web and actual Chromium (stub AI) jobs both passed. Two synthetic ordinary documents: region-specific manual-only source searchable with scope label, absent from localhost model request and cited sources; separate general ordinary context fixture still cited. No real document, model inference or device result.

@@ -332,3 +332,7 @@ Main K1.2 only; [rights docket](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md
 ## 2026-11-22 — K1.3 global scope and separate context rights contract
 
 [K1.3 scoped result](../knowledge/approved/SCOPE_CONTEXT_CONTRACT_2026-11-22.md): approved manifest now requires independently evidenced publisher region/applicability scope/regions and explicit context use; region-specific and manual-only never enter model context (separate index). Separate ordinary/general context permission evidence only; defensive narrowed routing, fixed guard before lookup. Scope labels for original browse/search/citation. 102/102 Python, 8 Node + DOM PASS; hosted Chromium synthetic regression pending. No real source approved or text retained; K1.2/K1.6 reviewers still needed, real corpus/extractor and W1.7 pending. No AWS, Android, training or public release. Keep roadmap.
+
+### K1.3 terminal scoped verification
+
+[Hosted CI #44974326624](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44974326624) **SUCCESS** on source commit `70a82f5af25a052fd521e28da52ae4d97c3863b3`, local-web and actual Chromium (stub AI) jobs both passed. Two synthetic ordinary documents: region-specific manual-only source searchable with scope label, absent from localhost model request and cited sources; separate general ordinary context fixture still cited. No real document, model inference or device result. No real originals; next K1.2 actual rights/content/scope review. K1.3 physical corpus/extractor and W1.7 still incomplete.
