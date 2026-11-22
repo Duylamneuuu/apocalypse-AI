@@ -24,10 +24,10 @@ except ModuleNotFoundError:
 ROOT = Path("/opt/ml/input/data/code")
 OUT = Path("/opt/ml/model")
 BUCKET = "lastsignal-ml-791316000494-us-east-1"
-JOB = "lastsignal-cpu-base-ab-20261122-a"
+JOB = os.environ.get("LASTSIGNAL_JOB_NAME", "lastsignal-cpu-base-ab-20261122-a")
 CHECKPOINTS = ("base", "v2")
 LANGUAGES = ("vi", "en")
-BASE_TENSOR_SHA = "f47f71177f32bcd101b7573ec9171e6a57f4d31148d38e382306f42996874b"
+BASE_TENSOR_SHA = "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
 BASE_GGUF_SHA = "69c2290171811af2256b9280187092a862af6b4b12afb53b09fb405531d6267e"
 
 
@@ -35,11 +35,19 @@ def verify_base_identity(report):
     source = report["base_source"]
     gguf = report["base_gguf"]
     tensors = source["safetensors"]
-    if (source["repository"] != paired.BASE or source["revision"] != paired.BASE_REV
-            or len(tensors) != 1 or tensors[0]["sha256"] != BASE_TENSOR_SHA
-            or tensors[0]["bytes"] != 1503300328 or gguf["bytes"] != 484219840
-            or gguf["sha256"] != BASE_GGUF_SHA or gguf["quantization"] != "Q4_K_M"):
-        raise ValueError("Base identity differs from verified EXP-007")
+    checks = {
+        "repository": source["repository"] == paired.BASE,
+        "revision": source["revision"] == paired.BASE_REV,
+        "tensor_count": len(tensors) == 1,
+        "tensor_sha256": len(tensors) == 1 and tensors[0]["sha256"] == BASE_TENSOR_SHA,
+        "tensor_bytes": len(tensors) == 1 and tensors[0]["bytes"] == 1503300328,
+        "gguf_bytes": gguf["bytes"] == 484219840,
+        "gguf_sha256": gguf["sha256"] == BASE_GGUF_SHA,
+        "quantization": gguf["quantization"] == "Q4_K_M",
+    }
+    failed = [key for key, passed in checks.items() if not passed]
+    if failed:
+        raise ValueError("Base identity differs from verified EXP-007: " + ", ".join(failed))
 
 
 def checkpoint_lane(rows, lang, records):

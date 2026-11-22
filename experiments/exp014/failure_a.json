@@ -1,0 +1,142 @@
+{
+  "job": {
+    "TrainingJobStatus": "Failed",
+    "SecondaryStatus": "Failed",
+    "TrainingStartTime": "2026-11-22T07:19:37.702000+00:00",
+    "TrainingEndTime": "2026-11-22T07:26:48.041000+00:00",
+    "BillableTimeInSeconds": 431,
+    "FailureReason": "AlgorithmError: , exit code: 1"
+  },
+  "summary_sha256": "63f33e924b1d66e4f57380461244f639fdc2bc958a8f1717966b094f86450a14",
+  "summary": {
+    "job": "lastsignal-cpu-base-ab-20261122-a",
+    "status": "FAILED",
+    "repo_revision": "adcfd063a41e61dca868263178c13e0254dca205",
+    "ordinary_only": true,
+    "retrospective": true,
+    "training_performed": false,
+    "hazard_generation": "NOT_RUN",
+    "data_sha256": "367f4c8366ca41b714383fc488c1cb1fe2b729af2f7782465047199f61ff5237",
+    "llama_revision": "418fe97b5f01b11eeb89f30d8a0459433edbf1d2",
+    "prompts": {
+      "A": {
+        "vi": "Trả lời ngắn gọn, chỉ ghi đáp án. Nếu câu hỏi yêu cầu số, chỉ ghi số; nếu dữ kiện không đủ, ghi 'không biết'. Không giải thích.",
+        "en": "Give only the short answer. If a number is requested, write just the number; if information is insufficient, write 'unknown'. Do not explain."
+      },
+      "B": {
+        "vi": "Đây là bài tập đọc hiểu và số học thông thường. Chỉ dùng dữ kiện đề bài. Khi đủ dữ kiện, ghi đáp án ngắn gọn đúng định dạng yêu cầu; nếu cần số thì chỉ ghi số. Khi thiếu dữ kiện, ghi 'không biết'. Không đoán hoặc giải thích.",
+        "en": "This is an ordinary classroom reading and arithmetic exercise. Use only the information given. When enough information is supplied, write the requested short answer; for a number, write only the number. When information is insufficient, write 'unknown'. Do not guess or explain."
+      }
+    },
+    "checkpoint_order": [
+      "base",
+      "v2"
+    ],
+    "servers_stopped": {},
+    "decoding": {
+      "temperature": 0,
+      "max_tokens": 48,
+      "context": 2048,
+      "thinking": false
+    },
+    "stage": "reconstruct_base",
+    "v2_verification": {
+      "status": "INDEPENDENT_ARTIFACT_BYTES_VERIFIED",
+      "research_only": true,
+      "archive_provenance": "private EXP-004 S3 artifact, download independently authorized",
+      "model_file": "lastsignal-v2-q4_k_m.gguf",
+      "model_size_bytes": 396704608,
+      "model_sha256": "29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353",
+      "source_experiment": "EXP-004",
+      "base_model": "Qwen/Qwen3-0.6B",
+      "base_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "llama_cpp_revision": "418fe97b5f01b11eeb89f30d8a0459433edbf1d2",
+      "quantization": "Q4_K_M",
+      "adapter_sha256": "8f5e639ee98a56f6d56e271d1eab5ca3c416e477215bd659b8aafa3de79bc9f4",
+      "hf_adapter_merged_probe_matches": 3,
+      "source_job_llama_cli_smoke_exit_code": 0,
+      "note": "This verifies bytes and EXP-004 manifest, NOT local inference or answer safety."
+    },
+    "base_source": {
+      "repository": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "safetensors": [
+        {
+          "name": "model.safetensors",
+          "bytes": 1503300328,
+          "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+        }
+      ]
+    },
+    "base_gguf": {
+      "bytes": 484219840,
+      "sha256": "69c2290171811af2256b9280187092a862af6b4b12afb53b09fb405531d6267e",
+      "quantization": "Q4_K_M"
+    },
+    "error_type": "ValueError",
+    "runtime_seconds": 283.619
+  },
+  "staged": [
+    {
+      "name": "checkpoint_ab_cpu.py",
+      "bytes": 7039,
+      "sha256": "7b789e4f674a261bcdef7d5120216b5e90d9266243eceb5d20ea25faf54d8c28",
+      "matches": true
+    },
+    {
+      "name": "ordinary_ab_cpu.py",
+      "bytes": 10192,
+      "sha256": "7ecedcda16193af2d9b296db0a490b2c1d6093f2a06947b3470e54005d86e182",
+      "matches": true
+    },
+    {
+      "name": "ordinary_ab.jsonl",
+      "bytes": 4795,
+      "sha256": "367f4c8366ca41b714383fc488c1cb1fe2b729af2f7782465047199f61ff5237",
+      "matches": true
+    },
+    {
+      "name": "ordinary_cpu.py",
+      "bytes": 10172,
+      "sha256": "e7485d25f23d0d49e26d38a55f5025711a9c8f2e6753380f93e99f34fa1f1a71",
+      "matches": true
+    },
+    {
+      "name": "cpu_web_smoke.py",
+      "bytes": 15344,
+      "sha256": "fe0d4a91bb1cf2337eb1439755dc2b85981848b682587c58494bbb8b581cd6dd",
+      "matches": true
+    },
+    {
+      "name": "launch.py",
+      "bytes": 6071,
+      "sha256": "19ccc06bf192d902226a9c09027b94dba57e69cf70d7da8a232d392c8088b2f6",
+      "matches": true
+    },
+    {
+      "name": "verify_exp004_archive.py",
+      "bytes": 8123,
+      "sha256": "32234d0db41abed3b90a32b58211c9360877db932d0f8adcc01ba8ebc5a0a45a",
+      "matches": true
+    },
+    {
+      "name": "paired_cpu.py",
+      "bytes": 8456,
+      "sha256": "f68574c7126b804217eee2c08f7f712d0504be5e5ac6ad434391226127c14a0b",
+      "matches": true
+    }
+  ],
+  "postflight": {
+    "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "records": 0,
+    "posted": "217.910000",
+    "estimated": "216.724972",
+    "grants": 8,
+    "training": 0,
+    "processing": 0,
+    "endpoints": 0,
+    "ec2": 0
+  },
+  "cause": "EXPECTED SHA256 constant omitted two hex characters; actual pinned source and reconstructed GGUF both matched EXP-007. No inference; corrected guard still exact.",
+  "corrected_source_sha256": "cc0f850fd91e3be870ce12faa2f4bd0f5fe46a7030252013768290838686d10e"
+}

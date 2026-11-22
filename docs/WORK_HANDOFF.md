@@ -384,3 +384,8 @@ Owner resumed model research while Cursor handles independent web UX; EXP-013 [f
 ## EXP-014 base/V2 ordinary diagnostic preregistered — 22 Nov
 
 [Runbook](../experiments/exp014/RUNBOOK.md): direct same-host comparison of exact Qwen base and V2 on existing frozen EXP-013 classroom set, unchanged A/B conditions, VI/EN, 128 planned turns. No new prompt tuning, training, hazard generation or release decision, no independent holdout claim. 12 targeted mock tests passed; $216.724972 estimated and zero active compute preflight. Actual run pending. Cursor W1.3/W1.6 scope untouched; all review/release holds unchanged.
+
+
+## EXP-014 A — failure and verified exact correction
+
+[Failure report](../experiments/exp014/FAILURE_A.md): terminal Failed, 431 billed seconds, 0 replies. Real source and GGUF hashes match EXP-007. Expected digest was mistyped (62 hex characters); corrected exact hash and independently literal fixture with length check, 12/12 local tests PASS. No change to artifact identity gate or experimental setup. Zero active compute; $216.724972 estimated. One manually reasoned corrected bounded B run under prior owner compute authorization, distinct key; not automatic retry. No score claimed.

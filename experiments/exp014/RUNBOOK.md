@@ -7,3 +7,8 @@
 - Report strict totals, answerable exact and exact unknown, missing-info exact unknown, paired gains/losses and identical texts between base and V2 separately for each language and existing condition. Non-exact is not necessarily incorrect content. No new post-hoc success threshold; this diagnostic is not a promotion criterion. Earlier EXP-013 strict hurdle remains unchanged.
 - 12 targeted local fixture/source tests PASS; no real model result until actual CPU job. `python -m unittest experiments.exp014.test_checkpoint_ab_cpu experiments.exp013.test_ordinary_ab_cpu experiments.exp007.test_paired_cpu -v`.
 - Preflight: 8 grants, $217.91 posted / $216.724972 estimated, zero active compute; 21 Nov estimated SageMaker Usage $0.8044071383, Credit -$0.8044071384; 22 Nov not yet posted. One previously authorized CPU ml.m5.2xlarge job `lastsignal-cpu-base-ab-20261122-a`, runtime cap 2400 s, no GPU or persistent resource. Verify stage hashes and all completion/cleanup evidence. Do not retry a failed job automatically.
+
+
+## A outcome and corrected B
+
+See [failure and correction](FAILURE_A.md). A failed before inference because of a typo in the expected digest, not the actual artifact. One separately justified corrected run B is bounded and identical in inference settings; no automatic further retry.

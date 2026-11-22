@@ -37,12 +37,16 @@ class CheckpointABTests(unittest.TestCase):
             cp.compare(self.rows, data)
 
     def test_base_identity_is_exact(self):
-        report = {"base_source": {"repository": cp.paired.BASE, "revision": cp.paired.BASE_REV,
-                    "safetensors":[{"sha256":cp.BASE_TENSOR_SHA,"bytes":1503300328}]},
-                  "base_gguf":{"bytes":484219840,"sha256":cp.BASE_GGUF_SHA,"quantization":"Q4_K_M"}}
+        # These independent literal values are from the verified EXP-007 report.
+        # Do not construct this fixture using the constants under test.
+        report = {"base_source": {"repository": "Qwen/Qwen3-0.6B", "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+                    "safetensors":[{"sha256":"f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b","bytes":1503300328}]},
+                  "base_gguf":{"bytes":484219840,"sha256":"69c2290171811af2256b9280187092a862af6b4b12afb53b09fb405531d6267e","quantization":"Q4_K_M"}}
+        self.assertEqual(len(cp.BASE_TENSOR_SHA), 64)
+        self.assertEqual(len(cp.BASE_GGUF_SHA), 64)
         cp.verify_base_identity(report)
         report["base_gguf"]["sha256"] = "modified"
-        with self.assertRaisesRegex(ValueError, "identity"):
+        with self.assertRaisesRegex(ValueError, "gguf_sha256"):
             cp.verify_base_identity(report)
 
     def test_same_items_and_settings(self):
