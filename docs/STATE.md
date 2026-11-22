@@ -1,4 +1,4 @@
-# AWS state — last verified 2026-11-21 (09:45 Asia/Bangkok, account checks)
+# AWS state — last verified 2026-11-22 (billing and scoped compute checks)
 
 Account/region: primary experiments in `us-east-1`. Verification below is scoped to observed resources; do not assume all other regions are empty.
 
@@ -80,3 +80,13 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 - Private S3 compressed artifact: `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-gguf-export-20261121-a/output/model.tar.gz`, 386,138,089 bytes.
 - S3 Public Access Block: all 4 settings true. Credit posted $217.91, estimated $217.76 (8 grants), as of 05:38 UTC. **SageMaker 21 Nov Usage/Credit rows for EXP-002/003/004 still pending** in Cost Explorer. No blanket zero-charge assurance.
 - Full provenance/limits: `experiments/exp004/RESULTS.md`.
+
+
+## 2026-11-22 — EXP-002/003/004 billing reconciliation (estimated)
+
+- AWS Core DescribeTrainingJob: all three Completed on 1x ml.g4dn.xlarge; EXP-002 873s, EXP-003 445s, EXP-004 740s, total 2,058 billable seconds (~0.571667 h).
+- Cost Explorer UTC 2026-11-21 daily Amazon SageMaker, USE1-Train:ml.g4dn.xlarge: Usage 0.57178222 h / $0.4208317139; Credit -$0.4208317139; net $0.00. Aggregate usage matches the three jobs within ~0.42 seconds (not individual job cost attribution). Earlier pending rows are now visible and fully offset in the current estimated data.
+- Other USE1 SageMaker rows: ml.m5.2xlarge Usage $0.3787824433 / Credit -$0.3787824433; gp2 volume Usage $0.0047929811 / Credit -$0.0047929812 (rounding). No uncovered SageMaker charge observed. All November account Usage $1.1850289533 / Credit -$1.1850289538, tax $0, estimated.
+- Billing GetCredits: eight enabled promotional grants, $230 initial, $217.91 posted remaining, $216.724972 estimated remaining. Above $50 threshold. Free Tier grant $87.91 posted / $86.724972 estimated; other seven unchanged ($130 total).
+- us-east-1 inventory: zero running/pending EC2, zero in-progress SageMaker training/processing/transform jobs, zero endpoints/notebooks. Persistent storage may still incur charges. No AWS resource created or launched.
+- Billing gate: PASS for observed estimated rows only; Cost Explorer Estimated=true, final invoice may adjust. No guarantee of future coverage; existing experiment authorization and model/evaluation gates remain unchanged.
