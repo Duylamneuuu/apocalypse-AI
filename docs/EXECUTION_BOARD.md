@@ -225,3 +225,8 @@ Agent used TinyFish, Exa and official publisher sources to cross-check the Vietn
 ## K1.2 — page-level source proposal
 
 Agent visually inspected all eight pages of a search-provider render of the Get Ready Vietnamese PDF and created a bounded [selection proposal](../knowledge/sources/NEMA_PAGE_REVIEW_2026-11-22.md). Search render was reported seven months old; no current bytes or hash. Ordinary blank coordination labels on pages 1, 3, 4 and 5 are only candidates, not approved or substantive corpus coverage; all other pages excluded from this narrow proposal. Rights and independent human content/scope review remain open, 0 approved original passages. No model, AWS or Android changes.
+
+
+## K1.2 — actual Get Ready PDF identity
+
+Direct authorized download of the candidate succeeded: 217,299 bytes, SHA256 `587e9e1109a634ab951d887c7d6b68afd0de76b26dc10265bfeaacb8f9dd7738`, 8 pages and NEMA author per pdfinfo. [Evidence and caveats](../knowledge/sources/NEMA_PAGE_REVIEW_2026-11-22.md). No real source passage imported, no rights or independent review claimed, 0 approved documents. PDF metadata timestamps are not proof of publication; no comparison with prior search render. No AWS, model, Android work.

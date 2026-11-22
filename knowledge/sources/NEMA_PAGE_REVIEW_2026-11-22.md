@@ -29,3 +29,8 @@ Candidate labels alone are not a complete useful source passage; they cannot mak
 2. Review the precise selected content, applicable rights and exclusions; record attribution with title, publisher, exact source URL, licence URL and whether modified, without claiming endorsement.
 3. Independent human content/scope and rights review remain unfulfilled repo gates; record actual evidence and reviewer, never use the AI agent as an independent human reviewer. Until then leave link-only. Do not alter a manifest to imply clearance.
 4. Even if this limited source is later cleared, the 12-topic library and full app acceptance remain unfinished.
+
+
+## Current publisher file verification — 22 Nov
+
+The exact Get Ready URL above was downloaded directly for private inspection on 22 Nov 2026. HTTPS request succeeded; file is 217,299 bytes, SHA256 `587e9e1109a634ab951d887c7d6b68afd0de76b26dc10265bfeaacb8f9dd7738`. `pdfinfo` reports 8 pages, title “Tiếng Việt (Vietnamese) Make a Plan Form”, author National Emergency Management Agency, PDF creation 2023-09-05 23:39:45 UTC and modification 2023-09-06 22:56:33 UTC; PDF metadata dates are not confirmed publication dates. Server Last-Modified header 2023-09-11 23:02:59 GMT. No explicit copyright/licence phrase matched a basic extracted-text search; this is not proof of absence of item restrictions or clearance. The prior visual eight-page search render is not byte-comparable; no claim of identity. No source text or PDF was added to GitHub or the corpus. An independent human review and document-specific rights assessment remain outstanding. The verified copy was temporary and is not a distributed artifact.
