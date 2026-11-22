@@ -187,6 +187,11 @@ try {
   await page.locator("#prompt").fill("Phép cộng hai cộng ba bằng mấy?");
   await page.locator("#send").click();
   await page.locator(".message.assistant").last().filter({hasText:/Phản hồi kiểm thử trong Chromium/}).waitFor();
+  await page.selectOption("#uiLang","en");
+  await page.locator("#send").filter({hasText:"Send"}).waitFor();
+  assert.match(await page.locator(".message.assistant").last().innerText(), /Phản hồi kiểm thử trong Chromium/);
+  await page.selectOption("#uiLang","vi");
+  await page.locator("#send").filter({hasText:"Gửi"}).waitFor();
   assert.equal(evidence.modelCalls.length,1);
   assert.equal(evidence.modelCalls[0].model,"lastsignal-qwen3-0.6b");
   assert.ok(!evidence.modelCalls[0].messages[0].content.includes("[FIXTURE:P-1]"));
