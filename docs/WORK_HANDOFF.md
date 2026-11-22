@@ -389,3 +389,8 @@ Owner resumed model research while Cursor handles independent web UX; EXP-013 [f
 ## EXP-014 A — failure and verified exact correction
 
 [Failure report](../experiments/exp014/FAILURE_A.md): terminal Failed, 431 billed seconds, 0 replies. Real source and GGUF hashes match EXP-007. Expected digest was mistyped (62 hex characters); corrected exact hash and independently literal fixture with length check, 12/12 local tests PASS. No change to artifact identity gate or experimental setup. Zero active compute; $216.724972 estimated. One manually reasoned corrected bounded B run under prior owner compute authorization, distinct key; not automatic retry. No score claimed.
+
+
+## EXP-014 B completed — 22 Nov
+
+[Actual result](../experiments/exp014/RESULTS.md): 128/128 real responses, no request errors, one base length cap. Base 34/64 strict vs V2 36/64; VI A/B tied 9/16, EN A/B base 8 vs V2 9/16. All 64 V2 texts replay identically to EXP-013. Separate recomputation agrees; no new independent quality claim, causal fine-tune or promotion conclusion. A typo failed before inference (431 s), corrected B 430 s completed, 861 total billed CPU sec; zero active compute, $216.724972 estimated / $217.91 posted, per-job cost pending. No more repeated dev prompt probes on this frozen set; independent review gates remain open. No model weights, app, Cursor, Android or release changes.

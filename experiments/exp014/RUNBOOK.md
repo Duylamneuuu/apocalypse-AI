@@ -12,3 +12,5 @@
 ## A outcome and corrected B
 
 See [failure and correction](FAILURE_A.md). A failed before inference because of a typo in the expected digest, not the actual artifact. One separately justified corrected run B is bounded and identical in inference settings; no automatic further retry.
+
+Corrected B completed; see [actual result](RESULTS.md). No further rerun.
