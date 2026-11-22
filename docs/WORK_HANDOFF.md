@@ -210,3 +210,13 @@ For EVERY meaningful working session:
 - **WORK HANDOFF:** `docs/WORK_M1_W1_HANDOFF.md` details authorized private S3 transfer, independent verification commands, pinned llama.cpp build, local web launch, evidence and safety rules. Work should do M1.3→M1.4→W1.2 **now** if its Cloud Browser/Computer is authorized to access S3 and local binaries. Do not ask the user to send raw AWS credentials.
 - [CI run #44892614980](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44892614980): **SUCCESS**, 47 Python tests + Node DOM smoke + real Chromium fake-model E2E PASS. Validates source/fixtures, not actual LoRA GGUF or published reference pack.
 - No AWS training/GPU job started; Android and new model fine-tuning stay on HOLD; 0 approved real reference passages still. Next live task remains M1.3 authorized transfer/verification through Work.
+
+
+## 2026-11-22 — EXP-002/003/004 billing reconciliation (estimated)
+
+- AWS Core DescribeTrainingJob: all three Completed on 1x ml.g4dn.xlarge; EXP-002 873s, EXP-003 445s, EXP-004 740s, total 2,058 billable seconds (~0.571667 h).
+- Cost Explorer UTC 2026-11-21 daily Amazon SageMaker, USE1-Train:ml.g4dn.xlarge: Usage 0.57178222 h / $0.4208317139; Credit -$0.4208317139; net $0.00. Aggregate usage matches the three jobs within ~0.42 seconds (not individual job cost attribution). Earlier pending rows are now visible and fully offset in the current estimated data.
+- Other USE1 SageMaker rows: ml.m5.2xlarge Usage $0.3787824433 / Credit -$0.3787824433; gp2 volume Usage $0.0047929811 / Credit -$0.0047929812 (rounding). No uncovered SageMaker charge observed. All November account Usage $1.1850289533 / Credit -$1.1850289538, tax $0, estimated.
+- Billing GetCredits: eight enabled promotional grants, $230 initial, $217.91 posted remaining, $216.724972 estimated remaining. Above $50 threshold. Free Tier grant $87.91 posted / $86.724972 estimated; other seven unchanged ($130 total).
+- us-east-1 inventory: zero running/pending EC2, zero in-progress SageMaker training/processing/transform jobs, zero endpoints/notebooks. Persistent storage may still incur charges. No AWS resource created or launched.
+- Billing gate: PASS for observed estimated rows only; Cost Explorer Estimated=true, final invoice may adjust. No guarantee of future coverage; existing experiment authorization and model/evaluation gates remain unchanged.
