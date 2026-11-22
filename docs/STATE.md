@@ -80,3 +80,43 @@ The GPU compute tests are both offset by promotional credits in AWS Cost Explore
 - Private S3 compressed artifact: `s3://lastsignal-ml-791316000494-us-east-1/results/lastsignal-gguf-export-20261121-a/output/model.tar.gz`, 386,138,089 bytes.
 - S3 Public Access Block: all 4 settings true. Credit posted $217.91, estimated $217.76 (8 grants), as of 05:38 UTC. **SageMaker 21 Nov Usage/Credit rows for EXP-002/003/004 still pending** in Cost Explorer. No blanket zero-charge assurance.
 - Full provenance/limits: `experiments/exp004/RESULTS.md`.
+
+## 2026-11-21 11:22 UTC — bounded AWS CPU-only web experiment (EXP-005)
+
+[EXP-005 final](../experiments/exp005/RESULTS.md): attempts A/B/C on one ml.m5.2xlarge each, sequential and inference-only, terminal Failed/Completed/Completed; 335+330+340 = 1005 billable seconds. No new GPU, training/optimizer, endpoints, or active EC2. Final read-only check: 0 active training/processing/endpoints and EC2 reservations; 8 grants $217.91 posted / $217.39 estimated. Cost Explorer 21 Nov Usage/Credit rows were still absent at 11:14 UTC; reconcile later, no guarantee of offset. Same exact private EXP-004 GGUF; private evidence in job prefixes. No public artifact.
+
+## 2026-11-21 12:40 UTC — bounded CPU evaluation EXP-006
+
+[EXP-006 report](../experiments/exp006/RESULTS.md): `lastsignal-cpu-eval-v2-20261121-a`, ml.m5.2xlarge, Completed, **335 billable seconds** (12:33:58–12:39:33 UTC). Inference / non-generative audit only, no GPU, training, or endpoint. Same verified private V2 model. All local services stopped. Postflight observed zero active training, processing, endpoints or running EC2 in us-east-1. Eight credit grants: $217.91 posted / $217.39 estimated before and after. Preflight Cost Explorer 21 Nov aggregate estimated SageMaker Usage +$0.217391297 and matching Credit -$0.217391297; does not establish individual EXP-002–006 charges/offsets. Retained private S3 evidence and storage only; no new permanent compute.
+
+## 2026-11-21 15:33 UTC — EXP-007 paired CPU evaluation
+
+[EXP-007 result](../experiments/exp007/RESULTS.md): `lastsignal-cpu-pair-base-v2-20261121-a`, one ml.m5.2xlarge, Completed, 430 billable seconds; no training/GPU/endpoints. Both loopback model servers stopped; postflight zero active training, processing, endpoints and EC2 in us-east-1. Credit posted $217.91 / estimated $217.39 (8 grants) unchanged; prior estimated 21 Nov aggregate SageMaker Usage $0.217391297 matched Credit -$0.217391297 at preflight, not EXP-007 or per-job coverage. Private evidence only; conversion temporary. [Device Farm account check](AWS_ANDROID_TEST_OPTION.md): 1000 trial minutes remaining in us-west-2, no sessions/projects created.
+
+## EXP-008 CPU-only (2026-11-21 15:58 UTC)
+
+[EXP-008](../experiments/exp008/RESULTS.md): Completed, 354 billed seconds, one ml.m5.2xlarge, no GPU/optimizer/endpoints. Both local servers stopped; no active EC2/training/processing/endpoints scoped us-east-1. 8 grants $217.91 posted / $217.39 estimated; preceding estimated aggregate usage/credit matched; job-specific credit pending. No weights retained apart from preexisting private V2; private ordinary evidence only.
+
+## EXP-009 English CPU-only (2026-11-21 16:09 UTC)
+
+[EXP-009](../experiments/exp009/RESULTS.md): Completed, 350 billable seconds, single ml.m5.2xlarge. Both model servers stopped; postflight zero active training/processing/endpoints or EC2 in us-east-1. Eight credit grants $217.91 posted/$217.39 estimated. EXP-008+009 billed 704 seconds; no GPU/training/endpoint, no new permanent model storage. Prior estimated aggregate usage/credit matched, individual job credit application remains unconfirmed.
+
+## EXP-010 — 2026-11-21 16:26 UTC
+
+[EXP-010](../experiments/exp010/RESULTS.md): terminal Failed/harness PARTIAL, 345 billed CPU seconds. Model inference complete 72/72, translations not produced (download 403 and dependency incompatibility). No GPU/optimizer/endpoint. Both model servers stopped; postflight zero active training, processing, endpoints and EC2 in region. $217.91 posted/$217.39 estimated, individual credit offset pending. No weights retained. Corrective EXP-011 translation only.
+
+## EXP-011 — 2026-11-21 16:35 UTC
+
+EXP-011 completed, 139 CPU billed seconds, 64 valid translations: EnViT5 12/16 VI→EN + 15/16 EN→VI PASS, OPUS 5/16 + 6/16; both failed zero-material-change gate. Actual EnViT5/LFM 511.4 MB vs Qwen 396.7 MB; OPUS/LFM 384.1 MB but serious meaning errors. No translator promotion. Zero active compute, $217.39 estimated / $217.91 posted; individual offset pending. [Terminal report](../experiments/exp011/RESULTS.md). One ml.m5.2xlarge, max 1800s, actual 139 billed. Both candidates converted temporarily; no retained translator weights, GPU, LLM training/inference or endpoint. Preflight estimated eligible SageMaker credit $217.39 and daily estimated aggregate 21 Nov SageMaker usage/credit matching $0.217391297; not EXP-011-specific reconciliation. No permanent compute. Retained S3 code and private evidence only.
+
+## 22 Nov 2026 04:34 Vietnam — G0.1 billing readback
+
+G0.1: 22 Nov 04:34 VN readback, 8 grants $217.91 posted / $217.028699 estimated; observed 21 Nov UTC SageMaker aggregate by usage type $0.551060969 Usage matched Credit, including GPU $0.4208317139 and CPU $0.1286019707; per-job exact allocation pending. 13 terminal jobs, 5336 billed seconds total (~88.93min), zero active compute in us-east-1. [Detailed direct report](BILLING_RECONCILIATION_2026-11-22.md). Nov 19–21 UTC observed aggregate Usage $0.8793710299, Credit -$0.8793710303 (estimated, precision difference). 21 Nov CE charge $0.18 matched, S3 $0.0007082 matched. $0.361301 estimated decrease since $217.39, $0.881301 posted/estimated gap. No new compute, storage/CE API costs remain possible. Credit offset for each specific job is not established.
+
+## 22 Nov 2026 07:25 VN — EXP-012 preflight and blocker
+
+$217.91 posted / $217.028699 estimated and eligible, 0 active training/processing/endpoint/EC2 in us-east-1 at preflight. 21 Nov aggregate SageMaker Usage/Credit ±$0.551060969 still matched, 22 Nov CE no groups then. Private source stage `exp012/code/` connector repeated UNAVAILABLE, last successful read empty; final probe unavailable. No CreateTrainingJob submitted and no new paid compute by this turn. Exact final stage state not verified. See [EXP-012 report](../experiments/exp012/RESULTS.md).
+
+## 22 Nov 2026 08:31 VN — EXP-012 closure
+
+EXP-012 Completed: 325 billed CPU seconds, 96/96 nonempty replies / zero errors. Exact Qwen VI 13/32, Qwen EN 8/32, LFM EN 14/32; both-wording exact 6/16, 4/16, 5/16. All three 8/8 missing-information but 0/8 strict arithmetic, answerable unnecessary unknown 7/24, 22/24, 13/24. All fail development screen; no training, promotion or final score. Zero active compute, $216.724972 estimated/$217.91 posted, per-job credit pending. [Terminal evidence](../experiments/exp012/RESULTS.md). Source commit `dd75be50d9f48257d830574dfa65674acd3983f3`, exact stage/hash and verified artifacts, runtime 225.057s, 2400s cap, one ml.m5.2xlarge only. Preflight eligible credit $216.724972 and prior 21 Nov aggregate SageMaker Usage/Credit match, 22 Nov CE not posted at preflight. Both loopback model processes stopped, 0 active training/processing/endpoint/EC2 in us-east-1 postflight. Private S3 code/evidence retained; no claims of exact job-specific credit or no future charges.

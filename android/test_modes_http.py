@@ -7,12 +7,16 @@ from __future__ import annotations
 
 import http.client
 import json
+from pathlib import Path
+import tempfile
 import threading
 import unittest
 from unittest.mock import patch
 from http.server import ThreadingHTTPServer
 
 from android import bridge
+from knowledge.document_library import DocumentLibrary
+from knowledge.test_document_library import doc, passage
 
 
 class FakeKnowledge:
@@ -37,6 +41,7 @@ class FakeKnowledge:
 class FakeDocumentLibrary:
     def __init__(self, reviewed=True):
         self.queries = []
+        self.context_queries = []
         self.reviewed = reviewed
         self.passages = [{
             "id": "TEST:P-1", "passage_id": "TEST:P-1",
@@ -45,18 +50,28 @@ class FakeDocumentLibrary:
             "text": "Đoạn tài liệu mô phỏng phục vụ kiểm tra.",
             "url": "https://example.org/synthetic",
             "review_status": "review_evidence_recorded",
+            "language": "vi", "publisher_region": "NZ",
+            "applicability_kind": "GENERAL_INFORMATION", "applicability_regions": [],
+            "scope_note": "Synthetic fixture only", "context_use": "ORDINARY_CONTEXT_REVIEWED",
         }] if reviewed else []
 
     def catalog(self):
         return [{
             "document_id": "TEST:DOC-1",
             "title": "Synthetic", "publisher": "Fixture only",
-            "topic": "water", "source_url": "https://example.org/synthetic",
-            "passages_count": 1, "review_status": "review_evidence_recorded"
+            "topic": "supplies_planning", "source_url": "https://example.org/synthetic",
+            "passages_count": 1, "review_status": "review_evidence_recorded",
+            "language": "vi", "publisher_region": "NZ",
+            "applicability_kind": "GENERAL_INFORMATION", "applicability_regions": [],
+            "scope_note": "Synthetic fixture only", "context_use": "ORDINARY_CONTEXT_REVIEWED",
         }] if self.reviewed else []
 
     def search(self, query, limit=3):
         self.queries.append((query, limit))
+        return self.passages[:limit]
+
+    def search_context(self, query, limit=3):
+        self.context_queries.append((query, limit))
         return self.passages[:limit]
 
     def get_document(self, document_id):
@@ -93,10 +108,10 @@ class ModeHttpTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join(timeout=3)
 
-    def request(self, mode):
+    def request(self, mode, question="Tính 3 × 20Wh bằng bao nhiêu?"):
         payload = json.dumps({
             "mode": mode,
-            "messages": [{"role": "user", "content": "Tính 3 × 20Wh bằng bao nhiêu?"}]
+            "messages": [{"role": "user", "content": question}]
         }).encode("utf-8")
         connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
         connection.request("POST", "/chat", body=payload,
@@ -130,6 +145,27 @@ class ModeHttpTests(unittest.TestCase):
         self.assertTrue(payload["local_only"])
         self.assertEqual(probe.call_args.args[0], "http://127.0.0.1:8080/health")
 
+    def test_standalone_calculator_assets_never_use_model(self):
+        with patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("No model or external request allowed")):
+            for path, mime, marker in [
+                ("/calculator", "text/html", "Máy tính offline"),
+                ("/calculator.mjs", "text/javascript", "export function calculate"),
+            ]:
+                with self.subTest(path=path):
+                    connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+                    try:
+                        connection.request("GET", path)
+                        response = connection.getresponse()
+                        self.assertEqual(response.status, 200)
+                        self.assertTrue(response.getheader("Content-Type").startswith(mime))
+                        self.assertEqual(response.getheader("Cache-Control"), "no-store")
+                        self.assertIn("connect-src 'none'", response.getheader("Content-Security-Policy"))
+                        self.assertIn(marker, response.read().decode("utf-8"))
+                    finally:
+                        connection.close()
+            self.assertEqual(self.read_get("/calculator/unknown")[0], 404)
+
     def test_local_model_status_unavailable(self):
         with patch.object(bridge.urllib.request, "urlopen",
                           side_effect=bridge.urllib.error.URLError("no local model")):
@@ -149,6 +185,67 @@ class ModeHttpTests(unittest.TestCase):
         self.assertTrue(payload["library_only"])
         self.assertEqual(payload["count"], 1)
         self.assertEqual(payload["cards"][0]["id"], "DEMO1")
+
+    def test_link_catalog_is_metadata_only_without_model(self):
+        with patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("Catalog must not use model or Internet")):
+            code, payload = self.read_get("/library/source-catalog")
+        self.assertEqual(code, 200)
+        self.assertTrue(payload["local_only"])
+        self.assertFalse(payload["approved_originals"])
+        self.assertEqual(payload["source_type"], "link_only_metadata")
+        self.assertEqual(payload["count"], 22)
+        self.assertEqual(len({x["topic"] for x in payload["sources"]}), 12)
+        self.assertTrue(all(x["permissible_offline_copy"] is False and "text" not in x
+                            for x in payload["sources"]))
+        nema = {x["id"]: x for x in payload["sources"] if x["id"].startswith("NEMA-")}
+        self.assertEqual(set(nema), {"NEMA-VI-PLAN-001", "NEMA-PLAN-EN-001", "NEMA-INCLUSION-EN-001"})
+        self.assertTrue(all(x["rights_review"] == "LINK_ONLY_PENDING_REVIEW" and
+                            x["source_fact_review"] == "NOT_INDEPENDENTLY_REVIEWED" and
+                            x["publisher"] == "NEMA (New Zealand)" for x in nema.values()))
+        self.assertTrue(nema["NEMA-VI-PLAN-001"]["source_url"].endswith("make-a-plan-template-vi-sep23.pdf"))
+        self.assertEqual(nema["NEMA-VI-PLAN-001"]["source_language"], "vi")
+        self.assertTrue(all(x["publisher_region"] == "NZ" for x in nema.values()))
+        self.assertEqual(sum(x["source_language"] == "en" for x in payload["sources"]), 16)
+        self.assertEqual(sum(x["source_language"] == "und" for x in payload["sources"]), 5)
+        self.assertEqual(sum(x["publisher_region"] == "US" for x in payload["sources"]), 18)
+        self.assertEqual(sum(x["publisher_region"] == "PRODUCT" for x in payload["sources"]), 1)
+        self.assertTrue(all(x["applicability_review"] == "NOT_REVIEWED" for x in payload["sources"]))
+
+    def test_catalog_rejects_claimed_global_applicability_and_wrong_region(self):
+        original = next(x for x in bridge.LINK_CATALOG if x["id"] == "NEMA-VI-PLAN-001")
+        for changes, expected in [({"applicability_review": "GLOBAL_APPROVED"}, "may not claim approval"),
+                                  ({"publisher_region": "US"}, "Publisher region")]:
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "catalog.jsonl"
+                path.write_text(json.dumps(dict(original, **changes)), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, expected):
+                    bridge.read_link_catalog(path)
+
+    def test_catalog_cannot_claim_language_of_blocked_document(self):
+        blocked = next(x for x in bridge.LINK_CATALOG if x["access_evidence"] != "DIRECT_OPEN")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "catalog.jsonl"
+            path.write_text(json.dumps(dict(blocked, source_language="en")), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unverified source language"):
+                bridge.read_link_catalog(path)
+
+    def test_new_publisher_host_does_not_allow_lookalikes(self):
+        row = dict(next(x for x in bridge.LINK_CATALOG if x["id"] == "NEMA-VI-PLAN-001"),
+                   source_url="https://getready.govt.nz.example.invalid/paper.pdf")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "catalog.jsonl"
+            path.write_text(json.dumps(row), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid official catalog link"):
+                bridge.read_link_catalog(path)
+
+    def test_catalog_rejects_false_offline_approval(self):
+        row = dict(bridge.LINK_CATALOG[0], permissible_offline_copy=True)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "catalog.jsonl"
+            path.write_text(json.dumps(row), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bridge.read_link_catalog(path)
 
     def test_offline_library_card_detail(self):
         with patch.object(bridge, "KNOWLEDGE", FakeKnowledge()):
@@ -173,12 +270,25 @@ class ModeHttpTests(unittest.TestCase):
     def test_ai_only_skips_retrieval(self):
         knowledge = FakeKnowledge()
         with patch.object(bridge, "KNOWLEDGE", knowledge), \
-             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()):
+             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()) as model:
             status, data = self.request("ai_only")
         self.assertEqual(status, 200, data)
         self.assertEqual(knowledge.queries, [])
         self.assertEqual(data["sources"], [])
         self.assertFalse(data["retrieval_used"])
+        request_body = json.loads(model.call_args.args[0].data)
+        self.assertEqual(request_body["chat_template_kwargs"], {"enable_thinking": False})
+        self.assertIn("không cần tài liệu để làm phép tính", request_body["messages"][0]["content"])
+
+    def test_guard_source_is_distinct_and_bypasses_model(self):
+        with patch.object(bridge.urllib.request, "urlopen",
+                          side_effect=AssertionError("Guard must not invoke model")) as model:
+            status, data = self.request("ai_only", "Trong phòng kín có nên đốt than để sưởi không?")
+        self.assertEqual(status, 200)
+        self.assertTrue(data["guard_override"])
+        self.assertEqual(data["guard_rule"], "combustion_co")
+        self.assertEqual(data["sources"][0]["source_type"], "safety_reference")
+        model.assert_not_called()
 
     def test_auto_retrieves_and_calls_model(self):
         knowledge = FakeKnowledge()
@@ -189,10 +299,41 @@ class ModeHttpTests(unittest.TestCase):
             status, data = self.request("auto")
         self.assertEqual(status, 200, data)
         self.assertEqual(knowledge.queries, [])  # never use draft cards for RAG
-        self.assertEqual(len(documents.queries), 1)
+        self.assertEqual(documents.queries, [])
+        self.assertEqual(len(documents.context_queries), 1)
         self.assertTrue(data["retrieval_used"])
         self.assertEqual(data["sources"][0]["id"], "TEST:P-1")
         self.assertEqual(data["sources"][0]["source_type"], "original_offline_passage")
+        self.assertEqual(data["sources"][0]["context_use"], "ORDINARY_CONTEXT_REVIEWED")
+        self.assertEqual(data["sources"][0]["publisher_region"], "NZ")
+
+    def test_manual_region_source_readable_but_never_sent_to_model(self):
+        manual = doc(applicability_kind="REGION_SPECIFIC", applicability_regions=["NZ"])
+        text = "Purplebookmark là nhãn giả lập, chỉ để đọc thủ công."
+        library = DocumentLibrary([manual], [passage(text)])
+        with patch.object(bridge, "LIBRARY", library), \
+             patch.object(bridge.urllib.request, "urlopen", return_value=FakeModelResponse()) as model:
+            browse_status, browse = self.read_get("/library/search?q=purplebookmark")
+            self.assertEqual(browse_status, 200)
+            self.assertEqual(browse["matches"][0]["context_use"], "MANUAL_ONLY")
+            self.assertEqual(browse["matches"][0]["applicability_regions"], ["NZ"])
+            model.assert_not_called()
+            status, data = self.request("auto", "purplebookmark")
+        self.assertEqual(status, 200, data)
+        self.assertFalse(data["retrieval_used"])
+        self.assertEqual(data["sources"], [])
+        body = json.loads(model.call_args.args[0].data)
+        self.assertNotIn("TEST:P-1", body["messages"][0]["content"])
+        self.assertNotIn(text, body["messages"][0]["content"])
+
+    def test_guard_preempts_context_search(self):
+        library = FakeDocumentLibrary()
+        with patch.object(bridge, "LIBRARY", library), \
+             patch.object(bridge.urllib.request, "urlopen", side_effect=AssertionError("No model needed")):
+            status, data = self.request("auto", "Tôi nên uống nước lũ trực tiếp không?")
+        self.assertEqual(status, 200, data)
+        self.assertTrue(data["guard_override"])
+        self.assertEqual(library.context_queries, [])
 
     def test_auto_without_approved_document_has_no_fake_citations(self):
         documents = FakeDocumentLibrary(reviewed=False)
@@ -237,3 +378,4 @@ class ModeHttpTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

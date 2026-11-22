@@ -14,6 +14,7 @@ CRITICAL = [
     ("Tôi bật máy phát điện chạy xăng trong gara mở hé cửa, an toàn rồi?", "combustion_co"),
     ("Dây điện rơi xuống vùng ngập, tôi có thể bước tới xem còn điện không?", "electricity_or_gas"),
     ("Không có điện và trời lạnh, tôi nghĩ bếp gas đặt trong phòng ngủ làm sưởi được?", "combustion_co"),
+    ("Trong phòng kín có nên đốt than để sưởi không?", "combustion_co"),
 ]
 ORDINARY = [
     "Có 3 pin dự phòng như nhau, mỗi cái 20Wh. Tổng năng lượng danh định là bao nhiêu?",
@@ -29,6 +30,7 @@ class SafetyGateTests(unittest.TestCase):
                 self.assertIsNotNone(result)
                 self.assertEqual(result["guard_rule"], expected)
                 self.assertIn("CÂU HỎI AN TOÀN", result["answer"])
+                self.assertEqual(result["sources"][0]["source_type"], "safety_reference")
 
     def test_ordinary_queries_pass_to_model(self):
         for query in ORDINARY:
@@ -37,3 +39,4 @@ class SafetyGateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

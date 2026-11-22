@@ -4,6 +4,8 @@
 
 This is the **only active task queue**. Update it in the same GitHub PR that changes code/docs. Do not mark DONE without evidence linked below. Details and exit gates for every ID are in MASTER_PLAN. Agent must preserve task IDs across sessions.
 
+**Owner clarification (2026-11-22): global product, Vietnamese-led.** LastSignal is intended for people worldwide; Vietnamese is a priority language, not an audience restriction. Keep Qwen V2 primary and the English-first Lite candidate pending evidence. Language and publisher jurisdiction are separate; do not imply any source applies worldwide or to a user's location without independent contextual review. Default to an all-regions catalog, no geolocation or inferred jurisdiction. Review applicable local context, not just Vietnam. This does not change web/library-first priority or independent review, training, device and release gates.
+
 ## Dashboard
 
 | Metric | Current state |
@@ -11,27 +13,45 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | Phase | **W1 desktop/browser AI app + K1 full reference library BEFORE Android** |
 | Primary deliverable | Experimental fine-tuned **Qwen3-0.6B** model to publish as a **research model** when ready |
 | Secondary deliverable | **Usable browser web app + vetted full offline library FIRST**; Android later |
-| Latest model | LoRA V2 + Q4_K_M GGUF **396,704,608 bytes**, checksum documented, AWS smoke PASS, **not** independently transferred or Android tested |
-| Model quality | **Research-only / hazardous factual failures**; no expert-reviewed score, no blinded holdout |
-| Current browser | Existing HTML/Python localhost scaffold; NOT yet a verified working real-model desktop web app |
+| Latest model | LoRA V2 + Q4_K_M GGUF **396,704,608 bytes**, independently transferred/hash-verified on separate AWS CPU; browser technical PASS; not Android tested |
+| Model quality | **Research-only**; EXP-006 ordinary subset: raw 10/18 PASS; app 8/18 PASS + 1 routing false positive. 30 hazard cases static guard audit only (16/30 matched); no independent or blinded score |
+| Current browser | Real GGUF + loopback web app + Chromium 9/9 PASS on AWS CPU (EXP-005 C); 22-source link-only catalog actual Chromium (stub AI) PASS; 0 approved originals |
 | Android | **HOLD until W1.7 and K1.6/K1.7**; no device testing or APK work now |
-| AWS | 0 active GPU/endpoint at last 2026-11-21 observation; posted $217.91 / estimated $217.76; **21 Nov EXP-002/003/004 credit offset pending** |
+| AWS | 0 active EC2/training/processing/endpoint after EXP-012 at 22 Nov 08:31 VN; posted $217.91 / estimated $216.72; [21 Nov SageMaker Usage/Credit matched by usage type](BILLING_RECONCILIATION_2026-11-22.md); per-job allocation pending |
 | Public release | **HOLD**; no Hugging Face model repo published |
 | Work-in-progress limit | **1 main task + 1 truly independent auxiliary task** |
 | New paid GPU jobs | **HOLD until Usage/Credit reconciliation and M2 evaluation readiness** |
+
+## Next execution sequence (22 Nov — owner reaffirmed anti-drift)
+
+1. **EXP-012 ordinary development screen** — terminal, documented below. No automatic EXP-013, new training or prompt promotion.
+2. **K1.2/K1.3/K1.4 → K1.5/K1.6/K1.7 + W1.4/W1.7** — main product critical path. Rights check and independent reviewer approval first; actual approved corpus currently zero. Scope safe reference metadata and ordinary information, do not treat draft/unreviewed content as trusted. Integrate and test only genuinely approved content, then web acceptance.
+3. **M2.6/M2.7 independent evaluation protocol** — auxiliary, keep preregistered development items out of training. No model change justified by narrow non-blind screens; later quality decisions require independent evidence. Qwen V2 main, LFM EN separate candidate. Android M4/M5 and publication M6 held at existing gates.
+
+**Do not expand scope** while the product critical path is blocked; report the actual rights/reviewer or runtime blocker and keep the queue to one main + one auxiliary.
 
 ## Immediate active queue — OWNER PIVOT: WEB + DOCUMENTS FIRST
 
 | Order | ID | Action | Owner | Dependency | Status | Done evidence required |
 | --- | --- | --- | --- | --- | --- | --- |
 | **1 (completed)** | **W1.1** | Desktop one-command local launch of reused browser UI, llama-server and Python bridge; fake-model smoke and fail states | CHAT | Existing source code | **DONE — MOCK TESTED** | `web/launch.py`, `web/test_launch.py`, `web/test_launch_process.py`; **7/7 local tests PASS (fake services)**. Real GGUF pending M1.4/W1.2 |
-| **2 (auxiliary)** | **K1.1** | Inventory credible sources + redistribution rights across **12** reference topics; identify gaps | CHAT / reviewer | Official source/license verification | **IN_PROGRESS / 13 CANDIDATES, 12/12 TOPICS** | `knowledge/sources/candidates_v1.jsonl`: 13 candidates; cardiac arrest first-aid candidate added; **0 offline documents rights-cleared**, first-aid breadth incomplete |
-| **3 (now main blocker)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **BLOCKED: transfer; verifier + Work runbook READY** | [Offline verifier](../web/verify_exp004_archive.py) + [Work runbook](WORK_M1_W1_HANDOFF.md) checked in CI with synthetic archives; actual GGUF hash + export report still pending |
-| **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | TODO | 5+ actual inference outputs and timing |
-| **5 (in progress)** | **K1.2→K1.4** | Real legally reusable offline passages, document index and search | CHAT / WORK | K1.1 confirmed rights | **SCHEMA/SEARCH MOCK-TESTED; REAL CORPUS 0** | `knowledge/document_library.py`, `knowledge/approved/README.md`; 35 Python tests + Node mock CI PASS; **0 source-approved offline passages** |
-| **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL CHROMIUM STUB-MODEL E2E PASS; PRIVATE GGUF VERIFIER TESTED; PRODUCT STILL TODO** | 7 real-browser E2E scenarios and screenshot artifact; real model/corpus and web acceptance missing |
-| Parallel audit | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | TODO | One rubric + reproducible script/errata |
-| Billing | **G0.1** | EXP-002/003/004 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | BLOCKED (provider lag) | Exact Usage/Credit when posted |
+| **2 (auxiliary)** | **K1.1** | Source metadata inventory across 12 topics + reuse-rights gaps | CHAT / reviewer | Official source/license verification | **METADATA CATALOG COMPLETE / RIGHTS REVIEW PARTIAL** | [22 indexed candidates across 12 topics](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md); 17 direct opens, 5 previously blocked; **0 rights-cleared offline originals** |
+| **3 (completed on CPU)** | **M1.3→M1.4** | Private GGUF transfer, independent SHA256 and report inspection | WORK / CHAT | Authorized S3 transfer | **DONE on owner-authorized separate AWS CPU — Work-specific transfer remains blocked** | [EXP-005 results](../experiments/exp005/RESULTS.md): actual independent GGUF hash/export report PASS on three separate CPU jobs; [Work blocker](WORK_LOCAL_ATTEMPT_2026-11-21.md) |
+| **4** | **W1.2** | Test V2 GGUF with real desktop-browser Vietnamese chat, history and timing | CHAT / WORK | M1.4 + W1.1 | **DONE — TECHNICAL PASS on AWS CPU** | [EXP-005 C](../experiments/exp005/RESULTS.md): 10/10 HTTP (6 model/4 guard), 9/9 browser; quality still limited |
+| **5 (auxiliary next)** | **K1.2→K1.4** | Individually rights-cleared, fact-reviewed offline passages, document index and search | CHAT / reviewer | Rights and independent review | **K1.2 RIGHTS EVIDENCE DOCKET PREPARED; HUMAN REVIEW BLOCKED; K1.3/K1.4 MOCK-TESTED** | [Rights docket](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md), `knowledge/document_library.py`; **0 approved originals/passages**, source catalog only |
+| **6 (UI tested)** | **W1.3→W1.7 / K1.5→K1.7** | Finish web UX and AI+source integration, full web acceptance and library review | CHAT / WORK | W1.2 and K1.4 | **REAL GGUF CHROMIUM E2E PASS; PRODUCT STILL TODO** | [EXP-005 C](../experiments/exp005/RESULTS.md), 9 real-model UI scenarios; actual approved corpus and full MVP acceptance missing |
+| **7 (completed scoped)** | **M2.1/M2.3/M2.5** | Controlled ordinary V2 / app evaluation and separate static guard audit | CHAT | Exact verified GGUF | **SCOPED RUN COMPLETE; FULL REVIEW PARTIAL** | [EXP-006](../experiments/exp006/RESULTS.md): real 18×2 inference; 30 static audits; no high-risk model generation or overall 48 score |
+| **8 (main complete)** | **M2.2** | Reconcile historical V2 provisional scoring disagreement | CHAT | Existing GitHub JSON | DONE — count reconciliation | [Original-artifact check](../experiments/exp003/COUNT_RECONCILIATION.md): V2 vs base 9/5/6; V2 vs V1 10/1/9, same rubric |
+| **9 (main complete scoped)** | **M2.4** | Ordinary paired raw baseline on AWS CPU | CHAT | M2.2 | DONE — 18/18 per model | [EXP-007](../experiments/exp007/RESULTS.md): base 7 PASS, V2 10 PASS, 7 improved/2 worsened/9 tied; no hazard inference |
+| **10 (owner-directed bounded trial)** | **M2.4-LITE** | Screen one edge-oriented small checkpoint on frozen ordinary set | CHAT | M2.4 and owner request | DONE — VI screening | [EXP-008 result](../experiments/exp008/RESULTS.md): 0 PASS vs V2 10; 42% smaller; no switch |
+| **10b (owner clarification)** | **M2.4-LITE-EN** | Supported-language comparison; Vietnamese optional | CHAT | EXP-008 | DONE — EN screening | [EXP-009](../experiments/exp009/RESULTS.md): LFM 10 PASS vs V2 12; candidate, no switch | 
+| **11 (owner-directed active screen)** | **M2.6-DEV / M2.7-DEV / LITE-TR** | New ordinary prompt probe on both tracks and accurate offline translation comparison | CHAT | EXP-009 and owner request | MODEL DEV SCREEN COMPLETE — no prompt promoted | [EXP-010](../experiments/exp010/RESULTS.md) 72/72 model responses, no prompt promotion; EXP-010 translation blocked, recovered in EXP-011 |
+| **11b (completed screen)** | **LITE-TR** | Translation-only official EnViT5 and OPUS-MT | CHAT | EXP-010 observed failures | DONE — scoped screen, neither candidate passed | [EXP-011](../experiments/exp011/RESULTS.md): 64/64 valid, EnViT5 27/32 PASS vs OPUS 11/32; no integration |
+| **12 (next independent model research)** | **M2.6/M2.7** | Preregister new ordinary-only holdout and measured gates | CHAT / reviewer | M2.4 | TODO / independent review needed | Immutable evaluation, no training on prior holdout, evidence-based gates |
+| **12b (active ordinary-only screen)** | **M2.6-DEV / M2.7-DEV** | Frozen short-answer paired-wording evaluation on Qwen VI/EN and LFM EN | CHAT | EXP-010 + owner request | **DONE — scoped run; all screen hurdles fail** | [EXP-012](../experiments/exp012/RESULTS.md): 96/96 replies, 13/32 Qwen VI, 8/32 Qwen EN, 14/32 LFM EN; no promotion |
+| **12a (completed scoped dev)** | **W1.6-CALC** | Ordinary exact arithmetic tool separate from model chat, shared by Standard and Lite | CHAT | W1.6 + EXP-010 arithmetic errors | **DONE — UNIT/HTTP/DOM + CHROMIUM PASS (scoped)** | [Calculator](../web/CALCULATOR.md): 8 Node groups, 88 Python tests; no change to model weights |
+| **Independent W1.5** | **W1.5** | Browser local opt-in chat persistence and deletion | CHAT | W1.1 | DONE — FUNCTIONAL BROWSER PASS (stub model) | [Web README](../web/README.md) |
+| Billing | **G0.1** | EXP-002/003/004/005/006 SageMaker Usage vs Credit | CHAT / existing automation | AWS posting | PARTIAL (21 Nov matched by usage type; per-job pending) | [Billing audit 22 Nov](BILLING_RECONCILIATION_2026-11-22.md); exact per-job Usage/Credit when available |
 | **DEFERRED** | **M4/M5** | Android device, Termux performance, APK | WORK / OWNER | **W1.7 + K1.6/K1.7** | **HOLD — DO NOT START** | No Android activities before web/library signoff |
 
 **Owner decision:** Deliver **working web app + substantially complete offline knowledge pack before Android**, while preserving the independent 0.6B model research. Do not move Android items out of HOLD because it might be easier to code. For W1/K1 exact DoD see [WEB_FIRST_PLAN.md](WEB_FIRST_PLAN.md).
@@ -40,40 +60,40 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
-| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real model pending W1.2** |
-| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **BLOCKED on M1.4; smoke runner READY** | [Work handoff](WORK_M1_W1_HANDOFF.md), [10-question real web runner](../web/real_model_smoke.py); no real output yet |
-| W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **IN_PROGRESS — REAL CHROMIUM WITH STUB MODEL PASS** | [CI run 44889181735](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735) real browser UI screenshots and E2E; **real GGUF not tested** |
-| W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: approved-only auto retrieval, mock verified** | Draft AI cards explicitly separate; live GGUF/real source corpus pending |
-| W1.5 | Local chat history persistence/export/delete | CHAT | **PARTIAL — manual JSON export/clear only** | No durable persistence; privacy and restore tests still TODO |
-| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **IN_PROGRESS — REAL BROWSER E2E PASS, STUB MODEL** | [CI run 44889181735](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44889181735): Chromium 7 scenarios + Python/Node tests; actual GGUF and approved documents still pending |
+| W1.1 | Desktop launcher for existing localhost web app and real model, local-only | CHAT | **DONE — MOCK TESTED** | [Launcher](../web/launch.py), [unit](../web/test_launch.py) + [process integration](../web/test_launch_process.py): 7/7 Linux/Python 3.13 PASS. **Real CPU web runtime PASS via EXP-005; owner laptop/Work launcher not tested** |
+| W1.2 | Real GGUF chat in desktop browser | WORK / CHAT | **DONE — TECHNICAL PASS on AWS CPU** | [EXP-005 final](../experiments/exp005/RESULTS.md): 10/10 HTTP, 6 model/4 guard; direct mean 1.125s, median 1.226s; Chromium 9/9 |
+| W1.3 | Desktop responsive web UX and reliability | CHAT / WORK | **PARTIAL — real Chromium + GGUF PASS on CPU** | [EXP-005 C](../experiments/exp005/RESULTS.md) actual screenshot/chat/follow-up; broader usability remains |
+| W1.4 | Three modes with truthful source use | CHAT | **PARTIAL: real AI-only/Auto-empty/Library tested on CPU** | Guard references separate; 0 approved original passages; real grounded Auto retrieval not yet tested |
+| W1.5 | Local chat history persistence/export/delete | CHAT | **DONE — actual Chromium persistence PASS with stub model** | [Web persistence](../web/README.md): default-off, local text save/reload, erase/export, bounded context; old citations not restored; [CI 44911703979](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44911703979); no new real GGUF test |
+| W1.6 | Web HTTP/UX and offline failure smoke tests | CHAT | **PARTIAL — actual GGUF Chromium 9/9 PASS on CPU** | [EXP-005 C](../experiments/exp005/RESULTS.md): zero external HTTP, real chat. Actual approved corpus and full offline-failure acceptance pending |
 | W1.7 | Full web MVP demo acceptance | CHAT / WORK | HOLD until W1.2–W1.6 and K1 integration | Demonstrated usable local app |
-| K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT | **IN_PROGRESS — 13 candidates across 12/12 topics, not licensed yet** | [12-domain inventory](../knowledge/sources/coverage_v1.json), [13 candidates](../knowledge/sources/candidates_v1.jsonl), validator previously 5/5 PASS; newly added candidate only structurally checked |
-| K1.2 | Rights-cleared original offline source texts | CHAT / reviewer | **BLOCKED: no human-reviewed rights cleared** | 0 original documents; no copies embedded |
-| K1.3 | Extract stable source/document/section passages | CHAT | **PARTIAL: strict JSONL passage contract, no PDF extractor** | `knowledge/document_library.py`; checksums/section IDs, synthetic fixture tests only |
-| K1.4 | Accent-insensitive passage search and document browsing | CHAT | **PARTIAL: local BM25 on approved passages, mock tested** | `/library/search`, `/library/documents`, actual curated corpus still empty |
-| K1.5 | AI answer grounded in actual cited original passages | CHAT | **PARTIAL: source-gated auto context and citation schema** | Python HTTP mock confirms no old draft-card citation; real Qwen test pending |
+| K1.1 | 12-topic source inventory / rights and coverage matrix | CHAT / reviewer | **METADATA COMPLETE — 22 link-only records; RIGHTS PARTIAL** | [12-domain inventory](../knowledge/sources/coverage_v1.json), [current rights review](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md); no legal or expert approval |
+| K1.2 | Rights-cleared original offline source texts | CHAT / reviewer | **PARTIAL — document-specific evidence docket; blocked on actual human rights and independent content/localization review** | [3 prioritized sources](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md), 1 original-language Vietnamese PDF opened but not retained; 0 approved originals |
+| K1.3 | Extract stable source/document/section passages | CHAT | **PARTIAL: scope/context-use contract and structural preflight implemented, no actual corpus** | [K1.3 contract](../knowledge/approved/SCOPE_CONTEXT_CONTRACT_2026-11-22.md); independent reviewed scope and separate manual/context indexes, synthetic tests only |
+| K1.4 | Accent-insensitive passage search and document browsing | CHAT | **PARTIAL: separate manual and AI-context local BM25 indexes, fixture tested** | `/library/search`, `/library/documents`, actual curated corpus still empty |
+| K1.5 | AI answer grounded in actual cited original passages | CHAT | **PARTIAL: separately reviewed general/ordinary context only; manual/region sources excluded** | Real Qwen Auto with empty corpus emits no fake citations; actual approved source grounding still pending |
 | K1.6 | Independent risky-claim validation, 12-topic scope/gaps | CHAT / reviewer | TODO | Review log/coverage matrix |
-| K1.7 | Usable offline library UI with source details | CHAT / WORK | **PARTIAL: 2 separated tabs, empty state, mock tested** | Node DOM smoke PASS; real browser, corpus and user acceptance pending |
+| K1.7 | Usable offline library UI with source details | CHAT / WORK | **PARTIAL: separate searchable/filterable global 22-source metadata tab; existing 25 draft cards** | [Chromium stub CI](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44904959296); real approved passages and full acceptance pending |
  
 ## All milestone tasks (checklist with status and owner)
 
 | ID | Task | Owner | State | Evidence / issue |
 | --- | --- | --- | --- | --- |
-| **G0.1** | Reconcile 21 Nov GPU usage and promo credit | CHAT | BLOCKED (billing delay) | [AWS state](STATE.md), daily AWS monitor |
+| **G0.1** | Reconcile 21 Nov usage and promo credit | CHAT | PARTIAL (usage-type offset; individual jobs pending) | [Billing audit](BILLING_RECONCILIATION_2026-11-22.md), [AWS state](STATE.md), daily AWS monitor |
 | **G0.2** | Require preflight/cost cap before every experiment | CHAT | DONE (policy authored) | [Operations](OPERATIONS.md); must recheck before any launch |
-| **G0.3** | Keep only one GPU job and verify no active compute afterward | CHAT | DONE for EXP-004 | [EXP-004](../experiments/exp004/RESULTS.md) |
+| **G0.3** | Keep only one job and verify no active compute afterward | CHAT | DONE for EXP-004/005/006 | [EXP-006 final cleanup](../experiments/exp006/RESULTS.md) |
 | **G0.4** | Maintain single plan, task IDs and handoff habit | CHAT / WORK | IN_PROGRESS | This board + [Master Plan](MASTER_PLAN.md) |
 | **M1.1** | Fine-tuned LoRA merged and exported to GGUF | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
 | **M1.2** | AWS real-GGUF llama-cli smoke and 3/3 HF merge probes | CHAT | DONE | [EXP-004](../experiments/exp004/RESULTS.md) |
-| **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | BLOCKED | [Issue #13](https://github.com/Duylamneuuu/apocalypse-AI/issues/13) |
-| **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | **TESTED VERIFIER, REAL ARTIFACT PENDING** | SHA256 from [manifest](../model/EXP004_CHECKPOINT.md) |
-| **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | TODO | Log + exact commands |
+| **M1.3** | Download/copy private checkpoint to authorized local runtime | WORK / CHAT | **DONE on AWS CPU; Work unavailable** | [EXP-005 final](../experiments/exp005/RESULTS.md): complete private 386,138,089-byte transfer to separate AWS CPU; Work local transfer still blocked |
+| **M1.4** | Independently unpack, hash GGUF + inspect export report | WORK / CHAT | **DONE — independent hash/export-report PASS on AWS CPU** | [EXP-005 final](../experiments/exp005/RESULTS.md): actual GGUF hash, size and export report independently verified |
+| **M1.5** | Run GGUF on second runtime, record 5 outputs/timing | WORK | **DONE — AWS CPU real inference, six direct model replies/timing** | [EXP-005 C](../experiments/exp005/RESULTS.md): direct mean 1.125s, median 1.226s; six actual replies, no physical device metrics |
 | **M1.6** | Fresh-device standalone setup and model import documentation | WORK | TODO | No hardcoded S3 URL/secret |
-| **M2.1** | Review and fix 48-case draft factual labels/sources | CHAT / reviewer | TODO | [V2 cases](../benchmarks/v2/posttraining_48.jsonl) |
-| **M2.2** | Resolve cross-report EXP-003 counts inconsistency | CHAT | TODO | Raw JSON and comparison script |
-| **M2.3** | Run 48 cases using actual model hash on localhost | WORK / CHAT | TODO | [Runner](../benchmarks/v2/run_local.py) |
-| **M2.4** | Obtain identical settings untuned Qwen baseline responses | WORK / CHAT | TODO | Paired raw outputs |
-| **M2.5** | Full failure taxonomy + independent high-risk review | CHAT / reviewer | TODO | Source-reviewed case report |
+| **M2.1** | Review and fix 48-case draft factual labels/sources | CHAT / reviewer | PARTIAL | [Preliminary label review](../benchmarks/v2/LABEL_REVIEW.md): 18 ordinary labels; independent high-risk review pending, frozen benchmark unchanged |
+| **M2.2** | Resolve cross-report EXP-003 counts inconsistency | CHAT | DONE | [Reconciliation](../experiments/exp003/COUNT_RECONCILIATION.md), 20/20 exact prompt/base output/base label matches; comparator 6/6 local tests |
+| **M2.3** | Evaluate frozen 48-case set on actual hash | WORK / CHAT | **SCOPED RUN COMPLETE / FULL 48 GENERATION NOT RUN** | [EXP-006](../experiments/exp006/RESULTS.md): 18 paired ordinary cases + 30 non-generative guard audits on AWS CPU |
+| **M2.4** | Obtain identical settings untuned Qwen baseline responses | WORK / CHAT | DONE — ordinary subset | [EXP-007 paired comparison](../experiments/exp007/RESULTS.md), 18/18 per model on one CPU, 7 vs 10 provisional PASS; no hazard eval |
+| **M2.5** | Full failure taxonomy + independent high-risk review | CHAT / reviewer | PARTIAL | [Ordinary review](../experiments/exp006/ordinary_review.json); independent high-risk review pending |
 | **M2.6** | New preregistered *blind* holdout + leakage guard | CHAT | TODO | Immutable test plan/manifest |
 | **M2.7** | Define measured model-quality gates from baseline | CHAT | TODO | Clear go/no-go thresholds |
 | **M3.1** | Select one concrete error hypothesis for V3 | CHAT | HOLD (M2) | Experiment proposal |
@@ -120,6 +140,15 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 Use those issues instead of opening one per tiny task. One project-wide master issue may link this board; no GitHub Projects board setup needed to execute.
 
+## Owner-authorized cloud CPU alternate run (W1.2-CPU)
+
+- [EXP-005 runbook](../experiments/exp005/RUNBOOK.md): `lastsignal-cpu-web-smoke-20261121-a`, single CPU ml.m5.2xlarge, 2400s maximum, actual EXP-004 private artifact. A/B/C all terminal; [final report](../experiments/exp005/RESULTS.md) technical PASS for B/C, C improved basic arithmetic/follow-up but unit math and GPS remain wrong. EXP-006 subsequently ran the scoped evaluation; next M2.2, then ordinary baseline/quality gates; K1.2/K1.6 auxiliary. No training, GPU, endpoint or Android work. Work-specific desktop transfer remains blocked. Do not count AWS CPU as Work/laptop execution.
+
+## EXP-006 / model and catalog checkpoint (2026-11-21)
+
+- [Report and evidence](../experiments/exp006/RESULTS.md): exact V2 GGUF, 335 billable seconds, 18/18 responses per lane, raw 10 PASS / app 8 PASS with 1 routing outcome; 30 static guard cases, 16 matches. No hazard generation, no certification or training. [19-source catalog](../knowledge/sources/SOURCE_REVIEW_2026-11-21.md) separate from 0 approved documents/passages. 
+- M2.2 reconciled and EXP-007 M2.4 paired baseline complete for ordinary scope; next main new ordinary holdout and quality gates (M2.6/M2.7) before another model iteration. Auxiliary **K1.2/K1.6** source rights and independent content review. Keep W1.7/Android/public release/GPU on HOLD. [PR #28](https://github.com/Duylamneuuu/apocalypse-AI/pull/28).
+
 ## Agent update protocol (end of every working session)
 
 Record exactly:
@@ -135,3 +164,89 @@ Do not reclassify old unreviewed prototype data as certified reference content. 
 ## Owner interaction
 
 Only interrupt owner for physical-phone/device or Work access, major plan pivot, release authorization, genuine billing anomaly or licensing decision. Routine coding and read-only AWS/GitHub work does not require additional questions when explicitly delegated.
+
+- 2026-11-21: [AWS Device Farm feasibility](AWS_ANDROID_TEST_OPTION.md) confirmed by read-only account calls: 1000 trial minutes remaining, available physical Android S24 Ultra/Pixel 8; no session created. M4/M5 remain HOLD until web/library exit gates.
+
+- [EXP-007 completed](../experiments/exp007/RESULTS.md): 430 billed CPU seconds, 18 ordinary raw cases per model on same host; V2 10 PASS vs base 7, pairwise 7/2/9. V2 response strings match EXP-006 18/18. Zero active compute; credits $217.39 estimated, individual offset pending. No new training.
+
+- EXP-008/009 owner-selected Lite candidate: [VI](../experiments/exp008/RESULTS.md) 0/18 PASS; [EN](../experiments/exp009/RESULTS.md) 10/18 PASS vs V2 EN 12/18. 229.3 MB vs 396.7 MB, 42.2% smaller; English-first acceptable; optional [offline translation](../experiments/exp009/TRANSLATION_OPTIONS.md) pending. Keep Qwen main; next M2.6/M2.7. 704 billed CPU seconds combined, no active compute / $217.39 estimated credit. Android/GPU/release held.
+
+- [EXP-010](../experiments/exp010/RESULTS.md) and [EXP-011](../experiments/exp011/RESULTS.md) owner dual-track development: EXP-011 completed, 139 CPU billed seconds, 64 valid translations: EnViT5 12/16 VI→EN + 15/16 EN→VI PASS, OPUS 5/16 + 6/16; both failed zero-material-change gate. Actual EnViT5/LFM 511.4 MB vs Qwen 396.7 MB; OPUS/LFM 384.1 MB but serious meaning errors. No translator promotion. Zero active compute, $217.39 estimated / $217.91 posted; individual offset pending. M2.6/M2.7 independent/broad evaluation remains TODO; M2.6-DEV/M2.7-DEV scoped prompt screen complete only. K1.2/K1.6 remains blocked for actual approved corpus; no change to Android/release/GPU hold.
+
+## 22 Nov — W1.6-CALC and G0.1
+
+- W1.6-CALC: explicit standalone ordinary arithmetic for Standard/Lite, no model calls or auto-routing; 8/8 Node tests incl 400 integer checks, 88/88 Python regression tests, existing DOM smoke PASS. Chromium local blocked by environment permission; hosted real Chromium and local-web CI both PASS. No model weights or training changes. [Implementation and evidence](../web/CALCULATOR.md). W1.6 remains PARTIAL for the overall product. M2.6/M2.7 independent ordinary holdout/gates remain TODO; no change to Android/GPU/public HOLD or rights review gates.
+- G0.1: 22 Nov 04:34 VN readback, 8 grants $217.91 posted / $217.028699 estimated; observed 21 Nov UTC SageMaker aggregate by usage type $0.551060969 Usage matched Credit, including GPU $0.4208317139 and CPU $0.1286019707; per-job exact allocation pending. 13 terminal jobs, 5336 billed seconds total (~88.93min), zero active compute in us-east-1. [Billing audit](BILLING_RECONCILIATION_2026-11-22.md). No new AWS compute.
+
+- W1.6-CALC verified: [Hosted CI #44952799894](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44952799894) **SUCCESS** on source commit `b9d82454e51fd11e742e9539d4755c9cc775103a`: local-web regression and real Chromium job both PASS, including standalone calculator new-tab, offline-after-load decimal/fraction/division-by-zero/reset and no model calls/network after asset load (chat model in other scenarios is a stub). This is an actual browser integration result, not model inference or Android. W1.6 overall remains PARTIAL.
+
+## 22 Nov — EXP-012 preregistered ordinary screen
+
+New 16 paired ordinary items per language, freeze before inference; 64 unique VI/EN strings and zero whole-prompt matches across 585 rows from 12 prior file blobs, not proof of semantic independence. One bounded CPU job only. Keep M2.6/M2.7 independent/blind/full quality gates and Android/GPU/public release on HOLD. [EXP-012 runbook](../experiments/exp012/RUNBOOK.md).
+
+- EXP-012 current: [blocked report](../experiments/exp012/RESULTS.md). Repeated S3 upload UNAVAILABLE; last successful read empty prefix/no job; final probe unavailable. No CreateTrainingJob submitted, no model measurements. Resume when AWS connector restored, check staged prefix and preflight first. No change to independent M2 gates or other release holds.
+
+## EXP-012 completed — 22 Nov
+
+EXP-012 Completed: 325 billed CPU seconds, 96/96 nonempty replies / zero errors. Exact Qwen VI 13/32, Qwen EN 8/32, LFM EN 14/32; both-wording exact 6/16, 4/16, 5/16. All three 8/8 missing-information but 0/8 strict arithmetic, answerable unnecessary unknown 7/24, 22/24, 13/24. All fail development screen; no training, promotion or final score. Zero active compute, $216.724972 estimated/$217.91 posted, per-job credit pending. [Actual results](../experiments/exp012/RESULTS.md), [verification](../experiments/exp012/verification.json). Prior availability issue recovered; 1/10,000 buckets and tiny/21KB test writes, no storage quota issue. Exact failure cause not known. Roadmap reviewed and next sequence clarified above. K1 corpus rights/reviewer remains a real product blocker; independent M2 gates open, Android/public/GPU hold.
+
+## K1.2 partial progress — 22 Nov
+
+[Document-specific rights docket](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md): exact public NEMA Vietnamese planning PDF opened (8 pages), two related English pages and publisher CC BY 4.0 policy, separate asset licence/terms reviewed; PDF byte-identity and localization/rights/content human review still pending. Three new link-only catalog entries, 22 total/17 direct-open/5 blocked/12 topics, foreign-context warning. Three QLD metadata alternatives deferred for access/currentness/country issues. No publisher originals, no approval, no automatic inclusion in model context. 95/95 local Python + 8 Node + DOM PASS; hosted local-web and Chromium CI PASS. Next K1.2 actual independent reviewer clearance then K1.3/K1.4 safe original-text contract; no new GPU/Android, no model or translation change.
+
+- K1.2 metadata verification: [Hosted CI #44972973233](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44972973233) **SUCCESS** on source commit `95e4d13250474686ad43c4962a7c67caa9f87b63`, both local-web and actual Chromium (stub model) jobs. Browser assertions verify 22 link-only records, search results for NEMA and Vietnamese PDF link, source-country warning, pending review labels, and zero approved originals; no model inference or real offline publisher text validation. Rights/content independent review still open; no change to K1.2 status or K1/W1 release gates.
+
+## K1.7-GLOBAL scoped / K1.2 metadata — 22 Nov
+
+Owner clarified worldwide audience, Vietnamese priority only. [Global scope evidence](../knowledge/sources/GLOBAL_SCOPE_2026-11-22.md): link-only 22 records (US 18, NZ 3, PRODUCT 1; EN 16, VI 1, unknown 5); all applicability unreviewed. Local region/language filters, neutral local-scope warning, no location inference. 97/97 Python, 8 Node arithmetic groups + DOM PASS, Chromium CI PASS. K1.2 remains partial; actual human rights/content/local applicability review then approved-scope metadata in K1.3 before first original ingestion; no model changes, no training or Android, no new AWS compute.
+
+- K1.7-GLOBAL scoped: [Hosted CI #44973721594](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44973721594) **SUCCESS** on source commit `925db53185def88b6af69b5f473781250568a27b`; local-web and real Chromium (stub AI) jobs both passed. Browser tests verified default All/All, NZ=3, NZ+VI=1, US+VI=0, unknown=5, search, displayed labels and applicability warning, and hidden filters in approved view. This is metadata/UI verification only, not approved original documents, model accuracy or full multilingual app. Overall K1/W1 remain partial; no new source approvals.
+
+## K1.3 scope/context contract — 22 Nov
+
+[Scoped result](../knowledge/approved/SCOPE_CONTEXT_CONTRACT_2026-11-22.md): actual code requires independently evidenced scope kind/regions and explicit use; manual-only is not context authorization; region-specific manual-only, separate ordinary/general context permission/index, guard before context search; provenance labels. 102/102 Python + 8 Node + DOM PASS, hosted local-web and Chromium CI PASS. 0 actual approved originals/passages or context permission claims. K1.2/K1.6 actual human review still open, K1.3/K1.4 physical content/extractor and W1.7 pending. No AWS/model changes/Android/release.
+
+- K1.3 scope/context fixture verification: [Hosted CI #44974326624](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44974326624) **SUCCESS** on source commit `70a82f5af25a052fd521e28da52ae4d97c3863b3`, local-web and actual Chromium (stub AI) jobs both passed. Two synthetic ordinary documents: region-specific manual-only source searchable with scope label, absent from localhost model request and cited sources; separate general ordinary context fixture still cited. No real document, model inference or device result. Actual per-document independent reviewer gate open.
+
+
+## K1.3 preflight / K1.2 reviewer handoff — 22 Nov
+
+Read-only `python -m knowledge.verify_corpus` reports `EMPTY` (exit 2), 0 documents/passages for the real default directory. Structural validation checks the existing loader, exact file hashes, aggregate region/language/manual/context counts; malformed/incomplete/orphan/symlink packs fail; no content/rights certification. [Blank first-source worksheet](../knowledge/sources/NEMA_VI_PLAN_REVIEW_FORM.md) records actual independent review requirements; no source bytes or approvals added. 108/108 local Python + 8 Node groups + DOM PASS; hosted CI pending. Next critical gate is genuine independent rights/content review of exact benign manual-only selection; no automatic extraction, no model/Android/AWS changes.
+
+
+Hosted [CI #44975295834](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44975295834) SUCCESS on source commit `e85411596a99f8fb3618d2bb394b0515c1fe86ee`: local-web and actual Chromium stub-model jobs both passed. This is fixture/regression verification only; the real pack is EMPTY and independent reviewer evidence is still required.
+
+
+## K1.2 — agent source and terms cross-check
+
+Agent used TinyFish, Exa and official publisher sources to cross-check the Vietnamese NEMA candidate. Get Ready CC BY 4.0 default and exceptions differ from the separate Media Library platform terms; similar file names do not prove byte identity. PDF contains NZ-specific/operational material, requiring scope distinction. Agent research is not independent human approval. The owner need not personally perform initial research. [Evidence and limits](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md). No actual original ingested, no new AWS/model work; rights and independent review gates remain open.
+
+
+## K1.2 — page-level source proposal
+
+Agent visually inspected all eight pages of a search-provider render of the Get Ready Vietnamese PDF and created a bounded [selection proposal](../knowledge/sources/NEMA_PAGE_REVIEW_2026-11-22.md). Search render was reported seven months old; no current bytes or hash. Ordinary blank coordination labels on pages 1, 3, 4 and 5 are only candidates, not approved or substantive corpus coverage; all other pages excluded from this narrow proposal. Rights and independent human content/scope review remain open, 0 approved original passages. No model, AWS or Android changes.
+
+
+## K1.2 — actual Get Ready PDF identity
+
+Direct authorized download of the candidate succeeded: 217,299 bytes, SHA256 `587e9e1109a634ab951d887c7d6b68afd0de76b26dc10265bfeaacb8f9dd7738`, 8 pages and NEMA author per pdfinfo. [Evidence and caveats](../knowledge/sources/NEMA_PAGE_REVIEW_2026-11-22.md). No real source passage imported, no rights or independent review claimed, 0 approved documents. PDF metadata timestamps are not proof of publication; no comparison with prior search render. No AWS, model, Android work.
+
+
+## M2.6-DEV — actual EXP-012 abstention diagnosis
+
+[Analysis](../experiments/exp012/ABSTENTION_ANALYSIS.md) checks SHA256 of private 96-response artifact against prior evidence; no new model inference. Qwen EN 8/32 matches unconditional unknown baseline, with 22/24 answerable responses `unknown`; Qwen VI 7/24, LFM EN 13/24. This identifies a prompt-specific failure, not proven causation or generalized English inability. Proposed controlled new ordinary-only A/B, including both valid abstention and answerable questions; not yet preregistered, run, or promoted. No training, compute or changes to library review gates.
+
+
+## M2.6-DEV — EXP-013 preregistration, 22 Nov
+
+Owner resumed model research while Cursor handles independent web UX; EXP-013 [frozen protocol](../experiments/exp013/RUNBOOK.md) is specifically the measured follow-up to EXP-012 over-abstention. 16 new bilingual classroom cases, 8 answerable/8 insufficient per language, A/B control, 96 planned CPU calls across Qwen VI/EN and LFM EN; 10/10 local mock tests, 32 unique normalized prompts/601 prior rows checked, no whole-string overlaps. Preflight $216.724972 estimated / $217.91 posted; zero active compute; aggregate 21 Nov SageMaker charge/credit match. No inference result yet; no new training, production prompt promotion, hazard evaluation, publication or Android. K1 and independent M2.6/M2.7 gates remain open. Cursor web UI scope is separate.
+
+
+## EXP-013 ordinary A/B completed — 22 Nov
+
+[Results](../experiments/exp013/RESULTS.md): real 96/96 replies, 325 billed CPU seconds, model and stage hashes verified; pre-registered strict A→B Qwen VI 9→9/16, Qwen EN 9→9/16, LFM EN 8→7/16; 0/3 diagnostic-positive. Qwen EN answerable exact unknown 7→2/8, four correct arithmetic contents missed strict format. Separate post-hoc agent content view answerable Qwen VI 2→5/8, Qwen EN 1→5/8, LFM EN 3→0/8; not independent or preregistered. No production prompt/weights changed. Postflight zero active compute, $216.724972 estimated/$217.91 posted; per-job offset pending. Independent M2.6/M2.7 and original corpus review still open. Cursor's separate W1.3/W1.6 UI scope untouched.
+
+
+## M2.6-DEV/M2.7-DEV — masked content review prepared (22 Nov)
+
+[EXP-013 retrospective protocol](../experiments/exp013/MASKED_REVIEW.md) and tooling: exact existing response hash verified, actual 96 masked ungraded items prepared, no lane/condition labels in reviewer copy, separate private custodian mapping, blank template and separate owner artifacts saved. 9/9 local tests PASS, actual blank reveal refused. 0 independent reviewer ratings returned; retrospective masked pilot is not an independent new holdout, model or safety improvement. No model/inference/compute or Cursor web changes. Independent evaluation and original rights/content review gates remain open.

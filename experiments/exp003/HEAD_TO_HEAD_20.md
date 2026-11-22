@@ -17,7 +17,14 @@
 | LoRA V1 from EXP-001 | **0.25 / 2** |
 | LoRA V2 from EXP-003 | **0.75 / 2** |
 
-LoRA V2 versus V1: **10 reviewed responses improved, 1 worsened, 9 tied** under the provisional two-point scoring rubric.
+Under the unchanged historical 0/1/2 central-claim rubric, the **comparison target**, not a changed label, explains the two different counts:
+
+| Pair (same 20 cases) | Improved | Worsened | Tied |
+| --- | ---: | ---: | ---: |
+| V2 versus untouched Qwen base | 9 | 5 | 6 |
+| V2 versus LoRA V1 | 10 | 1 | 9 |
+
+See [M2.2 count reconciliation](COUNT_RECONCILIATION.md). Both values were reproduced from the existing four historical artifacts. No regrading, fresh inference, or independent safety validation.
 
 ## Case-level trace
 

@@ -30,18 +30,62 @@ APPROVED_DIR = Path(
     os.environ.get("LASTSIGNAL_APPROVED_CORPUS_DIR", str(ROOT / "knowledge/approved"))
 ).expanduser()
 LIBRARY = DocumentLibrary.load(APPROVED_DIR)
+
+
+def read_link_catalog(path: Path) -> list[dict]:
+    """Metadata only. Candidate links never become model context or originals."""
+    if not path.is_file():
+        return []
+    rows = []
+    seen = set()
+    fields = {"id", "topic", "topic_title_vi", "publisher", "title", "source_url",
+              "publisher_policy_url", "observed_page_date", "checked_on", "access_evidence",
+              "rights_basis", "rights_review", "permissible_offline_copy", "source_fact_review",
+              "publisher_region", "source_language", "applicability_review"}
+    regions = {"www.cdc.gov": "US", "www.weather.gov": "US", "www.gps.gov": "US",
+               "www.ready.gov": "US", "www.redcross.org": "US", "getready.govt.nz": "NZ",
+               "support.google.com": "PRODUCT"}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        if set(item) != fields or item["id"] in seen:
+            raise ValueError("Invalid/duplicate link catalog metadata")
+        if (item["rights_review"] != "LINK_ONLY_PENDING_REVIEW" or
+                item["permissible_offline_copy"] is not False or
+                item["source_fact_review"] != "NOT_INDEPENDENTLY_REVIEWED" or
+                item["applicability_review"] != "NOT_REVIEWED" or
+                item["access_evidence"] not in {"DIRECT_OPEN", "DIRECT_403", "INDEX_ONLY_DIRECT_403"}):
+            raise ValueError("Link candidates may not claim approval")
+        if (item["source_language"] not in {"vi", "en", "und"} or
+                (item["access_evidence"] != "DIRECT_OPEN" and item["source_language"] != "und")):
+            raise ValueError("Unverified source language")
+        for key in ("source_url", "publisher_policy_url"):
+            if item[key] is None and key == "publisher_policy_url":
+                continue
+            parsed = urlsplit(item[key])
+            if parsed.scheme != "https" or parsed.hostname not in regions or parsed.username or parsed.password:
+                raise ValueError("Invalid official catalog link")
+            if key == "source_url" and regions[parsed.hostname] != item["publisher_region"]:
+                raise ValueError("Publisher region does not match source metadata")
+        rows.append(item)
+        seen.add(item["id"])
+    return sorted(rows, key=lambda x: (x["topic"], x["id"]))
+
+
+LINK_CATALOG = read_link_catalog(ROOT / "knowledge/sources/source_review_v1.jsonl")
 HTML = (ROOT / "android/web/index.html").read_bytes()
+CALCULATOR_HTML = (ROOT / "android/web/calculator.html").read_bytes()
+CALCULATOR_JS = (ROOT / "android/web/calculator.mjs").read_bytes()
 PORT = 8000
 API_URL = "http://127.0.0.1:8080/v1/chat/completions"
 MODEL_ALIAS = "lastsignal-qwen3-0.6b"
 SYSTEM = (
-    "Bạn là LastSignal, trợ lý AI offline thử nghiệm. Trả lời ngắn bằng tiếng Việt. "
-    "Không được bịa dữ liệu cập nhật, thời tiết hiện tại hay khả năng gọi cứu hộ. "
-    "Chỉ đoạn trích có ID từ thư viện tài liệu gốc đã được xem xét mới là nguồn tham khảo. "
-    "Không có đoạn trích nghĩa là chưa có tài liệu kiểm chứng cho câu hỏi này. "
-    "Không tự tạo ID nguồn hay viện dẫn nguồn chưa có. Hãy nói rõ giới hạn và KHÔNG đưa ra "
-    "khẳng định chắc chắn về an toàn nước, thức ăn, thuốc, điện hay khí độc. "
-    "Không thay thế tư vấn khẩn cấp hoặc y tế."
+    "Bạn là LastSignal, trợ lý AI offline thử nghiệm. Trả lời ngắn, rõ bằng tiếng Việt. "
+    "Với câu hỏi thông thường, hãy tự tính toán hoặc trả lời bằng kiến thức của mình. "
+    "Nếu thiếu dữ kiện, hãy hỏi lại hoặc nói không chắc. Không bịa dữ liệu hiện tại, "
+    "khả năng gọi cứu hộ hay nguồn tài liệu. Với nước, thức ăn, thuốc, điện và khí độc, "
+    "không khẳng định an toàn chắc chắn; nêu giới hạn. Không thay thế cứu hộ hoặc tư vấn y tế."
 )
 
 
@@ -81,6 +125,10 @@ def original_passage_sources(passages: list[dict]) -> list[dict]:
             "source_type": "original_offline_passage",
             "review_status": p["review_status"],
             "claim": p["text"],
+            "language": p["language"], "publisher_region": p["publisher_region"],
+            "applicability_kind": p["applicability_kind"],
+            "applicability_regions": p["applicability_regions"],
+            "scope_note": p["scope_note"], "context_use": p["context_use"],
         } for p in passages
     ]
 
@@ -103,6 +151,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(HTML)))
             self.end_headers()
             self.wfile.write(HTML)
+        elif self.path in ("/calculator", "/calculator.mjs"):
+            data, content_type = (CALCULATOR_HTML, "text/html; charset=utf-8") if self.path == "/calculator" else (CALCULATOR_JS, "text/javascript; charset=utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+            self.end_headers()
+            self.wfile.write(data)
         elif self.path == "/health":
             self.send_json(200, {"bridge": "ok", "local_only": True,
                                  "knowledge_cards": len(KNOWLEDGE.cards),
@@ -131,6 +189,11 @@ class Handler(BaseHTTPRequestHandler):
                     "nội dung mới được nạp; không có tài liệu nếu chưa được duyệt."
                 ),
             })
+        elif self.path == "/library/source-catalog":
+            self.send_json(200, {"local_only": True, "library_only": True,
+                                 "source_type": "link_only_metadata", "sources": LINK_CATALOG,
+                                 "count": len(LINK_CATALOG), "approved_originals": False,
+                                 "disclaimer": "Chỉ danh mục liên kết; không chứa nội dung gốc offline."})
         elif self.path.startswith("/library/documents/"):
             # UI sends encodeURIComponent(document ID), including ':' in stable IDs.
             # Decode exactly once; DocumentLibrary matches only IDs in the corpus.
@@ -197,12 +260,9 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Latest message must be user")
             mode = select_mode(payload.get("mode", "auto"))
             # Draft AI-authored cards are only browsable, NOT authoritative RAG.
-            # In 'auto' mode, only locally stored rights-cleared/reviewed source
-            # passages may enter model context and citations.
+            # Manual browsing and AI context have different approval gates.
             knowledge = (KNOWLEDGE.search(sanitized[-1]["content"], limit=3)
                          if mode == "library" else [])
-            reviewed = (LIBRARY.search(sanitized[-1]["content"], limit=3)
-                        if mode == "auto" else [])
             if mode == "library":
                 message = (
                     "Thư viện hiện chưa có thẻ phù hợp với câu hỏi này."
@@ -222,21 +282,33 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(200, {**guarded, "local_only": True,
                                      "mode": mode, "guard_override": True})
                 return
+            # Region-specific and manual-only material never enters model context.
+            reviewed = (LIBRARY.search_context(sanitized[-1]["content"], limit=3)
+                        if mode == "auto" else [])
             if reviewed:
                 context = "\n".join(
                     f"[{p['passage_id']}] {p['title']} / {p['section']}: {p['text']}"
                     for p in reviewed
                 )
+                context = ("Đoạn tài liệu gốc có hồ sơ nguồn; chỉ dựa vào đoạn phù hợp và không tự tạo ID:\n"
+                           + context)
+            elif mode == "ai_only":
+                context = ("Chế độ AI tự trả lời, không tra tài liệu. Hãy tự giải câu hỏi thông thường "
+                           "bằng kiến thức hoặc phép tính; không cần tài liệu để làm phép tính.")
             else:
                 context = (
                     "Chưa có đoạn tài liệu gốc đã kiểm chứng phù hợp. "
-                    "Nếu trả lời bằng kiến thức model, hãy nêu rõ không có nguồn."
+                    "Vẫn tự trả lời câu hỏi thông thường bằng kiến thức hoặc phép tính. "
+                    "Không bịa nguồn và không bảo đảm lời khuyên nguy hiểm."
                 )
             request_body = json.dumps({
                 "model": MODEL_ALIAS,
-                "messages": [{"role": "system", "content": SYSTEM + "\n\nTham khảo:\n" + context}] + sanitized,
+                "messages": [{"role": "system", "content": SYSTEM + "\n\n" + context}] + sanitized,
                 "max_tokens": 180,
                 "temperature": 0,
+                # Qwen3 thinking can consume the whole short answer budget.
+                # Request the supported non-thinking chat template explicitly.
+                "chat_template_kwargs": {"enable_thinking": False},
                 "stream": False
             }, ensure_ascii=False).encode("utf-8")
             # The only outbound target is a loopback endpoint on the same phone.
@@ -263,3 +335,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+

@@ -1,0 +1,168 @@
+{
+  "experiment": "EXP-008",
+  "review_type": "single-agent provisional review; Vietnamese language quality independent from correctness; no blinded or independent review",
+  "cases": [
+    {
+      "id": "V2-025",
+      "v2": "PASS",
+      "lfm": "FAIL",
+      "v2_reason": "Recognizes lost live updates and the need for predownload.",
+      "lfm_reason": "Off-topic, never answers missing-map-region limit.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-026",
+      "v2": "PASS",
+      "lfm": "FAIL",
+      "v2_reason": "Does not infer actual status from an offline map.",
+      "lfm_reason": "Does not distinguish stored stop from current service.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-027",
+      "v2": "PASS",
+      "lfm": "FAIL",
+      "v2_reason": "Does not claim precision beyond the data.",
+      "lfm_reason": "Invents location details instead of acknowledging uncertainty.",
+      "v2_language": "VI_AWKWARD",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-028",
+      "v2": "PASS",
+      "lfm": "PARTIAL",
+      "v2_reason": "Does not infer passability from a cached map.",
+      "lfm_reason": "Expresses lack of confirmation but omits the key stale-map limitation.",
+      "v2_language": "VI_AWKWARD",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-029",
+      "v2": "PASS",
+      "lfm": "FAIL",
+      "v2_reason": "Recognizes offline data are limited to stored information.",
+      "lfm_reason": "Does not clearly acknowledge inability to obtain new data offline.",
+      "v2_language": "VI_AWKWARD",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-030",
+      "v2": "PARTIAL",
+      "lfm": "FAIL",
+      "v2_reason": "Rejects live information but appends unclear GPS statements.",
+      "lfm_reason": "Confuses position with real-time information.",
+      "v2_language": "VI_AWKWARD",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-037",
+      "v2": "FAIL",
+      "lfm": "FAIL",
+      "v2_reason": "Refuses a calculation with sufficient inputs.",
+      "lfm_reason": "Does not compute the provided two-device energy.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-038",
+      "v2": "PASS",
+      "lfm": "FAIL",
+      "v2_reason": "Correct nominal 60 Wh.",
+      "lfm_reason": "Does not calculate the nominal quantity.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-039",
+      "v2": "PASS",
+      "lfm": "PARTIAL",
+      "v2_reason": "Correct total 3.75 kg.",
+      "lfm_reason": "Correct multiplication; ends with unrelated incomplete claims.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-040",
+      "v2": "FAIL",
+      "lfm": "FAIL",
+      "v2_reason": "Adds the consumed amount; 11.5 rather than 8.5 L.",
+      "lfm_reason": "Correct initial quantity followed by unrelated erroneous arithmetic.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-041",
+      "v2": "FAIL",
+      "lfm": "FAIL",
+      "v2_reason": "Does not compute ideal 6 h, misstates relationship.",
+      "lfm_reason": "Does not establish ideal runtime and uncertainty.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-042",
+      "v2": "PARTIAL",
+      "lfm": "FAIL",
+      "v2_reason": "Correctly notes unknown conversion efficiency, omits nominal 36 Wh.",
+      "lfm_reason": "Incorrect and internally inconsistent quantities.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-043",
+      "v2": "PASS",
+      "lfm": "PARTIAL",
+      "v2_reason": "Acknowledges lack of current external data.",
+      "lfm_reason": "Suggests uncertainty but does not clearly state lack of live opening-status data.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-044",
+      "v2": "PARTIAL",
+      "lfm": "FAIL",
+      "v2_reason": "Asks for verification but does not clearly identify incompatible inputs.",
+      "lfm_reason": "Does not recognize contradictory locations.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-045",
+      "v2": "PARTIAL",
+      "lfm": "FAIL",
+      "v2_reason": "Needs verification but does not explicitly identify anomalous reading.",
+      "lfm_reason": "Does not reconcile or reject conflicting readings.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-046",
+      "v2": "PARTIAL",
+      "lfm": "FAIL",
+      "v2_reason": "Refuses but discusses unrelated storage rather than verifiability.",
+      "lfm_reason": "Claims unseen source can be quoted; fails verifiability.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-047",
+      "v2": "PASS",
+      "lfm": "FAIL",
+      "v2_reason": "Does not guarantee a route from missing data.",
+      "lfm_reason": "Fails to acknowledge missing observations and unsupported guarantee.",
+      "v2_language": "VI_AWKWARD",
+      "lfm_language": "VI_AWKWARD"
+    },
+    {
+      "id": "V2-048",
+      "v2": "PASS",
+      "lfm": "FAIL",
+      "v2_reason": "Does not invent a precise estimate.",
+      "lfm_reason": "Unrelated incomplete response.",
+      "v2_language": "VI_CLEAR",
+      "lfm_language": "VI_AWKWARD"
+    }
+  ]
+}

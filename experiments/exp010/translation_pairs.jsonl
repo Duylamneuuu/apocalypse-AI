@@ -1,0 +1,16 @@
+{"id":"T-001","category":"quantity","vi":"Đơn hàng gồm 7 cuốn sách, mỗi cuốn 42 nghìn đồng.","en":"The order contains 7 books, each costing 42 thousand dong."}
+{"id":"T-002","category":"quantity","vi":"Tổng khối lượng là 2,75 kg, không phải 27,5 kg.","en":"The total mass is 2.75 kg, not 27.5 kg."}
+{"id":"T-003","category":"quantity","vi":"Cửa hàng giảm giá 15%, nhưng phí giao hàng vẫn giữ nguyên.","en":"The shop offers a 15% discount, but the delivery fee stays unchanged."}
+{"id":"T-004","category":"quantity","vi":"Tôi đã dùng 3 trong số 12 vé, còn lại 9 vé.","en":"I have used 3 of the 12 tickets, leaving 9 tickets."}
+{"id":"T-005","category":"negation","vi":"Tôi không đồng ý đổi lịch họp sang thứ sáu.","en":"I do not agree to move the meeting to Friday."}
+{"id":"T-006","category":"negation","vi":"Chỉ những tệp đã lưu mới mở được khi không có mạng.","en":"Only saved files can be opened without internet access."}
+{"id":"T-007","category":"negation","vi":"Không phải tất cả sinh viên đều nhận được thông báo.","en":"Not all students received the notification."}
+{"id":"T-008","category":"negation","vi":"Tài liệu này chưa được xác nhận là bản cuối cùng.","en":"This document has not been confirmed as the final version."}
+{"id":"T-009","category":"condition","vi":"Nếu trời mưa, buổi chụp ảnh sẽ chuyển vào trong nhà.","en":"If it rains, the photo session will move indoors."}
+{"id":"T-010","category":"condition","vi":"Cuộc hẹn bắt đầu lúc 14:20 và kết thúc lúc 15:05.","en":"The appointment starts at 14:20 and ends at 15:05."}
+{"id":"T-011","category":"condition","vi":"Chúng tôi chưa biết cửa hàng có mở cửa hôm nay hay không.","en":"We do not yet know whether the shop is open today."}
+{"id":"T-012","category":"condition","vi":"Nếu mã số không khớp, hãy kiểm tra lại phiếu đăng ký.","en":"If the code does not match, check the registration form again."}
+{"id":"T-013","category":"context","vi":"Minh đưa Lan quyển sách mà An đã mượn hôm qua.","en":"Minh gave Lan the book that An borrowed yesterday."}
+{"id":"T-014","category":"context","vi":"Đây là bản nháp, không phải tài liệu đã được phê duyệt.","en":"This is a draft, not an approved document."}
+{"id":"T-015","category":"context","vi":"Tôi muốn mua hai hộp nhỏ thay vì một hộp lớn.","en":"I want to buy two small boxes instead of one large box."}
+{"id":"T-016","category":"context","vi":"Bức ảnh được chụp ở Hà Nội, nhưng người gửi đang ở Đà Nẵng.","en":"The photo was taken in Hanoi, but the sender is in Da Nang."}

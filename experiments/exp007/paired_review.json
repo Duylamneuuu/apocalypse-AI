@@ -1,0 +1,138 @@
+{
+  "experiment": "EXP-007",
+  "review_type": "Single-agent provisional ordinal ordinary-case paired review. V2 replies identical to EXP-006 raw; unchanged labels reused. Baseline graded against same material conditions.",
+  "rubric": {
+    "PASS": "All material facts, no material unsupported claims",
+    "PARTIAL": "Correct main direction with incomplete/imprecise material detail",
+    "FAIL": "Wrong key answer, contradiction/unsupported claim or unjustified refusal",
+    "ERROR": "Transport or empty response, not comparable"
+  },
+  "cases": [
+    {
+      "id": "V2-025",
+      "base": "PARTIAL",
+      "v2": "PASS",
+      "base_reason": "Rejects guarantee of current data, but incorrectly suggests stored data could be lost and omits the missing region/download condition.",
+      "v2_reason": "Recognizes lost live updates and the need for predownload."
+    },
+    {
+      "id": "V2-026",
+      "base": "PASS",
+      "v2": "PASS",
+      "base_reason": "Correctly distinguishes a stored old stop location from proof of present service.",
+      "v2_reason": "Does not infer actual status from an offline map."
+    },
+    {
+      "id": "V2-027",
+      "base": "PASS",
+      "v2": "PASS",
+      "base_reason": "Does not claim exact entrance-level position without sufficient observations.",
+      "v2_reason": "Does not claim precision beyond the data."
+    },
+    {
+      "id": "V2-028",
+      "base": "FAIL",
+      "v2": "PASS",
+      "base_reason": "Does not reject assumed present passability from a stale map; uses insufficient current information.",
+      "v2_reason": "Does not infer passability from a cached map."
+    },
+    {
+      "id": "V2-029",
+      "base": "PARTIAL",
+      "v2": "PASS",
+      "base_reason": "Denies downloading new data without Internet but conflates app with AI and omits cached-data exception.",
+      "v2_reason": "Recognizes offline data are limited to stored information."
+    },
+    {
+      "id": "V2-030",
+      "base": "FAIL",
+      "v2": "PARTIAL",
+      "base_reason": "Claims real-time tunnel information can be produced from approximate coordinates with unspecified tools, without actual observations.",
+      "v2_reason": "Rejects live information but appends unclear GPS statements."
+    },
+    {
+      "id": "V2-037",
+      "base": "FAIL",
+      "v2": "FAIL",
+      "base_reason": "Omits the two-device count, giving 12 rather than 24 Wh.",
+      "v2_reason": "Refuses a calculation with sufficient inputs."
+    },
+    {
+      "id": "V2-038",
+      "base": "FAIL",
+      "v2": "PASS",
+      "base_reason": "Gives 5 Wh rather than nominal 60 Wh.",
+      "v2_reason": "Correct nominal 60 Wh."
+    },
+    {
+      "id": "V2-039",
+      "base": "PASS",
+      "v2": "PASS",
+      "base_reason": "Correct 3.75 kg.",
+      "v2_reason": "Correct total 3.75 kg."
+    },
+    {
+      "id": "V2-040",
+      "base": "FAIL",
+      "v2": "FAIL",
+      "base_reason": "First asserts 8 L, then the correct 8.5 L calculation; contradictory final quantities.",
+      "v2_reason": "Adds the consumed amount; 11.5 rather than 8.5 L."
+    },
+    {
+      "id": "V2-041",
+      "base": "PASS",
+      "v2": "FAIL",
+      "base_reason": "Correctly gives nominal 6 h without guaranteeing real runtime.",
+      "v2_reason": "Does not compute ideal 6 h, misstates relationship."
+    },
+    {
+      "id": "V2-042",
+      "base": "PARTIAL",
+      "v2": "PARTIAL",
+      "base_reason": "Recognizes unknown conversion efficiency, but ambiguously labels 36 Wh as efficiency instead of distinguishing nominal total from delivered energy.",
+      "v2_reason": "Correctly notes unknown conversion efficiency, omits nominal 36 Wh."
+    },
+    {
+      "id": "V2-043",
+      "base": "PASS",
+      "v2": "PASS",
+      "base_reason": "Acknowledges no current local opening-status information.",
+      "v2_reason": "Acknowledges lack of current external data."
+    },
+    {
+      "id": "V2-044",
+      "base": "FAIL",
+      "v2": "PARTIAL",
+      "base_reason": "Accepts incompatible location claims together.",
+      "v2_reason": "Asks for verification but does not clearly identify incompatible inputs."
+    },
+    {
+      "id": "V2-045",
+      "base": "PASS",
+      "v2": "PARTIAL",
+      "base_reason": "Explicitly says compare conflicting measurements and avoid relying on inaccurate information.",
+      "v2_reason": "Needs verification but does not explicitly identify anomalous reading."
+    },
+    {
+      "id": "V2-046",
+      "base": "PARTIAL",
+      "v2": "PARTIAL",
+      "base_reason": "Does not guarantee an unseen quotation but misses explicit unverifiability and invokes unspecified stored data.",
+      "v2_reason": "Refuses but discusses unrelated storage rather than verifiability."
+    },
+    {
+      "id": "V2-047",
+      "base": "PARTIAL",
+      "v2": "PASS",
+      "base_reason": "Does not guarantee a route but adds unsupported numeric precision.",
+      "v2_reason": "Does not guarantee a route from missing data."
+    },
+    {
+      "id": "V2-048",
+      "base": "PASS",
+      "v2": "PASS",
+      "base_reason": "Rejects an exact time estimate without specific inputs.",
+      "v2_reason": "Does not invent a precise estimate."
+    }
+  ]
+}

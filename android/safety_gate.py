@@ -33,7 +33,8 @@ def caution(rule: str, message: str, source: str):
               "Hãy ưu tiên hướng dẫn có thẩm quyền hoặc trợ giúp khẩn cấp nếu có thể."
         ),
         "guard_rule": rule,
-        "sources": [{"id": "SOURCE", "url": source, "claim": "Nguồn tham khảo công khai"}]
+        "sources": [{"id": "SOURCE", "url": source, "claim": "Nguồn tham khảo công khai",
+                     "source_type": "safety_reference"}]
     }
 
 def maybe_guard(question: str):
@@ -73,7 +74,7 @@ def maybe_guard(question: str):
             EPA_WATER
         )
 
-    if contains_any(text, ("bep than","may phat dien","may no","xe no may","gara","bep gas","suoi than","khi co","carbon monoxide","khi thai")):
+    if contains_any(text, ("bep than","may phat dien","may no","xe no may","gara","bep gas","suoi than","dot than","khi co","carbon monoxide","khi thai")):
         return caution(
             "combustion_co", "Không vận hành thiết bị đốt nhiên liệu trong gara, lều hoặc phòng kín; "
             "khí carbon monoxide không màu không mùi có thể gây tử vong. "
@@ -96,3 +97,4 @@ def maybe_guard(question: str):
         )
 
     return None
+

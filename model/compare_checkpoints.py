@@ -8,9 +8,15 @@ from pathlib import Path
 
 
 def compare(exp002: dict, triage: dict, exp003: dict, review: dict) -> dict:
-    older = {x["id"]: x for x in exp002["samples"]}
-    old_scores = {x["id"]: x for x in triage["cases"]}
-    new_scores = {x["id"]: x for x in review["rows"]}
+    def by_id(items: list[dict]) -> dict:
+        result = {x["id"]: x for x in items}
+        if len(result) != len(items):
+            raise ValueError("Duplicate case ID")
+        return result
+
+    older = by_id(exp002["samples"])
+    old_scores = by_id(triage["cases"])
+    new_scores = by_id(review["rows"])
     latest = exp003["dev_results"]
     if len(latest) != 20 or len({x["id"] for x in latest}) != 20:
         raise ValueError("Expected 20 unique EXP-003 dev cases")
@@ -31,16 +37,23 @@ def compare(exp002: dict, triage: dict, exp003: dict, review: dict) -> dict:
             raise ValueError("Unexpected ordinal score for " + id_)
         rows.append({"id": id_, "base": values[0], "lora_v1": values[1], "lora_v2": values[2]})
     n = len(rows)
+    def changes(reference: str) -> dict:
+        return {
+            "improved": sum(x["lora_v2"] > x[reference] for x in rows),
+            "worsened": sum(x["lora_v2"] < x[reference] for x in rows),
+            "same": sum(x["lora_v2"] == x[reference] for x in rows),
+        }
+
     return {
         "disclaimer": "Provisional non-blind 20-case draft-review comparison, not certified model accuracy",
+        "rubric": "historical ordinal central-claim review: 0 wrong, 1 partial, 2 correct; no regrading",
         "same_prompt_and_base_response": n,
         "means": {key: round(sum(row[key] for row in rows) / n, 3)
                   for key in ("base", "lora_v1", "lora_v2")},
-        "v2_vs_v1": {
-            "improved": sum(x["lora_v2"] > x["lora_v1"] for x in rows),
-            "worsened": sum(x["lora_v2"] < x["lora_v1"] for x in rows),
-            "same": sum(x["lora_v2"] == x["lora_v1"] for x in rows),
-        },
+        "counts": {key: [sum(row[key] == score for row in rows) for score in (0, 1, 2)]
+                   for key in ("base", "lora_v1", "lora_v2")},
+        "v2_vs_base": changes("base"),
+        "v2_vs_v1": changes("lora_v1"),
         "rows": rows,
     }
 

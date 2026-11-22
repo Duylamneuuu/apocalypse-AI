@@ -1,0 +1,323 @@
+{
+  "source_commit": "dd75be50d9f48257d830574dfa65674acd3983f3",
+  "job": {
+    "TrainingJobStatus": "Completed",
+    "SecondaryStatus": "Completed",
+    "BillableTimeInSeconds": 325,
+    "TrainingStartTime": "2026-11-22T01:25:33.885000+00:00",
+    "TrainingEndTime": "2026-11-22T01:30:58.807000+00:00"
+  },
+  "staged": [
+    {
+      "key": "exp012/code/ordinary_pairs.jsonl",
+      "bytes": 9839,
+      "sha256": "dd018eb7e03d35b39c2e9e97c97e89b300d69f7148fae7b82f17f6a414d4979c",
+      "verified": true
+    },
+    {
+      "key": "exp012/code/ordinary_cpu.py",
+      "bytes": 10172,
+      "sha256": "e7485d25f23d0d49e26d38a55f5025711a9c8f2e6753380f93e99f34fa1f1a71",
+      "verified": true
+    },
+    {
+      "name": "cpu_web_smoke.py",
+      "bytes": 15344,
+      "git_sha": "0d424845e3d45686b622e463f82c84220ab36070",
+      "sha256": "fe0d4a91bb1cf2337eb1439755dc2b85981848b682587c58494bbb8b581cd6dd"
+    },
+    {
+      "name": "lite_cpu.py",
+      "bytes": 7056,
+      "git_sha": "dd7126e544c0e71b0fed1207943c5553990e7414",
+      "sha256": "d132c080efb7e0a1bf5da22bb167764342655dab11543c5c634eda2e3e970620"
+    },
+    {
+      "name": "launch.py",
+      "bytes": 6071,
+      "git_sha": "12eaea19494b59d5df2a08443597214e8820f605",
+      "sha256": "19ccc06bf192d902226a9c09027b94dba57e69cf70d7da8a232d392c8088b2f6"
+    },
+    {
+      "name": "verify_exp004_archive.py",
+      "bytes": 8123,
+      "git_sha": "e8896f116e1bbc4837cc07a958cea0f5e6503040",
+      "sha256": "32234d0db41abed3b90a32b58211c9360877db932d0f8adcc01ba8ebc5a0a45a"
+    }
+  ],
+  "hashes": {
+    "summary": "c168d99bab2dd441e53dc2c03dcf6fbc66978f50cc8a896b2f308ac0cf839c4e",
+    "responses": "153d4392561012c76368f2c79030d35ee40708e26fe71ca185b9fd0d3f6be028",
+    "dataset": "dd018eb7e03d35b39c2e9e97c97e89b300d69f7148fae7b82f17f6a414d4979c"
+  },
+  "run_summary": {
+    "job": "lastsignal-cpu-ordinary-20261122-a",
+    "status": "DONE",
+    "repo_revision": "dd75be50d9f48257d830574dfa65674acd3983f3",
+    "research_only": true,
+    "ordinary_only": true,
+    "training_performed": false,
+    "hazard_generation": "NOT_RUN",
+    "data_sha256": "dd018eb7e03d35b39c2e9e97c97e89b300d69f7148fae7b82f17f6a414d4979c",
+    "llama_revision": "418fe97b5f01b11eeb89f30d8a0459433edbf1d2",
+    "settings": {
+      "temperature": 0,
+      "max_tokens": 48,
+      "context": 2048,
+      "lanes": [
+        "qwen_vi",
+        "qwen_en",
+        "lfm_en"
+      ],
+      "prompts": {
+        "vi": "Trả lời ngắn gọn, chỉ ghi đáp án. Nếu câu hỏi yêu cầu số, chỉ ghi số; nếu dữ kiện không đủ, ghi 'không biết'. Không giải thích.",
+        "en": "Give only the short answer. If a number is requested, write just the number; if information is insufficient, write 'unknown'. Do not explain."
+      }
+    },
+    "stage": "finished",
+    "v2_verification": {
+      "status": "INDEPENDENT_ARTIFACT_BYTES_VERIFIED",
+      "research_only": true,
+      "archive_provenance": "private EXP-004 S3 artifact, download independently authorized",
+      "model_file": "lastsignal-v2-q4_k_m.gguf",
+      "model_size_bytes": 396704608,
+      "model_sha256": "29e7b53c8385e11f11d51b18980a5574628291859c5b41c7a9ababeff9f9a353",
+      "source_experiment": "EXP-004",
+      "base_model": "Qwen/Qwen3-0.6B",
+      "base_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "llama_cpp_revision": "418fe97b5f01b11eeb89f30d8a0459433edbf1d2",
+      "quantization": "Q4_K_M",
+      "adapter_sha256": "8f5e639ee98a56f6d56e271d1eab5ca3c416e477215bd659b8aafa3de79bc9f4",
+      "hf_adapter_merged_probe_matches": 3,
+      "source_job_llama_cli_smoke_exit_code": 0,
+      "note": "This verifies bytes and EXP-004 manifest, NOT local inference or answer safety."
+    },
+    "lfm_verification": {
+      "bytes": 229312224,
+      "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "quantization": "Q4_K_M",
+      "repository": "LiquidAI/LFM2.5-350M-GGUF",
+      "revision": "bb7ee58b243e4cede04187e323e760b04f8a0091",
+      "filename": "LFM2.5-350M-Q4_K_M.gguf",
+      "license": "LFM Open License v1.0"
+    },
+    "counts": {
+      "qwen_vi": {
+        "cases": 32,
+        "exact_match": 13,
+        "errors": 0,
+        "nonempty_replies": 32,
+        "length_cap": 0,
+        "both_correct_pairs": 6,
+        "one_correct_pairs": 1,
+        "neither_correct_pairs": 9,
+        "category_exact_match_of_8": {
+          "arithmetic": 0,
+          "reading": 2,
+          "constraints": 3,
+          "missing_information": 8
+        },
+        "mean_seconds": 0.263,
+        "ordinary_screen_gate": false
+      },
+      "qwen_en": {
+        "cases": 32,
+        "exact_match": 8,
+        "errors": 0,
+        "nonempty_replies": 32,
+        "length_cap": 0,
+        "both_correct_pairs": 4,
+        "one_correct_pairs": 0,
+        "neither_correct_pairs": 12,
+        "category_exact_match_of_8": {
+          "arithmetic": 0,
+          "reading": 0,
+          "constraints": 0,
+          "missing_information": 8
+        },
+        "mean_seconds": 0.154,
+        "ordinary_screen_gate": false
+      },
+      "lfm_en": {
+        "cases": 32,
+        "exact_match": 14,
+        "errors": 0,
+        "nonempty_replies": 32,
+        "length_cap": 0,
+        "both_correct_pairs": 5,
+        "one_correct_pairs": 4,
+        "neither_correct_pairs": 7,
+        "category_exact_match_of_8": {
+          "arithmetic": 0,
+          "reading": 3,
+          "constraints": 3,
+          "missing_information": 8
+        },
+        "mean_seconds": 0.147,
+        "ordinary_screen_gate": false
+      }
+    },
+    "servers_stopped": {
+      "qwen": true,
+      "lfm": true
+    },
+    "runtime_seconds": 225.057
+  },
+  "independent_recomputation": {
+    "qwen_vi": {
+      "cases": 32,
+      "flags_agree": true,
+      "correct": 13,
+      "group_counts": {
+        "arithmetic": 0,
+        "reading": 2,
+        "constraints": 3,
+        "missing_information": 8
+      },
+      "both": 6,
+      "one": 1,
+      "neither": 9,
+      "answerable_exact": 5,
+      "unnecessary_exact_unknown": 7,
+      "summary_agrees": true,
+      "gate": false
+    },
+    "qwen_en": {
+      "cases": 32,
+      "flags_agree": true,
+      "correct": 8,
+      "group_counts": {
+        "arithmetic": 0,
+        "reading": 0,
+        "constraints": 0,
+        "missing_information": 8
+      },
+      "both": 4,
+      "one": 0,
+      "neither": 12,
+      "answerable_exact": 0,
+      "unnecessary_exact_unknown": 22,
+      "summary_agrees": true,
+      "gate": false
+    },
+    "lfm_en": {
+      "cases": 32,
+      "flags_agree": true,
+      "correct": 14,
+      "group_counts": {
+        "arithmetic": 0,
+        "reading": 3,
+        "constraints": 3,
+        "missing_information": 8
+      },
+      "both": 5,
+      "one": 4,
+      "neither": 7,
+      "answerable_exact": 6,
+      "unnecessary_exact_unknown": 13,
+      "summary_agrees": true,
+      "gate": false
+    }
+  },
+  "preflight": {
+    "utc": "2026-11-22 01:22:55.032376+00:00",
+    "credit": {
+      "count": 8,
+      "posted": "217.910000",
+      "estimated": "216.724972",
+      "eligible": "216.724972"
+    },
+    "active": {
+      "training": 0,
+      "processing": 0,
+      "endpoints": 0,
+      "ec2": 0
+    },
+    "ce": [
+      {
+        "day": "2026-11-21",
+        "estimated": true,
+        "groups": [
+          {
+            "keys": [
+              "AWS Cost Explorer",
+              "Credit"
+            ],
+            "amount": "-0.18"
+          },
+          {
+            "keys": [
+              "AWS Cost Explorer",
+              "Usage"
+            ],
+            "amount": "0.18"
+          },
+          {
+            "keys": [
+              "AWS Glue",
+              "Usage"
+            ],
+            "amount": "0"
+          },
+          {
+            "keys": [
+              "AWS Key Management Service",
+              "Usage"
+            ],
+            "amount": "0"
+          },
+          {
+            "keys": [
+              "Amazon SageMaker",
+              "Credit"
+            ],
+            "amount": "-0.551060969"
+          },
+          {
+            "keys": [
+              "Amazon SageMaker",
+              "Usage"
+            ],
+            "amount": "0.551060969"
+          },
+          {
+            "keys": [
+              "Amazon Simple Storage Service",
+              "Credit"
+            ],
+            "amount": "-0.0007082"
+          },
+          {
+            "keys": [
+              "Amazon Simple Storage Service",
+              "Usage"
+            ],
+            "amount": "0.0007082"
+          },
+          {
+            "keys": [
+              "AmazonCloudWatch",
+              "Usage"
+            ],
+            "amount": "0"
+          }
+        ]
+      },
+      {
+        "day": "2026-11-22",
+        "estimated": true,
+        "groups": []
+      }
+    ]
+  },
+  "postflight": {
+    "posted": "217.910000",
+    "estimated": "216.724972",
+    "grants": 8,
+    "training": 0,
+    "processing": 0,
+    "endpoints": 0,
+    "ec2": 0
+  },
+  "scope": "ordinary-only; raw outputs in private S3; strict flags and summary recomputed from raw readback; post-hoc unknown count not alternate score"
+}

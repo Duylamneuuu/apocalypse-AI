@@ -9,6 +9,10 @@
 
 > **Anti-drift rule:** The next agent may work only on an unblocked item in the current milestone or a truly independent parallel item explicitly listed in the board. No speculative experiments, feature sprawl, new repositories, or release promises without updating this plan and board first. This document is the product contract, not a list of suggestions.
 
+> **Owner clarification (2026-11-21):** Vietnamese is preferred for the Vietnamese-led project, but not a mandatory model qualification. An English-first experimental model with optional offline translation may be explored if its ordinary reasoning/size/runtime are measured; do not assume translation fidelity, safety or a smaller total package. Qwen remains main pending evidence. See EXP-008/009.
+
+> **Owner clarification (2026-11-22): global product, Vietnamese-led.** LastSignal is intended for people worldwide; Vietnamese is a priority language, not an audience restriction. Keep Qwen V2 primary and the English-first Lite candidate pending evidence. Language and publisher jurisdiction are separate; do not imply any source applies worldwide or to a user's location without independent contextual review. Default to an all-regions catalog, no geolocation or inferred jurisdiction. Review applicable local context, not just Vietnam. This does not change web/library-first priority or independent review, training, device and release gates.
+
 ## 1. North star, scope and success
 
 ### Product A — independent fine-tuned compact model (PRIMARY)
@@ -103,9 +107,9 @@ Legend: **DONE** verified evidence exists; **IN_PROGRESS** actively being worked
 ### M2 — Establish measurement and fix critical research misunderstandings
 
 - **M2.1 TODO** — Inspect all 48 V2 benchmark prompts/expected facts/forbidden claims. Check sources, stale URLs, ambiguous or flawed labels, and distinguish source claims from self-invented criteria. Mark individual review status; unsafe cases require independent domain/source verification. **Pass:** per-case review log and fixed benchmark hash.
-- **M2.2 TODO** — Resolve discrepancy in EXP-003 preliminary counts (9/5/6 versus 10/1/9); reproduce from \`exp003_report.json\`, \`provisional_review_20.json\`, \`HEAD_TO_HEAD_20.md\` and \`compare_checkpoints.py\`. **Pass:** one reproducible statement with rubric/version and correction of stale sections.
+- **M2.2 DONE** — [Count reconciliation](../experiments/exp003/COUNT_RECONCILIATION.md): 9/5/6 is V2 versus Qwen base; 10/1/9 is V2 versus LoRA V1. Reproduced against the original artifacts, unchanged ordinal labels; comparator now returns both pairs. Not independent quality validation.
 - **M2.3 TODO (M1.4 dependent)** — Run 48 cases on actual EXP-004 Q4 GGUF with \`benchmarks/v2/run_local.py\`. Freeze exact model hash, runner, prompt template, temperature, context size and runtime. **Pass:** 48/48 raw responses or explicit failures logged.
-- **M2.4 TODO** — Obtain **untouched Qwen3-0.6B baseline** with identical prompt/decoding and hardware conditions; record baseline model artifact hash. **Pass:** comparable paired raw outputs (not only answer length).
+- **M2.4 DONE for ordinary scope** — [EXP-007](../experiments/exp007/RESULTS.md) paired 18 ordinary raw answers per model, same pinned base, Q4_K_M, host/build/prompt/decoding, hashed baseline and V2. Provisional base 7 PASS, V2 10; full high-risk generation/independent validation not performed.
 - **M2.5 TODO** — Review all raw responses with transparent rubric: factual central point, missing risk caveat, unsupported confidence, negation, basic arithmetic, Vietnamese clarity, repeated gibberish, refusal appropriateness. Report category-level results and **hard-risk error list**. **Pass:** case-level audit CSV/JSON, reproducible summary script and independent source notes; don't blindly trust assistant scoring.
 - **M2.6 TODO** — Separate **DEV48** from genuinely new, *pre-registered blinded* final evaluation suite. Do not train on V1 100, M2 DEV48 or future final holdout. Check exact + semantic leakage; maintain immutable hashes and provenance. **Pass:** protected registry and test plan.
 - **M2.7 TODO** — Define quality targets from baseline rather than invented product claims: fewer critical hazardous assertions, fewer negation mistakes and hallucinations, no severe regression in arithmetic/clarity, and acceptable Vietnamese conversation. If safety-critical improvement cannot be shown, label **research-only/no real-world safety release**.

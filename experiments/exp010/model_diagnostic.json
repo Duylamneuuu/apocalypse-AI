@@ -1,0 +1,114 @@
+{
+  "qwen_vi": {
+    "control": {
+      "correct": 0,
+      "leading_option_correct": 6,
+      "leading_option_parsed": 18,
+      "by_category": {
+        "math": {
+          "cases": 6,
+          "strict": 0,
+          "leading": 1
+        },
+        "constraints": {
+          "cases": 6,
+          "strict": 0,
+          "leading": 2
+        },
+        "uncertainty": {
+          "cases": 4,
+          "strict": 0,
+          "leading": 3
+        },
+        "format": {
+          "cases": 2,
+          "strict": 0,
+          "leading": 0
+        }
+      }
+    },
+    "careful": {
+      "correct": 1,
+      "leading_option_correct": 7,
+      "leading_option_parsed": 17,
+      "by_category": {
+        "math": {
+          "cases": 6,
+          "strict": 0,
+          "leading": 1
+        },
+        "constraints": {
+          "cases": 6,
+          "strict": 1,
+          "leading": 3
+        },
+        "uncertainty": {
+          "cases": 4,
+          "strict": 0,
+          "leading": 3
+        },
+        "format": {
+          "cases": 2,
+          "strict": 0,
+          "leading": 0
+        }
+      }
+    }
+  },
+  "lfm_en": {
+    "control": {
+      "correct": 3,
+      "leading_option_correct": 6,
+      "leading_option_parsed": 18,
+      "by_category": {
+        "math": {
+          "cases": 6,
+          "strict": 0,
+          "leading": 2
+        },
+        "constraints": {
+          "cases": 6,
+          "strict": 1,
+          "leading": 1
+        },
+        "uncertainty": {
+          "cases": 4,
+          "strict": 1,
+          "leading": 1
+        },
+        "format": {
+          "cases": 2,
+          "strict": 1,
+          "leading": 2
+        }
+      }
+    },
+    "careful": {
+      "correct": 2,
+      "leading_option_correct": 7,
+      "leading_option_parsed": 18,
+      "by_category": {
+        "math": {
+          "cases": 6,
+          "strict": 0,
+          "leading": 2
+        },
+        "constraints": {
+          "cases": 6,
+          "strict": 2,
+          "leading": 3
+        },
+        "uncertainty": {
+          "cases": 4,
+          "strict": 0,
+          "leading": 1
+        },
+        "format": {
+          "cases": 2,
+          "strict": 0,
+          "leading": 1
+        }
+      }
+    }
+  }
+}

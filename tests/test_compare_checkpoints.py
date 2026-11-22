@@ -16,6 +16,22 @@ class CompareCheckpointTests(unittest.TestCase):
         self.assertEqual(result["same_prompt_and_base_response"], 20)
         self.assertEqual(result["means"], {"base": 1, "lora_v1": 0, "lora_v2": 2})
         self.assertEqual(result["v2_vs_v1"]["improved"], 20)
+        self.assertEqual(result["v2_vs_base"]["improved"], 20)
+        self.assertEqual(result["counts"], {"base": [0, 20, 0], "lora_v1": [20, 0, 0], "lora_v2": [0, 0, 20]})
+
+    def test_comparators_are_not_interchangeable(self):
+        args = list(fixtures())
+        args[1]["cases"][0]["lora_score"] = 2
+        args[3]["rows"][1]["v2_score"] = 0
+        result = compare(*args)
+        self.assertEqual(result["v2_vs_base"], {"improved": 19, "worsened": 1, "same": 0})
+        self.assertEqual(result["v2_vs_v1"], {"improved": 18, "worsened": 0, "same": 2})
+
+    def test_refuses_duplicate_review_ids(self):
+        args = list(fixtures())
+        args[3]["rows"].append(args[3]["rows"][0])
+        with self.assertRaisesRegex(ValueError, "Duplicate case ID"):
+            compare(*args)
 
     def test_refuses_changed_base_outputs(self):
         args = list(fixtures())

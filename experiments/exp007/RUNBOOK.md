@@ -1,0 +1,15 @@
+# EXP-007 / M2.4 — paired ordinary Qwen base and V2 CPU evaluation
+
+**Pre-run scope and hypothesis:** Does V2 improve ordinary arithmetic, navigation-data limits and capability reasoning compared with untouched Qwen at the same quantization, prompt and CPU configuration? Research-only; no hazardous generation, no training, no GPU, no publication.
+
+- Input [ordinary_input.jsonl](ordinary_input.jsonl) projects ID/category/prompt from the same 18 EXP-006 ordinary cases, in frozen order. Whole DEV48 Git blob `f1633fb2975a231ece6773057798147fd264f3fb` matches the original EXP-006 commit; DEV48 SHA256 `4c308f417c5371b89353536bceb3d097a21e2bb829cded99f4f8f482398ed408`. Subset SHA256 `82e501b922b6937f9f6a703d02644d1a5f7f11c30716e9c928405379c6807d89` (compiled into runner; IDs/order/category/schema validated). NO high-risk/medical prompts included or generated. Never use these prompts in training; case labels remain provisional.
+- Official untouched base `Qwen/Qwen3-0.6B` pinned to `c1899de289a04d12100db370d81485cdf75e47ca` (no LoRA or remote code). Convert F16 and quantize Q4_K_M, exact weight checksums recorded. V2 exact existing private EXP-004 artifact is independently verified. Pinned llama.cpp `418fe97b5f01b11eeb89f30d8a0459433edbf1d2` and same binary on one host; sequential base then V2, original EXP-006 raw system prompt, temperature 0, max 180 tokens, thinking off, context 2048. No bridge or safety-gate testing in this paired experiment.
+- Job `lastsignal-cpu-pair-base-v2-20261121-a`, one `ml.m5.2xlarge`, 2400s maximum, no persistent endpoint, exact same CPU container as EXP-006. Container entrypoint invokes paired_cpu.py; uses TrainingJob as bounded CPU batch compute, not training. Existing V2 archive private channel; base conversion intermediates temporary; no generated weights retained. Raw ordinary replies and reports private under job evidence S3 prefix. No public links.
+- Preflight 2026-11-21 UTC: 8 grants, $217.91 posted / $217.39 estimated; 0 running training/processing/endpoints/EC2 in us-east-1. Nov 21 aggregate SageMaker usage +$0.217391297 and matching credit -$0.217391297 (estimated); individual job offsets still unconfirmed. Keep one job only.
+- Local scope test 8/8 including original EXP-006 selection tests, compile PASS. No result claimed yet.
+
+**Pass:** both 18/18 accepted; paired exact hashes/config, identical question IDs, private outputs read and reviewed with the pre-existing ordinary rubric. Report descriptive counts, disagreement or stochastic differences, no blind/general accuracy or real survival certification. Verify cleanup and bill; if failure stop and investigate, no automatic retry.
+
+## Terminal result
+
+Completed (430 billable seconds): see [RESULTS](RESULTS.md). 18/18 replies per lane, both servers stopped, zero active compute postflight. Same V2 text as EXP-006 raw 18/18, new base artifact independently hashed. Provisional base 7 PASS / 5 PARTIAL / 6 FAIL; V2 10 / 5 / 3; actual same-host paired comparison complete for ordinary scope. No full 48-case or safety score.

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LastSignal — Máy tính offline</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#e9eef5;background:#0a1017;line-height:1.55}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px}main{max-width:620px;margin:auto}
+h1{font-size:1.55rem;margin:18px 0 6px}p{color:#aebdcc;font-size:.92rem}a{color:#a9c9ff}
+form{margin-top:20px;padding:20px;background:#111a25;border:1px solid #35465b;border-radius:16px}
+label{display:block;font-weight:600;margin-bottom:8px}input{width:100%;padding:15px 12px;background:#0b1520;border:1px solid #506175;border-radius:10px;color:#fff;font:1.1rem system-ui}
+.actions{display:flex;gap:10px;margin-top:14px}button{flex:1;background:#3577ed;color:white;border:0;border-radius:10px;padding:12px;font:600 1rem system-ui;cursor:pointer}button[type=reset]{background:#293c51}
+.result{margin-top:24px;background:#172432;padding:18px;border-radius:12px;overflow-wrap:anywhere}output{display:block;font-size:1.65rem;font-weight:700;font-variant-numeric:tabular-nums}#calcStatus{margin:8px 0 0;min-height:1.4em;color:#b7d7eb}
+</style>
+<script type="module" src="/calculator.mjs"></script>
+</head>
+<body>
+<main>
+<a href="/">← Về chat LastSignal</a>
+<h1>Máy tính offline</h1>
+<p>Phép tính số học thông thường, chạy ngay trong trình duyệt. Không gọi AI, không cần kết nối đến model, không lưu biểu thức.</p>
+<form id="calculatorForm" autocomplete="off">
+  <label for="expression">Biểu thức</label>
+  <input id="expression" type="text" placeholder="(12 + 8) × 2,5" maxlength="120" required spellcheck="false" aria-describedby="syntaxHelp">
+  <p id="syntaxHelp">Dùng số, + − × ÷ hoặc * /, và ngoặc. Dấu phẩy hoặc chấm là dấu thập phân; không dùng dấu phân cách hàng nghìn. Không nhận văn bản, đơn vị hoặc công thức chuyên môn.</p>
+  <div class="actions"><button type="submit">Tính</button><button type="reset">Xóa</button></div>
+  <section class="result" aria-label="Kết quả"><small>Kết quả</small><output id="calcResult" for="expression" aria-live="polite">—</output><p id="calcStatus" role="status" aria-live="polite"></p></section>
+</form>
+<p>Máy tính độc lập với chat: không kiểm tra tính đúng đắn của giả thiết hoặc suy luận, không xác nhận các câu trả lời của AI.</p>
+</main>
+</body>
+</html>

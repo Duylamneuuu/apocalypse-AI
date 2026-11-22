@@ -2,6 +2,26 @@
 
 **Latest scope:** 2026-11-21. **Owner specifically requests web app and complete offline docs before Android.** Keep Qwen3-0.6B; no V3 training, no new GPU, no public S3 link. Read [MASTER PLAN](MASTER_PLAN.md), [WEB-FIRST PLAN](WEB_FIRST_PLAN.md) and [EXECUTION BOARD](EXECUTION_BOARD.md) first.
 
+## Latest Work attempt (2026-11-21)
+
+**BLOCKED:** [observed access/runtime evidence](WORK_LOCAL_ATTEMPT_2026-11-21.md). S3 HeadObject succeeded, but the Work shell cannot resolve the exact S3 endpoint or github.com, and the Work Cloud Browser returned HTTP 403 “Site Unavailable” for the S3 Console. No archive was received. AWS CLI, cmake and llama-server are absent in this runtime. The original procedure below is still valid in an authorized runtime with actual file access and a compatible llama-server. M1.4/W1.2 were not executed; the expected manifest hash is not independently verified.
+
+## Owner's current choice: AWS CPU alternative
+
+Owner explicitly chooses cloud-only CPU, no laptop. The [bounded W1.2-CPU experiment](../experiments/exp005/RESULTS.md) **completed**: exact private archive/hash verification, 10/10 real API replies, 9/9 real Chromium checks on AWS CPU. Model factual quality remains weak; no Work/physical desktop result. [EXP-006](../experiments/exp006/RESULTS.md) subsequently completed 18 ordinary paired cases and 30 static guard checks; model quality remains research-only. New link-only 19-source catalog is not an offline approved corpus. Next main M2.2, then ordinary baseline/quality gates; K1.2/K1.6 auxiliary. Work transfer remains blocked; the following portable desktop fallback remains available only if needed later.
+
+## Portable one-command desktop fallback
+
+The connector's `GetObject` with `Range: bytes=0-0` succeeded on the exact private archive. This proves connector object-read access but not transfer to Work. Use an authorized local Windows/Linux/macOS checkout and a trusted official llama-server compatible with the machine. No new AWS compute or public link is needed.
+
+On Windows (PowerShell) from repo root, after the owner privately downloads the exact S3 archive through their normal Console session:
+
+```powershell
+python -m web.run_desktop --archive "$env:USERPROFILE\Downloads\model.tar.gz" --llama-server "C:\llama.cpp\build\bin\Release\llama-server.exe"
+```
+
+Or, only where an AWS CLI identity is already authorized for the correct account, use `python -m web.run_desktop --download-s3 --llama-server "C:\llama.cpp\build\bin\Release\llama-server.exe"`. Override the binary path with the actual local path. The script never signs in or requests keys. It verifies the 386,138,089-byte archive and exact GGUF hash/report, launches both loopback services, records 10 real API replies and timings to an exclusive private run directory, then opens the browser. Leave the terminal running for UI follow-up, export and mode checks; Ctrl+C shuts down. Default private directory: `~/lastsignal-private/exp004` (outside the checkout). Preserve only sanitized summary evidence in Git. Preparation tests 5/5 passed; full model run and Windows execution remain unverified.
+
 ## Why Work is appropriate NOW
 
 Chat/GitHub connectors have independently confirmed the private S3 artifact exists, and the real Chromium browser app/bridge integration passed seven scenarios **with a fake model**. The Chat container cannot download S3/GitHub assets over DNS. Work can use its connected/cloud computer and browser to navigate the authorized AWS S3 Console, download the archive and actually execute the Q4 GGUF on localhost **if** account/session/runtime access is available. That is the outstanding task; do not repeat the already-passed fake-model tests as proof of true AI inference.

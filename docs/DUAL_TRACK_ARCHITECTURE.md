@@ -2,6 +2,8 @@
 
 **Product decision — 2026-11-21.** This is a fun, lightweight Vietnamese-led offline AI experiment. It has TWO outcomes built in parallel, with the **AI model as the main product**, not merely a search interface for documents.
 
+**Owner clarification (2026-11-22): global product, Vietnamese-led.** LastSignal is intended for people worldwide; Vietnamese is a priority language, not an audience restriction. Keep Qwen V2 primary and the English-first Lite candidate pending evidence. Language and publisher jurisdiction are separate; do not imply any source applies worldwide or to a user's location without independent contextual review. Default to an all-regions catalog, no geolocation or inferred jurisdiction. Review applicable local context, not just Vietnam. This does not change web/library-first priority or independent review, training, device and release gates.
+
 ## Deliverable A — independent offline model
 
 - Working base: **Qwen3-0.6B** (do not switch to a much larger model by default). It is a fine-tune of Qwen, **not a foundation model trained from scratch**.

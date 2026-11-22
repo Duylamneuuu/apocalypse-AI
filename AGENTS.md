@@ -6,6 +6,10 @@
 
 Read `README.md`, `docs/MASTER_PLAN.md`, `docs/WEB_FIRST_PLAN.md`, `docs/EXECUTION_BOARD.md`, `docs/HANDOFF.md`, `docs/STATE.md` and latest experiment report before acting.
 
+## Global audience clarification — 2026-11-22
+
+**Owner clarification (2026-11-22): global product, Vietnamese-led.** LastSignal is intended for people worldwide; Vietnamese is a priority language, not an audience restriction. Keep Qwen V2 primary and the English-first Lite candidate pending evidence. Language and publisher jurisdiction are separate; do not imply any source applies worldwide or to a user's location without independent contextual review. Default to an all-regions catalog, no geolocation or inferred jurisdiction. Review applicable local context, not just Vietnam. This does not change web/library-first priority or independent review, training, device and release gates.
+
 ## Latest product architecture — 2026-11-21
 
 **Model-first two-track project.** The user prioritizes improving a **Qwen3-0.6B** Vietnamese-oriented independent offline model with eventual open-source release; the Android app is the second deliverable, using the model as the main engine **plus optional offline documents/retrieval**. This is a fun experimental project, not primarily a document search app, and not a certified emergency tool. Read `docs/DUAL_TRACK_ARCHITECTURE.md`, `model/README.md`, and `docs/WORK_HANDOFF.md`. Do not switch to larger models by default or create a separate GitHub repo without a reason.

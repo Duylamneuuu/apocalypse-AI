@@ -2,6 +2,8 @@
 
 **Status:** Experimental research — not a certified emergency or survival system.
 
+**Audience:** worldwide, with Vietnamese prioritized; English is also a research track. Geography and language are distinct, and source applicability requires independent review.
+
 **Two deliverables, model-first:** (1) an independently downloadable, Vietnamese-oriented **Qwen3-0.6B** fine-tune for offline hypothetical survival/resource questions, with a longer-term open-source release; (2) an offline **Android app** using that model as its primary AI, supplemented by an optional local reference library. The app can explain retrieved sources or answer on its own when appropriate. This is a fun research experiment, **not** a rescue-grade tool or roleplay game.
 
 > **Current operating rule:** Owner authorized bounded autonomous GPU experiments while estimated AWS promotional credit remains above $50; see [AWS operations policy](docs/OPERATIONS.md). This is not a guarantee of zero real-money charges. No always-on endpoints. Suspend new spending on uncovered charges, resource anomalies or insufficient balance.
