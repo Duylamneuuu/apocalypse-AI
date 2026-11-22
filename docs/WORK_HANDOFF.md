@@ -336,3 +336,8 @@ Main K1.2 only; [rights docket](../knowledge/sources/RIGHTS_REVIEW_2026-11-22.md
 ### K1.3 terminal scoped verification
 
 [Hosted CI #44974326624](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44974326624) **SUCCESS** on source commit `70a82f5af25a052fd521e28da52ae4d97c3863b3`, local-web and actual Chromium (stub AI) jobs both passed. Two synthetic ordinary documents: region-specific manual-only source searchable with scope label, absent from localhost model request and cited sources; separate general ordinary context fixture still cited. No real document, model inference or device result. No real originals; next K1.2 actual rights/content/scope review. K1.3 physical corpus/extractor and W1.7 still incomplete.
+
+
+## K1.3 preflight / K1.2 reviewer handoff — 22 Nov
+
+Read-only `python -m knowledge.verify_corpus` reports `EMPTY` (exit 2), 0 documents/passages for the real default directory. Structural validation checks the existing loader, exact file hashes, aggregate region/language/manual/context counts; malformed/incomplete/orphan/symlink packs fail; no content/rights certification. [Blank first-source worksheet](../knowledge/sources/NEMA_VI_PLAN_REVIEW_FORM.md) records actual independent review requirements; no source bytes or approvals added. 108/108 local Python + 8 Node groups + DOM PASS; hosted CI pending. Next critical gate is genuine independent rights/content review of exact benign manual-only selection; no automatic extraction, no model/Android/AWS changes.

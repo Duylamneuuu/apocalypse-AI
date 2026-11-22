@@ -49,3 +49,6 @@ See [global source metadata](GLOBAL_SCOPE_2026-11-22.md). Three NEMA links remai
 ## Approved contract follow-up
 
 [Updated K1.3 schema](../approved/SCOPE_CONTEXT_CONTRACT_2026-11-22.md) now requires independent jurisdiction metadata and separate lawful ordinary-context permission. If the NEMA Vietnamese plan is approved for exact benign manual excerpts, classify its region-specific scope and keep it `MANUAL_ONLY`. Metadata is not acceptance, no original text has been retained or approved.
+
+
+The blank [NEMA independent reviewer worksheet](NEMA_VI_PLAN_REVIEW_FORM.md) captures exact-file identity, exclusions, attribution and separate human decisions; no approval has been recorded.
