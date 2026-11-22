@@ -1,0 +1,12 @@
+{
+  "status": "PASS_AUTOMATED_ONLY",
+  "rows_checked": 340,
+  "reference_checks": 340,
+  "unique_last_user_prompts": 340,
+  "family_overlap": 0,
+  "scenario_overlap": 0,
+  "paired_scenarios": 170,
+  "regeneration_and_hashes_match": true,
+  "independent_human_review": "PENDING",
+  "model_tokenizer_preflight": "NOT_RUN"
+}

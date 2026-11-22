@@ -1,0 +1,54 @@
+{
+  "status": "PREPARED_CANDIDATE_NOT_TRAINED",
+  "generator": "build_dataset.py",
+  "scope": "isolated ordinary educational examples; do not mix with operational survival material",
+  "families": 34,
+  "scenarios": 170,
+  "total": 340,
+  "splits": {
+    "train": {
+      "rows": 270,
+      "sha256": "54e71edfd3908f20f08902f459a754b61e5f7a6ce9ecae216986672246c5832d",
+      "categories": {
+        "arithmetic": 40,
+        "calendar": 40,
+        "table": 40,
+        "extraction": 40,
+        "comparison": 40,
+        "insufficient": 40,
+        "dialogue": 30
+      },
+      "languages": {
+        "vi": 135,
+        "en": 135
+      },
+      "styles": {
+        "concise": 106,
+        "conversation": 164
+      },
+      "answerable": 230
+    },
+    "validation": {
+      "rows": 70,
+      "sha256": "1713397ee16b4e34ff972460e1313b1de0d79212ad867edd4551ebd87cca3d2f",
+      "categories": {
+        "arithmetic": 10,
+        "calendar": 10,
+        "table": 10,
+        "extraction": 10,
+        "comparison": 10,
+        "insufficient": 10,
+        "dialogue": 10
+      },
+      "languages": {
+        "vi": 35,
+        "en": 35
+      },
+      "styles": {
+        "concise": 24,
+        "conversation": 46
+      },
+      "answerable": 50
+    }
+  }
+}

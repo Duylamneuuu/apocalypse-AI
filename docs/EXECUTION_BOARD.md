@@ -24,7 +24,7 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 
 ## Next execution sequence (22 Nov — owner reaffirmed anti-drift)
 
-1. **EXP-012 ordinary development screen** — terminal, documented below. No automatic EXP-013, new training or prompt promotion.
+1. **Owner-requested ordinary study preparation** — candidate dataset and audit prepared, automated checks pass; independent review and sealed evaluation still pending. No launch, no new weights, no prompt promotion. See the checkpoint at the end of this board.
 2. **K1.2/K1.3/K1.4 → K1.5/K1.6/K1.7 + W1.4/W1.7** — main product critical path. Rights check and independent reviewer approval first; actual approved corpus currently zero. Scope safe reference metadata and ordinary information, do not treat draft/unreviewed content as trusted. Integrate and test only genuinely approved content, then web acceptance.
 3. **M2.6/M2.7 independent evaluation protocol** — auxiliary, keep preregistered development items out of training. No model change justified by narrow non-blind screens; later quality decisions require independent evidence. Qwen V2 main, LFM EN separate candidate. Android M4/M5 and publication M6 held at existing gates.
 
@@ -275,3 +275,8 @@ Owner resumed model research while Cursor handles independent web UX; EXP-013 [f
 ## EXP-015 broader everyday dev screen completed — 22 Nov
 
 [Results](../experiments/exp015/RESULTS.md): 108/108 actual nonempty, zero request errors, one VI cap; strict V2 VI 8/36, V2 EN 8/36, LFM EN 10/36. Answerable exact 3/30, 2/30, 5/30; all math/table groups 0/6 strict, actual substantive errors/over-abstention. Existing exact score unchanged, no new weights or prompt promotion. 315 billed CPU sec, zero active compute, $216.724972 estimated / $217.91 posted, job-specific credit pending. Independent M2.6/M2.7 and actual library gates remain open. End repeated small internal probe loop; no hazard generation or product/UI changes.
+
+
+## Ordinary SFT research preparation — 22 Nov (owner requested prepare first)
+
+[Audit and preparation decision](../model/ORDINARY_SFT_PREP_2026-11-22.md) and [candidate dataset](../data/ordinary-sft-prep-v1/README.md): 340 original bilingual everyday educational records (270 train/70 validation, 170 scenarios, 34 disjoint families). All 340 automated reference/structure checks, repeatable bytes and SHA256 pass; 0 normalized exact matches against 653 legacy rows (787 prompt strings, 15 files). Prior V2 audit found 116 train/25 validation, VI-only, median train answer 155 chars, 54/116 train answers begin with `Không`; this is not a causal diagnosis. No independent human review, fresh sealed holdout or actual tokenizer preflight completed. This is a **separate ordinary research preparation checkpoint**, not a product training dataset or M3 gate completion. M2.6/M2.7, M3 and GPU HOLD unchanged; no new inference or training jobs or release. W1/K1 and Cursor UI scope untouched.
