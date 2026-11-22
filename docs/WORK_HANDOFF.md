@@ -300,3 +300,7 @@ Selected main W1.6-CALC (W1.6 desktop browser companion; no inference changes), 
 ### W1.6-CALC terminal scoped verification
 
 [Hosted CI #44952799894](https://github.com/Duylamneuuu/apocalypse-AI/actions/runs/44952799894) **SUCCESS** on source commit `b9d82454e51fd11e742e9539d4755c9cc775103a`: local-web regression and real Chromium job both PASS, including standalone calculator new-tab, offline-after-load decimal/fraction/division-by-zero/reset and no model calls/network after asset load (chat model in other scenarios is a stub). This is an actual browser integration result, not model inference or Android. No need to repeat this exact calculator validation unless source changes. Next M2.6/M2.7 ordinary independent holdout/gates. G0.1 remains usage-type reconciled / per-job unallocated; no extra AWS query or compute.
+
+## 2026-11-22 — EXP-012 prepared
+
+Main M2.6-DEV/M2.7-DEV: [frozen ordinary short-answer pairs](../experiments/exp012/RUNBOOK.md), 96 planned inference requests across Qwen VI/EN and LFM EN. Exact-match and both-correct pair metrics preregistered, no training/hazard generation/app/translation changes. 6/6 local tests, no previous whole-prompt match in 585 records from 12 files. No blind or independent final score. Pinned model/build; one CPU only 2400s cap. Preflight $217.91 posted/$217.028699 estimated, zero active compute, prior aggregate SageMaker credit matched; individual offset pending. Job not yet submitted. Android/public/GPU hold; source review unchanged.
