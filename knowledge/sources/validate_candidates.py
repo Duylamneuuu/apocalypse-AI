@@ -18,7 +18,12 @@ TOPICS = frozenset({
     "weather_disasters", "shelter_temperature", "hygiene", "navigation",
     "communications", "supplies_planning", "vulnerable_people",
 })
-HOSTS = frozenset({"www.cdc.gov", "www.weather.gov", "www.gps.gov", "www.ready.gov"})
+HOSTS = frozenset({
+    "www.cdc.gov", "www.weather.gov", "www.gps.gov", "www.ready.gov",
+    "www.fema.gov", "www.epa.gov", "www.fda.gov", "www.cpsc.gov",
+    "www.noaa.gov", "www.usgs.gov", "www.energy.gov", "www.redcross.org",
+    "vadp.gov.vn",
+})
 RIGHTS = frozenset({"NOT_CLEARED_PER_DOCUMENT", "CLEARED_PER_DOCUMENT", "LINK_ONLY"})
 
 

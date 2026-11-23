@@ -22,7 +22,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 14
     },
     {
       "id": "food",
@@ -36,7 +36,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 13
     },
     {
       "id": "first_aid",
@@ -52,7 +52,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 0
+      "candidate_source_records": 5
     },
     {
       "id": "fire_co",
@@ -66,7 +66,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 21
     },
     {
       "id": "electric_power",
@@ -80,7 +80,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 9
     },
     {
       "id": "weather_disasters",
@@ -95,7 +95,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 2
+      "candidate_source_records": 23
     },
     {
       "id": "shelter_temperature",
@@ -110,7 +110,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 11
     },
     {
       "id": "hygiene",
@@ -124,7 +124,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 3
     },
     {
       "id": "navigation",
@@ -139,7 +139,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 5
     },
     {
       "id": "communications",
@@ -153,7 +153,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 7
     },
     {
       "id": "supplies_planning",
@@ -168,7 +168,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 2
     },
     {
       "id": "vulnerable_people",
@@ -183,7 +183,7 @@
       "expert_or_independent_reviewed_passages": 0,
       "missing_content": "All original source passages still to be sourced and rights-cleared",
       "readiness": "NOT_READY",
-      "candidate_source_records": 1
+      "candidate_source_records": 9
     }
   ],
   "rights_policies": {
@@ -235,8 +235,9 @@
     "Most CDC materials may be public domain in US but exceptions and terms exist; review each artifact and non-US law, attribution, currentness.",
     "Original English emergency materials require Vietnamese localization and contextual assessment before practical guidance.",
     "No specific document has yet been approved for redistribution; current 25 knowledge cards are unreviewed AI paraphrases.",
-    "2026-11-21: 12 candidate records across 11/12 topics (first_aid missing); all not cleared for offline copy, 0 original passages; K1 source discovery only."
+    "2026-11-21: 12 candidate records across 11/12 topics (first_aid missing); all not cleared for offline copy, 0 original passages; K1 source discovery only.",
+    "2026-11-23: expanded link catalog added; still 0 rights-cleared offline passages. Scenario drafts live in data/scenarios-v1 and are not training data."
   ],
-  "candidate_source_records": 12,
-  "verified_candidate_urls": 11
+  "candidate_source_records": 122,
+  "verified_candidate_urls": 121
 }

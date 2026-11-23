@@ -220,3 +220,11 @@ For EVERY meaningful working session:
 - Billing GetCredits: eight enabled promotional grants, $230 initial, $217.91 posted remaining, $216.724972 estimated remaining. Above $50 threshold. Free Tier grant $87.91 posted / $86.724972 estimated; other seven unchanged ($130 total).
 - us-east-1 inventory: zero running/pending EC2, zero in-progress SageMaker training/processing/transform jobs, zero endpoints/notebooks. Persistent storage may still incur charges. No AWS resource created or launched.
 - Billing gate: PASS for observed estimated rows only; Cost Explorer Estimated=true, final invoice may adjust. No guarantee of future coverage; existing experiment authorization and model/evaluation gates remain unchanged.
+
+## 2026-11-23 — sudden-onset scenarios and expanded official link catalog
+
+- Owner asked for many sudden-collapse samples, in the spirit of ordinary people who do not know the first move, plus as many real documents as possible.
+- Added `data/scenarios-v1/sudden_onset.jsonl`: **144** Vietnamese drafts across all 12 topics. `training_ready=false`. Exact-question check found **0** overlaps with the V1 holdout, the 48-case set, the original 55 training prompts, and the 141 SFT-v2 candidates. Not certified advice. Not merged into SFT.
+- Added `knowledge/sources/candidates_expanded_v1.jsonl`: **109** additional official pages (CDC, Ready.gov, FEMA, NWS, EPA, FDA, CPSC, GPS.gov, NOAA, USGS, Energy, Red Cross links, one Cục Phòng Bệnh page). Combined with the original 13 rows: **122** candidate rows, **121** distinct URLs. Every new row is `NOT_CLEARED_PER_DOCUMENT` and `permissible_offline_copy=false`. Short US-federal excerpts are pending quotes only; the app library still has **0** approved original passages.
+- Pages were rechecked on 2026-11-23. CDC/Ready.gov often return HTTP 403 to this VM's curl, so those were confirmed with a page fetch instead. A Đắk Lắk police reprint that did not open was dropped.
+- `python3 -m unittest knowledge.sources.test_validate_candidates -v`: **7/7 PASS**. No GPU job. Android remains HOLD. K1.2 is still blocked on human rights clearance.
