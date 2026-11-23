@@ -49,3 +49,8 @@ Hold out related translations/families together. Keep all approved evaluation it
 - [ ] Record immutable trial settings/manifest before R26.2.
 
 **Today: 0/420 populated, 0 approved, no new model run, no new paid AWS resource.**
+
+
+## Custodian tooling (23 Nov)
+
+See [review gate](REVIEW_GATE.md) for exact-schema/hash checks and blank private review templates. Use a paired percentile bootstrap with 10,000 resamples and seed 20261123; the script records both incomplete denominators and complete-pair descriptive statistics. Structural validation never establishes actual independence or authorizes inference. Exit 2 on the current blank roster is expected.

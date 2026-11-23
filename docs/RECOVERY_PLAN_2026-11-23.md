@@ -87,3 +87,8 @@ Owner authorized starting the plan. See [candidate preflight and blockers](../re
 ## R26.5 independent web checkpoint (23 Nov)
 
 [Consolidation report](R26_WEB_CONSOLIDATION_2026-11-23.md): UI integration from PR #29, focused local HTTP/DOM/calculator evidence; unapproved corpus still empty, actual Chromium recheck blocked. No model or source promotion and R26.2 remains HOLD.
+
+
+## R26.1 review-gate tooling (23 Nov)
+
+[Offline review gate](../research/r26/REVIEW_GATE.md) and private-input templates prepared; current blank roster is rejected. Synthetic bookkeeping exercised, no real model outputs or signed review. Remaining next actions: actual owner-authorized Gemma rights/access, independent custodian and content review, and independent secure runtime approval before cost preflight and R26.2.
