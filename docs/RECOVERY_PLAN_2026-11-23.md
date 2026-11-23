@@ -82,3 +82,8 @@ R26.1: prepare candidate manifest and rights/runtime findings; formalize an inde
 ## R26.1 implementation checkpoint (23 Nov 2026)
 
 Owner authorized starting the plan. See [candidate preflight and blockers](../research/r26/CANDIDATE_PREFLIGHT.md), [manifest](../research/r26/candidate_manifest.json), [independent evaluation protocol](../research/r26/EVALUATION_PROTOCOL.md) and [blank reviewer roster](../research/r26/reviewer_roster.csv). Add Unsloth Gemma as the closest comparator because Neeze used its mirror and configurations differ. Four original planned candidates plus one control; no model switch. R26.1 **PARTIAL / BLOCKED** on independent holdout, licensed access and secure runtime; R26.2 **HOLD**. No inference or spending.
+
+
+## R26.5 independent web checkpoint (23 Nov)
+
+[Consolidation report](R26_WEB_CONSOLIDATION_2026-11-23.md): UI integration from PR #29, focused local HTTP/DOM/calculator evidence; unapproved corpus still empty, actual Chromium recheck blocked. No model or source promotion and R26.2 remains HOLD.

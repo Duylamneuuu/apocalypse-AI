@@ -6,81 +6,110 @@
 <meta name="color-scheme" content="dark">
 <title>LastSignal — Offline AI</title>
 <style>
-:root {font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e9eef5;background:#0a1017}
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e8eef6;background:#0c1218;--line:#2a3a4c;--panel:#141c27;--ink:#9aabbc;--accent:#3b82f6}
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column}
-header{padding:20px 18px 14px;border-bottom:1px solid #233143;background:#111a25}
-h1{font-size:20px;letter-spacing:.03em;margin:0 0 5px}
-header p{color:#9eabb9;font-size:12px;margin:0}
-main{flex:1;min-height:0;width:min(100%,1100px);margin:0 auto;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:12px}
-.message{max-width:90%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
-.message.user{align-self:flex-end;background:#2459c4;color:white;border-bottom-right-radius:3px}
-.message.assistant{align-self:flex-start;background:#172432;border:1px solid #2a3a4e;border-bottom-left-radius:3px}
-.message.info{align-self:center;background:transparent;color:#8f9cab;text-align:center;font-size:12px}
-footer{border-top:1px solid #233143;background:#111a25;padding:12px max(14px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}
-.note{margin:0 0 10px;color:#b9a376;font-size:11px;line-height:1.4}
-form{display:flex;gap:8px;align-items:end}
-textarea{resize:vertical;min-height:48px;max-height:128px;background:#0b1520;border:1px solid #35465b;border-radius:12px;padding:13px;color:#fff;font:14px system-ui;flex:1}
-button{background:#3577ed;border:0;color:#fff;border-radius:12px;padding:15px;font-weight:700}
-button:disabled{opacity:.5}
-.status{font-size:11px;color:#9dabba;margin:8px 0 0}
-.modebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;color:#bfd0e5;font-size:12px}
-.modebar select{color:#ecf2fb;background:#0b1520;border:1px solid #35465b;border-radius:9px;padding:8px;min-width:205px;font-size:12px}
+.skip{position:absolute;left:12px;top:-48px;background:#fff;color:#102033;padding:8px 12px;border-radius:8px;z-index:5}
+.skip:focus{top:12px}
+header{padding:16px 16px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.title-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h1{font-size:20px;letter-spacing:.02em;margin:0 0 4px}
+.pilot{font-size:12px;color:#8eb0ea;font-weight:650}
+header p, .hint{color:var(--ink);font-size:12px;margin:0;line-height:1.45}
+main{flex:1;min-height:0;width:min(100%,920px);margin:0 auto;overflow-y:auto;padding:18px 14px 24px;display:flex;flex-direction:column;gap:12px}
+.message{max-width:min(92%,40rem);padding:12px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.message.user{align-self:flex-end;background:#2459c4;color:white;border-bottom-right-radius:4px}
+.message.assistant{align-self:flex-start;background:#172432;border:1px solid #2a3a4e;border-bottom-left-radius:4px}
+.message.pending{opacity:.8}
+.message.error{align-self:stretch;max-width:none;background:#2a1c1c;border:1px solid #6a3b3b;color:#f3d2d2}
+.message.info{align-self:center;max-width:42rem;background:transparent;color:#8f9cab;text-align:center;font-size:12px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:12px max(14px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}
+.note{margin:0 0 10px;color:#d7c39a;font-size:12px;line-height:1.4}
+form{display:flex;gap:8px;align-items:stretch}
+textarea{resize:vertical;min-height:52px;max-height:140px;background:#0b1520;border:1px solid #3d5168;border-radius:12px;padding:12px 13px;color:#fff;font:16px system-ui;flex:1}
+button, .header-tools a{background:var(--accent);border:0;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;min-height:44px}
+button:disabled{opacity:.55}
+.status{font-size:12px;color:#9dabba;margin:8px 0 0}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;color:#d5e2f0;font-size:13px}
+.modebar select, .lang-switch select, .catalog-filters select{color:#ecf2fb;background:#0b1520;border:1px solid #3d5168;border-radius:9px;padding:8px;min-height:40px;font:13px system-ui}
+.modebar select{min-width:min(100%,240px)}
 [hidden]{display:none!important}
-.library-button{margin-top:10px;background:#203853;padding:9px 12px;font-size:12px}
-#libraryPanel{flex:1;overflow-y:auto;padding:14px;background:#0a1017}
-.library-controls{display:flex;gap:8px;margin-bottom:14px}
-.library-controls input{flex:1;min-width:0;padding:12px;background:#0b1520;border:1px solid #35465b;border-radius:10px;color:white}
-.library-controls button{background:#2b4058;padding:12px}
-.catalog-filters{display:flex;gap:8px 14px;flex-wrap:wrap;margin:0 0 12px;color:#bfd0e5;font-size:12px}
+#libraryPanel{flex:1;overflow-y:auto;padding:14px;background:#0c1218}
+.library-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.library-controls input{flex:1;min-width:min(100%,180px);padding:12px;background:#0b1520;border:1px solid #3d5168;border-radius:10px;color:white;font:16px system-ui}
+.library-controls button, .header-tools button, .header-tools a, #cancelSend{background:#24384c}
+.catalog-filters{display:flex;gap:8px 14px;flex-wrap:wrap;margin:0 0 12px;color:#d5e2f0;font-size:13px}
 .catalog-filters label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.catalog-filters select{color:#ecf2fb;background:#0b1520;border:1px solid #35465b;border-radius:8px;padding:8px;max-width:100%;font:inherit}
 .library-card{background:#172432;border:1px solid #2a3a4e;border-radius:12px;padding:12px;margin:10px 0;font-size:14px;line-height:1.5}
-.library-card small{display:block;color:#90b7dd}
+.library-card small{display:block;color:#9ec0e4}
 .library-card p{margin:8px 0}
 .library-card a{color:#a9c9ff;font-size:12px}
-.library-meta{font-size:12px;color:#b9a376}
-header>h1,header>p,header>.header-tools,header>.model-indicator{max-width:1100px;margin-left:auto;margin-right:auto}
-footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
+.library-meta{font-size:12px;color:#d7c39a}
+.title-row, header>p, header>.header-tools, header>.model-indicator, header>.history-tools, header>.banner, footer>*{max-width:920px;margin-left:auto;margin-right:auto}
 .header-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.header-tools button{padding:9px 13px;background:#203853;font-size:12px;cursor:pointer}
-.header-tools button:hover{background:#2e4e73}
-.header-tools a{padding:9px 13px;background:#203853;border-radius:12px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;align-self:center}
-.header-tools a:hover{background:#2e4e73}
-.model-indicator{font-size:12px;color:#acc6df;margin-top:11px}
-.history-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:1100px;margin:10px auto 0;color:#bfd0e5;font-size:12px}
-.history-tools label{display:flex;align-items:center;gap:6px}
-.history-tools p{flex:1;min-width:200px;color:#9eabb9;line-height:1.45}
+.header-tools a{display:inline-flex;align-items:center;text-decoration:none}
+.header-tools button:hover, .header-tools a:hover, .library-controls button:hover{background:#314c66}
+.model-indicator{font-size:13px;color:#c5d7ea;margin-top:10px}
+.history-tools{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 14px;margin-top:10px;color:#d5e2f0;font-size:13px}
+.history-tools label{display:flex;align-items:center;gap:8px;min-height:32px}
+.history-tools p{color:var(--ink);line-height:1.45;margin:0}
+#historyCount{color:#c5d7ea}
+#historyStatus{flex-basis:100%}
+.lang-switch{display:flex;flex-direction:column;gap:4px;color:#c5d7ea;font-size:12px;flex:0 0 auto}
+.banner{margin-top:10px;padding:10px 12px;border-radius:10px;background:#3a2d18;color:#f3e2bc;border:1px solid #6d5830;font-size:13px}
+.banner.down{background:#3a2222;color:#f6d4d4;border-color:#6d3a3a}
 .message a{color:#a9c9ff}
+:focus-visible{outline:2px solid #9ec1ff;outline-offset:2px}
 @media(min-width:800px){
   h1{font-size:24px}
   header{padding:22px 28px 16px}
-  .message{max-width:72%;font-size:15px}
-  main{padding:24px 32px}
-  footer{padding:18px 26px}
-  textarea{font-size:15px;min-height:54px}
-  #libraryPanel{width:min(100%,1100px);margin:0 auto;padding:20px 32px}
+  main{padding:24px 8px 28px}
+  footer{padding:16px 28px 18px}
+  #libraryPanel{width:min(100%,920px);margin:0 auto;padding:8px 8px 24px}
 }
+@media(max-width:720px){
+  body{display:block}
+  main, #libraryPanel{min-height:220px;overflow:visible}
+  .title-row, .modebar, form{flex-direction:column;align-items:stretch}
+  .modebar select, .lang-switch select{width:100%}
+  .header-tools button, .header-tools a, .library-controls button{flex:1 1 140px}
+  .message{max-width:100%}
+  footer{padding-bottom:max(20px, env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.message.pending{opacity:1}}
 </style>
 </head>
 <body>
+<a class="skip" id="skipLink" href="#prompt">Tới ô câu hỏi</a>
 <header>
-<h1>LastSignal <span style="font-size:12px;color:#80a5e8">/ OFFLINE PILOT</span></h1>
-<p>AI nhỏ chạy trên thiết bị · Không cần API cloud khi model đã tải</p>
+<div class="title-row">
+  <div>
+    <h1>LastSignal <span class="pilot">/ OFFLINE PILOT</span></h1>
+    <p id="tagline">AI nhỏ chạy trên thiết bị · Không cần API cloud khi model đã tải</p>
+  </div>
+  <label class="lang-switch" for="uiLang"><span id="uiLangCaption">Ngôn ngữ giao diện</span>
+    <select id="uiLang">
+      <option value="vi" selected>Tiếng Việt</option>
+      <option value="en">English</option>
+    </select>
+  </label>
+</div>
 <div class="header-tools">
   <button type="button" id="clearChat">Xóa đoạn chat</button>
   <button type="button" id="exportChat">Xuất JSON</button>
-  <button type="button" class="library-button" id="browseLibrary">Mở thư viện offline</button>
+  <button type="button" id="browseLibrary">Mở thư viện offline</button>
   <a id="openCalculator" href="/calculator" target="_blank" rel="noopener">Máy tính offline</a>
 </div>
 <div class="history-tools">
-  <label><input type="checkbox" id="saveChat"> Lưu chat trên trình duyệt này</label>
-  <p id="historyStatus" role="status">Mặc định chỉ lưu trong phiên. Không bật trên máy dùng chung. Lưu/xuất tối đa 50 lượt gần nhất.</p>
+  <label><input type="checkbox" id="saveChat"> <span id="saveChatLabel">Lưu chat trên trình duyệt này</span></label>
+  <p id="historyCount">0 lượt trong phiên này</p>
+  <p id="historyStatus" role="status">Chỉ lưu trong phiên. Không bật trên máy dùng chung. Lưu/xuất tối đa 50 lượt gần nhất.</p>
 </div>
 <p class="model-indicator" id="modelStatus" role="status" aria-live="polite">Đang kiểm tra model cục bộ...</p>
+<p id="connectionBanner" class="banner" role="status" hidden></p>
 </header>
 <main id="messages" aria-live="polite">
-<div class="message info">Đây là bản thử nghiệm. Không dùng để quyết định an toàn thực tế về nước, thức ăn, sức khỏe hoặc cứu hộ.</div>
+<div class="message info" id="introNote">Đây là bản thử nghiệm. Không dùng để quyết định an toàn thực tế về nước, thức ăn, sức khỏe hoặc cứu hộ.</div>
 </main>
 <section id="libraryPanel" hidden aria-label="Thư viện kiến thức lưu trên máy">
   <div class="library-controls">
@@ -90,13 +119,13 @@ footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
     <button type="button" id="closeLibrary">Đóng</button>
   </div>
   <div class="library-controls">
-    <input id="librarySearch" type="search" placeholder="Tìm tài liệu gốc hoặc đoạn trích..." aria-label="Tìm tài liệu offline">
+    <input id="librarySearch" type="search" placeholder="Tìm đoạn trích trong tài liệu gốc..." aria-label="Tìm tài liệu offline">
   </div>
   <div id="catalogFilters" class="catalog-filters" hidden aria-label="Lọc danh mục nguồn">
-    <label for="catalogRegion">Khu vực nhà phát hành
+    <label for="catalogRegion"><span id="catalogRegionLabel">Khu vực nhà phát hành</span>
       <select id="catalogRegion"><option value="all">Tất cả / All</option><option value="US">Hoa Kỳ / United States</option><option value="NZ">New Zealand</option><option value="PRODUCT">Tài liệu sản phẩm / Product docs</option></select>
     </label>
-    <label for="catalogLanguage">Ngôn ngữ nguồn
+    <label for="catalogLanguage"><span id="catalogLanguageLabel">Ngôn ngữ nguồn</span>
       <select id="catalogLanguage"><option value="all">Tất cả / All</option><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="und">Chưa xác minh / Unknown</option></select>
     </label>
   </div>
@@ -104,12 +133,14 @@ footer>*{max-width:1100px;margin-left:auto;margin-right:auto}
   <div id="libraryItems"></div>
 </section>
 <footer id="chatFooter">
-<p class="note">⚠️ AI có thể sai. Không phải hướng dẫn cứu hộ hoặc tư vấn y tế được chứng nhận.</p>
-<div class="modebar"><label for="mode">Chế độ offline</label><select id="mode" aria-label="Chọn chế độ offline"><option value="auto" selected>AI + tài liệu (tự động)</option><option value="ai_only">AI tự trả lời</option><option value="library">Tra cứu thư viện</option></select></div>
+<p class="note" id="warningNote">⚠️ AI có thể sai. Không phải hướng dẫn cứu hộ hoặc tư vấn y tế được chứng nhận.</p>
+<div class="modebar"><label for="mode" id="modeLabel">Chế độ offline</label><select id="mode" aria-label="Chọn chế độ offline"><option value="auto" selected>AI + tài liệu (tự động)</option><option value="ai_only">AI tự trả lời</option><option value="library">Tra cứu thư viện</option></select></div>
 <form id="chat">
 <textarea id="prompt" placeholder="Hỏi một tình huống giả định..." required maxlength="1800" aria-label="Câu hỏi"></textarea>
 <button id="send" type="submit">Gửi</button>
+<button id="cancelSend" type="button" hidden>Hủy</button>
 </form>
+<p class="hint" id="keyboardHint">Ctrl+Enter gửi · Esc đóng thư viện hoặc hủy lượt đang chờ</p>
 <div class="status" id="status">Chạy cục bộ trên 127.0.0.1:8000 · Ctrl+Enter để gửi · Chưa kết nối</div>
 </footer>
 <script>
@@ -119,6 +150,7 @@ const messages = document.getElementById("messages");
 const form = document.getElementById("chat");
 const input = document.getElementById("prompt");
 const send = document.getElementById("send");
+const cancelSend = document.getElementById("cancelSend");
 const status = document.getElementById("status");
 const modeSelect = document.getElementById("mode");
 const browseButton = document.getElementById("browseLibrary");
@@ -138,18 +170,26 @@ const clearChat = document.getElementById("clearChat");
 const exportChat = document.getElementById("exportChat");
 const saveChat = document.getElementById("saveChat");
 const historyStatus = document.getElementById("historyStatus");
+const historyCount = document.getElementById("historyCount");
 const modelStatus = document.getElementById("modelStatus");
+const connectionBanner = document.getElementById("connectionBanner");
+const uiLangSelect = document.getElementById("uiLang");
 const STORAGE_KEY = "lastsignal.local-chat.v1";
+const LANG_KEY = "lastsignal.ui-lang.v1";
 const MAX_HISTORY = 100; // 50 completed user/assistant pairs, never an unfinished request.
 const MAX_STORED_CHARS = 500000;
-const NO_SAVE = "Chỉ lưu trong phiên. Không bật trên máy dùng chung. Lưu/xuất tối đa 50 lượt gần nhất.";
-const SAVED = "Lưu văn bản trong bộ nhớ trình duyệt này (không mã hóa, không đồng bộ cloud). Tắt ô hoặc xóa đoạn chat để xóa bản lưu. AI chỉ dùng ngữ cảnh gần nhất.";
+let uiLang = "vi";
+let historyState = "session";
+let statusState = {key:"boot"};
+let busy = false;
+let activeController = null;
 let offlineCards = [];
 let linkCatalog = [];
 let libraryView = "approved";
 let searchSerial = 0;
 const REGION_LABELS = Object.freeze({US:"Hoa Kỳ / United States", NZ:"New Zealand", PRODUCT:"Tài liệu sản phẩm / Product docs"});
 const LANGUAGE_LABELS = Object.freeze({vi:"Tiếng Việt", en:"English", und:"Chưa xác minh / Unknown"});
+function tx(viText, enText) { return uiLang === "en" ? enText : viText; }
 
 function sessionPayload() {
   return {format:"lastsignal-session-v1", local_only:true,
@@ -162,14 +202,63 @@ function validateSession(value) {
   return value.messages.every((item,i)=>item && item.role === (i%2 ? "assistant" : "user") &&
     typeof item.content === "string" && item.content.trim() && item.content.length <= (i%2 ? 8000 : 1800));
 }
+function renderHistory() {
+  const copy = {
+    session: tx("Chỉ lưu trong phiên. Không bật trên máy dùng chung. Lưu/xuất tối đa 50 lượt gần nhất.",
+      "Kept for this visit only. Leave this off on a shared computer. Save or export keeps at most 50 recent turns."),
+    saved: tx("Lưu văn bản trong bộ nhớ trình duyệt này (không mã hóa, không đồng bộ cloud). Tắt ô hoặc xóa đoạn chat để xóa bản lưu. AI chỉ dùng ngữ cảnh gần nhất.",
+      "Text is stored in this browser (not encrypted, not synced to the cloud). Uncheck the box or clear the chat to delete it. The AI only uses the latest context."),
+    deleteFailed: tx("Không thể xác nhận đã xóa bản lưu. Hãy xóa dữ liệu trang trong cài đặt trình duyệt.",
+      "Could not confirm the saved copy was deleted. Clear site data in the browser settings."),
+    saveFailed: tx("Không lưu được lịch sử; đã tắt lưu và xóa bản lưu cũ. Đoạn chat vẫn còn trong phiên này.",
+      "Could not save history; saving is off and the old copy was removed. This visit's chat is still on screen."),
+    corrupt: tx("Bản lưu không hợp lệ hoặc không đọc được; đã xóa bản lưu và tắt lưu tự động.",
+      "The saved copy was invalid or unreadable; it was deleted and automatic saving is off."),
+    stale: tx("Bộ nhớ thay đổi ở tab khác. Đã dừng lưu ở tab này; tải lại để đọc bản lưu hiện tại.",
+      "Storage changed in another tab. Saving stopped here; reload to read the current copy.")
+  };
+  historyStatus.textContent = copy[historyState] || copy.session;
+  const turns = history.length / 2;
+  historyCount.textContent = uiLang === "en"
+    ? turns + (turns === 1 ? " turn in this session" : " turns in this session")
+    : turns + " lượt trong phiên này";
+}
+function renderStatus() {
+  const key = statusState.key;
+  const extra = statusState.extra || "";
+  const copy = {
+    boot: tx("Chạy cục bộ trên 127.0.0.1:8000 · Ctrl+Enter để gửi · Chưa kết nối",
+      "Running locally on 127.0.0.1:8000 · Ctrl+Enter to send · Not connected"),
+    cleared: tx("Đoạn chat đã được xóa", "Chat cleared"),
+    exportEmpty: tx("Chưa có cuộc trò chuyện để xuất", "No conversation to export yet"),
+    exported: tx("Đã xuất JSON trên thiết bị; không gửi dữ liệu lên máy chủ bên ngoài",
+      "JSON exported on this device; nothing was sent to an outside server"),
+    running: tx("Đang chạy suy luận cục bộ...", "Running local inference..."),
+    guard: tx("Phản hồi cảnh báo cố định (không dùng AI)", "Fixed warning response (AI not used)"),
+    library: tx("Đọc thẻ kiến thức lưu trên máy; không gọi model", "Read cards stored on this device; the model was not called"),
+    retrieval: tx("AI + đoạn trích gốc offline có hồ sơ nguồn; không gửi tới AWS",
+      "AI plus offline original passages with a source record; nothing sent to AWS"),
+    ai: tx("Model AI tự trả lời offline; không gửi tới AWS", "The AI model answered offline; nothing sent to AWS"),
+    unavailable: tx("Local model chưa sẵn sàng", "Local model is not ready"),
+    cancelled: tx("Đã hủy lượt này. Câu hỏi không được lưu thành câu trả lời.",
+      "This turn was cancelled. The question was not stored as a reply.")
+  };
+  status.textContent = copy[key] || extra;
+}
+function setStatus(key, extra) {
+  statusState = {key, extra};
+  renderStatus();
+}
 function deleteSavedChat() {
   saveChat.checked = false;
   try {
     window.localStorage.removeItem(STORAGE_KEY);
-    historyStatus.textContent = NO_SAVE;
+    historyState = "session";
+    renderHistory();
     return true;
   } catch (_) {
-    historyStatus.textContent = "Không thể xác nhận đã xóa bản lưu. Hãy xóa dữ liệu trang trong cài đặt trình duyệt.";
+    historyState = "deleteFailed";
+    renderHistory();
     return false;
   }
 }
@@ -180,16 +269,20 @@ function persistChat() {
     const raw = JSON.stringify(payload);
     if (!validateSession(payload) || raw.length > MAX_STORED_CHARS) throw Error("Lịch sử quá lớn");
     window.localStorage.setItem(STORAGE_KEY, raw);
-    historyStatus.textContent = SAVED;
+    historyState = "saved";
+    renderHistory();
   } catch (_) {
-    if (deleteSavedChat()) historyStatus.textContent = "Không lưu được lịch sử; đã tắt lưu và xóa bản lưu cũ. Đoạn chat vẫn còn trong phiên này.";
+    if (deleteSavedChat()) {
+      historyState = "saveFailed";
+      renderHistory();
+    }
   }
 }
 function restoreChat() {
   saveChat.checked = false;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === null) return;
+    if (raw === null) { renderHistory(); return; }
     if (raw.length > MAX_STORED_CHARS) throw Error("Lịch sử quá lớn");
     const saved = JSON.parse(raw);
     if (!validateSession(saved)) throw Error("Lịch sử không hợp lệ");
@@ -197,12 +290,17 @@ function restoreChat() {
     modeSelect.value = saved.mode;
     for (const item of saved.messages) history.push({role:item.role,content:item.content});
     if (history.length) {
-      bubble("info", "Đã đọc lịch sử văn bản lưu cục bộ. Nguồn tham khảo và trạng thái cảnh báo cũ không được khôi phục hoặc kiểm chứng lại. AI có thể sai.");
+      bubble("info", tx("Đã đọc lịch sử văn bản lưu cục bộ. Nguồn tham khảo và trạng thái cảnh báo cũ không được khôi phục hoặc kiểm chứng lại. AI có thể sai.",
+        "Restored locally saved text. Old citations and warning state were not restored or rechecked. The AI can be wrong."));
       for (const item of history) bubble(item.role,item.content);
     }
-    historyStatus.textContent = SAVED;
+    historyState = "saved";
+    renderHistory();
   } catch (_) {
-    if (deleteSavedChat()) historyStatus.textContent = "Bản lưu không hợp lệ hoặc không đọc được; đã xóa bản lưu và tắt lưu tự động.";
+    if (deleteSavedChat()) {
+      historyState = "corrupt";
+      renderHistory();
+    }
   }
 }
 // Limit inference input separately from visible and exportable history: 5 recent
@@ -219,6 +317,70 @@ function chatBody(text, mode) {
   }
   return JSON.stringify({messages:context,mode});
 }
+function applyChrome() {
+  document.documentElement?.setAttribute?.("lang", uiLang === "en" ? "en" : "vi");
+  if ("title" in document) document.title = tx("LastSignal — Offline AI", "LastSignal — Offline AI");
+  document.getElementById("skipLink").textContent = tx("Tới ô câu hỏi", "Skip to question");
+  document.getElementById("tagline").textContent = tx(
+    "AI nhỏ chạy trên thiết bị · Không cần API cloud khi model đã tải",
+    "Small on-device AI · No cloud API once the model is loaded");
+  document.getElementById("uiLangCaption").textContent = tx("Ngôn ngữ giao diện", "Interface language");
+  uiLangSelect.setAttribute?.("aria-label", tx("Ngôn ngữ giao diện", "Interface language"));
+  clearChat.textContent = tx("Xóa đoạn chat", "Clear chat");
+  exportChat.textContent = tx("Xuất JSON", "Export JSON");
+  browseButton.textContent = tx("Mở thư viện offline", "Open offline library");
+  document.getElementById("openCalculator").textContent = tx("Máy tính offline", "Offline calculator");
+  document.getElementById("saveChatLabel").textContent = tx("Lưu chat trên trình duyệt này", "Save chat in this browser");
+  const intro = document.getElementById("introNote");
+  if (intro) intro.textContent = tx(
+    "Đây là bản thử nghiệm. Không dùng để quyết định an toàn thực tế về nước, thức ăn, sức khỏe hoặc cứu hộ.",
+    "This is an experiment. Do not use it to decide real safety questions about water, food, health, or rescue.");
+  showApproved.textContent = tx("Tài liệu gốc đã duyệt", "Approved original documents");
+  showDraft.textContent = tx("Thẻ AI bản nháp", "Draft AI cards");
+  showCatalog.textContent = tx("Danh mục nguồn", "Source catalog");
+  closeLibraryButton.textContent = tx("Đóng", "Close");
+  document.getElementById("catalogRegionLabel").textContent = tx("Khu vực nhà phát hành", "Publisher region");
+  document.getElementById("catalogLanguageLabel").textContent = tx("Ngôn ngữ nguồn", "Source language");
+  document.getElementById("warningNote").textContent = tx(
+    "⚠️ AI có thể sai. Không phải hướng dẫn cứu hộ hoặc tư vấn y tế được chứng nhận.",
+    "⚠️ The AI can be wrong. This is not certified rescue guidance or medical advice.");
+  document.getElementById("modeLabel").textContent = tx("Chế độ offline", "Offline mode");
+  modeSelect.setAttribute?.("aria-label", tx("Chọn chế độ offline", "Choose offline mode"));
+  if (modeSelect.options) {
+    const labels = {
+      auto: tx("AI + tài liệu (tự động)", "AI + documents (automatic)"),
+      ai_only: tx("AI tự trả lời", "AI answers alone"),
+      library: tx("Tra cứu thư viện", "Library lookup")
+    };
+    for (const option of modeSelect.options) {
+      if (labels[option.value]) option.textContent = labels[option.value];
+    }
+  }
+  input.placeholder = tx("Hỏi một tình huống giả định...", "Ask a hypothetical situation...");
+  input.setAttribute?.("aria-label", tx("Câu hỏi", "Question"));
+  librarySearch.placeholder = libraryView === "draft"
+    ? tx("Lọc các thẻ AI bản nháp...", "Filter draft AI cards...")
+    : libraryView === "catalog"
+    ? tx("Tìm tên nguồn, tổ chức hoặc chủ đề...", "Search source name, organization, or topic...")
+    : tx("Tìm đoạn trích trong tài liệu gốc...", "Search passages in original documents...");
+  librarySearch.setAttribute?.("aria-label", tx("Tìm tài liệu offline", "Search offline documents"));
+  document.getElementById("keyboardHint").textContent = tx(
+    "Ctrl+Enter gửi · Esc đóng thư viện hoặc hủy lượt đang chờ",
+    "Ctrl+Enter sends · Esc closes the library or cancels the turn in progress");
+  renderSendButton();
+  renderHistory();
+  renderStatus();
+}
+function renderSendButton() {
+  send.textContent = busy ? tx("Đang gửi…", "Sending…") : tx("Gửi", "Send");
+  cancelSend.textContent = tx("Hủy", "Cancel");
+  cancelSend.hidden = !busy;
+}
+function loadUiLang() {
+  try { uiLang = window.localStorage.getItem(LANG_KEY) === "en" ? "en" : "vi"; }
+  catch (_) { uiLang = "vi"; }
+  uiLangSelect.value = uiLang;
+}
 saveChat.addEventListener("change",()=>{
   if (saveChat.checked) persistChat();
   else deleteSavedChat();
@@ -227,22 +389,46 @@ saveChat.addEventListener("change",()=>{
 window.addEventListener("storage",event=>{
   if ((event.key === STORAGE_KEY || event.key === null) && saveChat.checked) {
     saveChat.checked = false;
-    historyStatus.textContent = "Bộ nhớ thay đổi ở tab khác. Đã dừng lưu ở tab này; tải lại để đọc bản lưu hiện tại.";
+    historyState = "stale";
+    renderHistory();
   }
 });
+uiLangSelect.addEventListener("change", () => {
+  uiLang = uiLangSelect.value === "en" ? "en" : "vi";
+  try { window.localStorage.setItem(LANG_KEY, uiLang); } catch (_) {}
+  applyChrome();
+  refreshModelStatus();
+  if (!libraryPanel.hidden) {
+    if (libraryView === "draft") renderDraftLibrary();
+    else if (libraryView === "catalog") renderLinkCatalog();
+    else renderApprovedLibrary();
+  }
+});
+loadUiLang();
 restoreChat();
+applyChrome();
 
 async function refreshModelStatus() {
   try {
     const response = await fetch("/model/status", {cache: "no-store"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     const details = await response.json();
-    if (details.local_only !== true) throw new Error("Nguồn trạng thái không hợp lệ");
+    if (details.local_only !== true) throw new Error(tx("Nguồn trạng thái không hợp lệ", "Invalid status source"));
     modelStatus.textContent = details.model_ready
-      ? "● AI Qwen3-0.6B cục bộ đã sẵn sàng"
-      : "○ AI cục bộ chưa chạy — vẫn có thể mở thư viện";
+      ? tx("● AI Qwen3-0.6B cục bộ đã sẵn sàng", "● Local Qwen3-0.6B is ready")
+      : tx("○ AI cục bộ chưa chạy — vẫn có thể mở thư viện", "○ Local AI is not running — the library still opens");
+    connectionBanner.className = "banner";
+    connectionBanner.hidden = !!details.model_ready;
+    if (!details.model_ready) connectionBanner.textContent = tx(
+      "Model cục bộ chưa chạy. Thư viện offline vẫn mở được; câu trả lời AI sẽ báo lỗi kết nối.",
+      "The local model is not running. The offline library still opens; an AI reply will show a connection error.");
   } catch (_) {
-    modelStatus.textContent = "○ Chưa kết nối được với web bridge cục bộ";
+    modelStatus.textContent = tx("○ Chưa kết nối được với web bridge cục bộ", "○ Not connected to the local web bridge");
+    connectionBanner.className = "banner down";
+    connectionBanner.hidden = false;
+    connectionBanner.textContent = tx(
+      "Không kết nối được web bridge cục bộ tại 127.0.0.1:8000.",
+      "Could not connect to the local web bridge at 127.0.0.1:8000.");
   }
 }
 clearChat.addEventListener("click", () => {
@@ -250,13 +436,17 @@ clearChat.addEventListener("click", () => {
   history.length = 0;
   messages.replaceChildren();
   const erased = deleteSavedChat();
-  bubble("info", erased ? "Đã xóa đoạn chat trong phiên và bản lưu trình duyệt." : "Đã xóa đoạn chat trong phiên; không xác nhận được xóa bản lưu trình duyệt.");
-  status.textContent = "Đoạn chat đã được xóa";
+  bubble("info", erased
+    ? tx("Đã xóa đoạn chat trong phiên và bản lưu trình duyệt.", "Cleared this visit's chat and the browser's saved copy.")
+    : tx("Đã xóa đoạn chat trong phiên; không xác nhận được xóa bản lưu trình duyệt.",
+      "Cleared this visit's chat; deletion of the browser copy could not be confirmed."));
+  setStatus("cleared");
+  renderHistory();
   input.focus();
 });
 exportChat.addEventListener("click", () => {
   if (!history.length) {
-    status.textContent = "Chưa có cuộc trò chuyện để xuất";
+    setStatus("exportEmpty");
     return;
   }
   const payload = sessionPayload();
@@ -269,14 +459,23 @@ exportChat.addEventListener("click", () => {
   anchor.click();
   anchor.remove();
   URL.revokeObjectURL(downloadUrl);
-  status.textContent = "Đã xuất JSON trên thiết bị; không gửi dữ liệu lên máy chủ bên ngoài";
+  setStatus("exported");
 });
 input.addEventListener("keydown", event => {
   if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
     event.preventDefault();
-    form.requestSubmit();
+    return form.requestSubmit();
   }
 });
+window.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  if (activeController) {
+    activeController.abort();
+    return;
+  }
+  if (!libraryPanel.hidden) closeLibrary();
+});
+cancelSend.addEventListener("click", () => { if (activeController) activeController.abort(); });
 window.addEventListener("focus", refreshModelStatus);
 refreshModelStatus();
 
@@ -287,8 +486,9 @@ function renderDraftLibrary() {
   const search = normalizeLibrary(librarySearch.value.trim());
   const selected = offlineCards.filter(card =>
     normalizeLibrary([card.id, card.category, card.claim].join(" ")).includes(search));
-  libraryMeta.textContent = selected.length + " / " + offlineCards.length +
-    " thẻ trên thiết bị · Bản nháp chưa thẩm định; liên kết nguồn gốc có thể cần Internet";
+  libraryMeta.textContent = tx(
+    selected.length + " / " + offlineCards.length + " thẻ trên thiết bị · Bản nháp chưa thẩm định; liên kết nguồn gốc có thể cần Internet",
+    selected.length + " / " + offlineCards.length + " cards on this device · Unreviewed draft; source links may need the Internet");
   libraryItems.replaceChildren();
   for (const card of selected) {
     const article = document.createElement("article");
@@ -303,7 +503,7 @@ function renderDraftLibrary() {
       sourceLink.href = card.source_url;
       sourceLink.target = "_blank";
       sourceLink.rel = "noopener noreferrer";
-      sourceLink.textContent = "Nguồn gốc trực tuyến (cần kết nối mạng)";
+      sourceLink.textContent = tx("Nguồn gốc trực tuyến (cần kết nối mạng)", "Online source (needs a network connection)");
       article.appendChild(sourceLink);
     }
     libraryItems.appendChild(article);
@@ -319,18 +519,22 @@ function addLibrarySourceLink(article, url, title) {
   article.appendChild(link);
 }
 function documentScopeText(item) {
-  const lang = LANGUAGE_LABELS[item.language] || item.language || "Chưa xác minh";
+  const lang = LANGUAGE_LABELS[item.language] || item.language || tx("Chưa xác minh", "Not verified");
   const scope = item.applicability_kind === "REGION_SPECIFIC"
-    ? "Phạm vi khu vực đã ghi nhận: " + (item.applicability_regions || []).join(", ")
-    : "Thông tin chung; không phải xác nhận áp dụng toàn cầu";
+    ? tx("Phạm vi khu vực đã ghi nhận: ", "Recorded regional scope: ") + (item.applicability_regions || []).join(", ")
+    : tx("Thông tin chung; không phải xác nhận áp dụng toàn cầu", "General information; not a confirmation of worldwide applicability");
   const use = item.context_use === "ORDINARY_CONTEXT_REVIEWED"
-    ? "Có hồ sơ riêng cho ngữ cảnh AI thông thường" : "Chỉ đọc thủ công; không đưa vào AI";
-  return "Nhà phát hành: " + (item.publisher_region || "Chưa xác minh") + " · Ngôn ngữ: " + lang +
-    " · " + scope + " · " + use + (item.scope_note ? " · " + item.scope_note : "");
+    ? tx("Có hồ sơ riêng cho ngữ cảnh AI thông thường", "Separate record for ordinary AI context")
+    : tx("Chỉ đọc thủ công; không đưa vào AI", "Manual reading only; not sent to the AI");
+  const publisher = tx("Nhà phát hành: ", "Publisher: ") + (item.publisher_region || tx("Chưa xác minh", "Not verified"));
+  const language = tx("Ngôn ngữ: ", "Language: ") + lang;
+  return publisher + " · " + language + " · " + scope + " · " + use + (item.scope_note ? " · " + item.scope_note : "");
 }
 function renderOriginalSearchMatches(matches) {
   libraryItems.replaceChildren();
-  libraryMeta.textContent = matches.length + " đoạn trích gốc phù hợp · Chỉ hiển thị nguồn có hồ sơ quyền sử dụng và rà soát";
+  libraryMeta.textContent = tx(
+    matches.length + " đoạn trích gốc phù hợp · Chỉ hiển thị nguồn có hồ sơ quyền sử dụng và rà soát",
+    matches.length + " matching original passages · Only sources with a rights and review record are shown");
   for (const p of matches) {
     const article = document.createElement("article");
     article.className = "library-card";
@@ -341,7 +545,7 @@ function renderOriginalSearchMatches(matches) {
     const excerpt = document.createElement("p");
     excerpt.textContent = p.claim;
     article.append(title, scope, excerpt);
-    addLibrarySourceLink(article, p.url, "Nguồn xuất bản gốc (cần mạng để mở trang)");
+    addLibrarySourceLink(article, p.url, tx("Nguồn xuất bản gốc (cần mạng để mở trang)", "Original publication (needs a network to open)"));
     libraryItems.appendChild(article);
   }
 }
@@ -350,7 +554,7 @@ async function showDocument(documentId, article) {
     const response = await fetch("/library/documents/" + encodeURIComponent(documentId), {cache:"no-store"});
     if (!response.ok) throw Error("HTTP " + response.status);
     const data = await response.json();
-    if (!data.local_only || !data.document) throw Error("Tài liệu không hợp lệ");
+    if (!data.local_only || !data.document) throw Error(tx("Tài liệu không hợp lệ", "Invalid document"));
     const body = document.createElement("div");
     for (const part of data.document.passages) {
       const section = document.createElement("small");
@@ -361,56 +565,60 @@ async function showDocument(documentId, article) {
     }
     article.appendChild(body);
   } catch (error) {
-    libraryMeta.textContent = "Không mở được nội dung offline: " + error.message;
+    libraryMeta.textContent = tx("Không mở được nội dung offline: ", "Could not open offline content: ") + error.message;
   }
 }
 function renderApprovedDocuments(documents) {
   libraryItems.replaceChildren();
-  libraryMeta.textContent = documents.length + " tài liệu gốc offline có hồ sơ quyền sử dụng và rà soát; không có tài liệu nghĩa là bộ nguồn chưa được duyệt";
+  libraryMeta.textContent = tx(
+    documents.length + " tài liệu gốc offline có hồ sơ quyền sử dụng và rà soát; không có tài liệu nghĩa là bộ nguồn chưa được duyệt",
+    documents.length + " offline original documents with a rights and review record; none means the source pack is not approved yet");
   if (!documents.length) {
     const empty = document.createElement("p");
-    empty.textContent = "Chưa có tài liệu gốc nào được duyệt để lưu offline. Có thể xem riêng 25 thẻ AI bản nháp, nhưng đó không phải tài liệu đã được xác minh.";
+    empty.textContent = tx(
+      "Chưa có tài liệu gốc nào được duyệt để lưu offline. Có thể xem riêng 25 thẻ AI bản nháp, nhưng đó không phải tài liệu đã được xác minh.",
+      "No original document is approved for offline storage yet. The 25 draft AI cards can be opened separately; they are not verified documents.");
     libraryItems.appendChild(empty);
   }
   for (const doc of documents) {
     const article = document.createElement("article");
     article.className = "library-card";
     const title = document.createElement("small");
-    title.textContent = doc.publisher + " · " + doc.title + " (" + doc.passages_count + " đoạn)";
+    title.textContent = doc.publisher + " · " + doc.title + " (" + doc.passages_count + tx(" đoạn)", " passages)");
     const scope = document.createElement("small");
     scope.textContent = documentScopeText(doc);
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = "Đọc nội dung lưu offline";
+    button.textContent = tx("Đọc nội dung lưu offline", "Read stored offline text");
     button.addEventListener("click", async () => {
       button.disabled = true;
       await showDocument(doc.document_id, article);
     });
     article.append(title, scope, button);
-    addLibrarySourceLink(article, doc.source_url, "Trang xuất bản chính thức");
+    addLibrarySourceLink(article, doc.source_url, tx("Trang xuất bản chính thức", "Official publication page"));
     libraryItems.appendChild(article);
   }
 }
 async function renderApprovedLibrary() {
   const ticket = ++searchSerial;
   const query = librarySearch.value.trim();
-  libraryMeta.textContent = "Đang tìm trong tài liệu gốc trên thiết bị...";
+  libraryMeta.textContent = tx("Đang tìm trong tài liệu gốc trên thiết bị...", "Searching original documents on this device...");
   try {
     const endpoint = query ? "/library/search?q=" + encodeURIComponent(query.slice(0,500)) : "/library/documents";
     const response = await fetch(endpoint, {cache:"no-store"});
     if (!response.ok) throw Error("HTTP " + response.status);
     const data = await response.json();
     if (ticket !== searchSerial || libraryView !== "approved") return;
-    if (!data.local_only) throw Error("Nguồn thư viện không phải cục bộ");
+    if (!data.local_only) throw Error(tx("Nguồn thư viện không phải cục bộ", "Library source is not local"));
     if (query) {
-      if (!Array.isArray(data.matches)) throw Error("Dữ liệu trích dẫn sai định dạng");
+      if (!Array.isArray(data.matches)) throw Error(tx("Dữ liệu trích dẫn sai định dạng", "Citation data has the wrong format"));
       renderOriginalSearchMatches(data.matches);
     } else {
-      if (!Array.isArray(data.documents)) throw Error("Danh mục nguồn không hợp lệ");
+      if (!Array.isArray(data.documents)) throw Error(tx("Danh mục nguồn không hợp lệ", "Source catalog is invalid"));
       renderApprovedDocuments(data.documents);
     }
   } catch (error) {
-    if (ticket === searchSerial) libraryMeta.textContent = "Không đọc được tài liệu offline: " + error.message;
+    if (ticket === searchSerial) libraryMeta.textContent = tx("Không đọc được tài liệu offline: ", "Could not read offline documents: ") + error.message;
   }
 }
 async function showDraftLibrary() {
@@ -418,17 +626,17 @@ async function showDraftLibrary() {
   catalogFilters.hidden = true;
   ++searchSerial;
   librarySearch.value = "";
-  librarySearch.placeholder = "Lọc các thẻ AI bản nháp...";
-  libraryMeta.textContent = "Đang đọc các thẻ AI chưa thẩm định...";
+  librarySearch.placeholder = tx("Lọc các thẻ AI bản nháp...", "Filter draft AI cards...");
+  libraryMeta.textContent = tx("Đang đọc các thẻ AI chưa thẩm định...", "Reading unreviewed AI cards...");
   try {
     const response = await fetch("/library/cards", {cache:"no-store"});
     if (!response.ok) throw Error("HTTP " + response.status);
     const data = await response.json();
-    if (!data.local_only || !Array.isArray(data.cards)) throw Error("Dữ liệu nháp không hợp lệ");
+    if (!data.local_only || !Array.isArray(data.cards)) throw Error(tx("Dữ liệu nháp không hợp lệ", "Invalid draft data"));
     offlineCards = data.cards;
     if (libraryView === "draft") renderDraftLibrary();
   } catch (error) {
-    libraryMeta.textContent = "Không đọc được thẻ AI bản nháp: " + error.message;
+    libraryMeta.textContent = tx("Không đọc được thẻ AI bản nháp: ", "Could not read draft AI cards: ") + error.message;
   }
 }
 function renderLinkCatalog() {
@@ -438,8 +646,9 @@ function renderLinkCatalog() {
     (catalogLanguage.value === "all" || item.source_language === catalogLanguage.value) &&
     normalizeLibrary([item.id, item.title, item.publisher, item.topic_title_vi,
       REGION_LABELS[item.publisher_region], LANGUAGE_LABELS[item.source_language]].join(" ")).includes(query));
-  libraryMeta.textContent = selected.length + " / " + linkCatalog.length +
-    " nguồn ứng viên · Chỉ danh mục liên kết, chưa duyệt nội dung gốc; mở trang cần mạng. Ngôn ngữ và khu vực phát hành không xác nhận phạm vi áp dụng; hãy kiểm tra thông tin địa phương.";
+  libraryMeta.textContent = tx(
+    selected.length + " / " + linkCatalog.length + " nguồn ứng viên · Chỉ danh mục liên kết, chưa duyệt nội dung gốc; mở trang cần mạng. Ngôn ngữ và khu vực phát hành không xác nhận phạm vi áp dụng; hãy kiểm tra thông tin địa phương.",
+    selected.length + " / " + linkCatalog.length + " candidate sources · Link catalog only, original text not approved; opening a page needs a network. Publisher language and region do not confirm where it applies; check local information.");
   libraryItems.replaceChildren();
   for (const item of selected) {
     const article = document.createElement("article");
@@ -449,15 +658,18 @@ function renderLinkCatalog() {
     const name = document.createElement("p");
     name.textContent = item.title;
     const scope = document.createElement("small");
-    scope.textContent = "Nguồn: " + (REGION_LABELS[item.publisher_region] || "Chưa xác minh") +
-      " · Ngôn ngữ: " + (LANGUAGE_LABELS[item.source_language] || "Chưa xác minh") +
-      " · Chưa rà soát phạm vi áp dụng";
+    scope.textContent = tx("Nguồn: ", "Source: ") + (REGION_LABELS[item.publisher_region] || tx("Chưa xác minh", "Not verified")) +
+      tx(" · Ngôn ngữ: ", " · Language: ") + (LANGUAGE_LABELS[item.source_language] || tx("Chưa xác minh", "Not verified")) +
+      tx(" · Chưa rà soát phạm vi áp dụng", " · Applicability has not been reviewed");
     const evidence = document.createElement("small");
-    evidence.textContent = item.access_evidence === "DIRECT_OPEN" ? "Đã mở trang gốc" :
-      item.access_evidence === "INDEX_ONLY_DIRECT_403" ? "Có trong chỉ mục; mở trực tiếp bị chặn" : "Mở trực tiếp bị chặn";
-    evidence.textContent += " · Chưa duyệt quyền lưu offline và nội dung";
+    evidence.textContent = item.access_evidence === "DIRECT_OPEN"
+      ? tx("Đã mở trang gốc", "Original page opened")
+      : item.access_evidence === "INDEX_ONLY_DIRECT_403"
+      ? tx("Có trong chỉ mục; mở trực tiếp bị chặn", "Listed in an index; direct open was blocked")
+      : tx("Mở trực tiếp bị chặn", "Direct open was blocked");
+    evidence.textContent += tx(" · Chưa duyệt quyền lưu offline và nội dung", " · Offline storage and content are not approved");
     article.append(title, name, scope, evidence);
-    addLibrarySourceLink(article, item.source_url, "Trang nguồn (cần Internet)");
+    addLibrarySourceLink(article, item.source_url, tx("Trang nguồn (cần Internet)", "Source page (needs the Internet)"));
     libraryItems.appendChild(article);
   }
 }
@@ -468,8 +680,8 @@ async function showLinkCatalog() {
   catalogLanguage.value = "all";
   const ticket = ++searchSerial;
   librarySearch.value = "";
-  librarySearch.placeholder = "Tìm tên nguồn, tổ chức hoặc chủ đề...";
-  libraryMeta.textContent = "Đang đọc danh mục nguồn lưu cục bộ...";
+  librarySearch.placeholder = tx("Tìm tên nguồn, tổ chức hoặc chủ đề...", "Search source name, organization, or topic...");
+  libraryMeta.textContent = tx("Đang đọc danh mục nguồn lưu cục bộ...", "Reading the locally stored source catalog...");
   try {
     const response = await fetch("/library/source-catalog", {cache:"no-store"});
     if (!response.ok) throw Error("HTTP " + response.status);
@@ -479,20 +691,26 @@ async function showLinkCatalog() {
         data.source_type !== "link_only_metadata" || !Array.isArray(data.sources) ||
         data.sources.some(item=>item.applicability_review!=="NOT_REVIEWED" ||
           !Object.hasOwn(REGION_LABELS,item.publisher_region) || !Object.hasOwn(LANGUAGE_LABELS,item.source_language)))
-      throw Error("Danh mục nguồn không hợp lệ");
+      throw Error(tx("Danh mục nguồn không hợp lệ", "Source catalog is invalid"));
     linkCatalog = data.sources;
     renderLinkCatalog();
   } catch (error) {
     if (ticket === searchSerial && libraryView === "catalog")
-      libraryMeta.textContent = "Không đọc được danh mục nguồn: " + error.message;
+      libraryMeta.textContent = tx("Không đọc được danh mục nguồn: ", "Could not read the source catalog: ") + error.message;
   }
 }
 function showApprovedLibrary() {
   libraryView = "approved";
   catalogFilters.hidden = true;
   librarySearch.value = "";
-  librarySearch.placeholder = "Tìm đoạn trích trong tài liệu gốc...";
+  librarySearch.placeholder = tx("Tìm đoạn trích trong tài liệu gốc...", "Search passages in original documents...");
   renderApprovedLibrary();
+}
+function closeLibrary() {
+  libraryPanel.hidden = true;
+  messages.hidden = false;
+  chatFooter.hidden = false;
+  input.focus();
 }
 browseButton.addEventListener("click", () => {
   messages.hidden = true;
@@ -504,11 +722,7 @@ browseButton.addEventListener("click", () => {
 showApproved.addEventListener("click", showApprovedLibrary);
 showDraft.addEventListener("click", showDraftLibrary);
 showCatalog.addEventListener("click", showLinkCatalog);
-closeLibraryButton.addEventListener("click", () => {
-  libraryPanel.hidden = true;
-  messages.hidden = false;
-  chatFooter.hidden = false;
-});
+closeLibraryButton.addEventListener("click", closeLibrary);
 librarySearch.addEventListener("input", () => {
   if (libraryView === "draft") renderDraftLibrary();
   else if (libraryView === "catalog") renderLinkCatalog();
@@ -531,14 +745,19 @@ form.addEventListener("submit", async (ev) => {
   const selectedMode = modeSelect.value;
   if (!text || text.length>1800 || send.disabled) return;
   input.value = "";
+  busy = true;
   send.disabled = true;
   clearChat.disabled = true;
   saveChat.disabled = true;
+  renderSendButton();
   bubble("user",text);
-  const placeholder = bubble("assistant","Đang xử lý trên thiết bị...");
+  const placeholder = bubble("assistant", tx("Đang xử lý trên thiết bị...", "Working on this device..."));
+  placeholder.className = "message assistant pending";
+  messages.setAttribute?.("aria-busy", "true");
   const controller = new AbortController();
+  activeController = controller;
   const kill = setTimeout(() => controller.abort(), 120000);
-  status.textContent = "Đang chạy suy luận cục bộ...";
+  setStatus("running");
   try {
     const response = await fetch("/chat", {
       method:"POST",
@@ -549,23 +768,25 @@ form.addEventListener("submit", async (ev) => {
     const data = await response.json();
     if (!response.ok) throw Error(data.error || "Local bridge HTTP "+response.status);
     const result = data.answer || "";
-    if (typeof result !== "string" || !result.trim()) throw Error("Không có câu trả lời từ model");
+    if (typeof result !== "string" || !result.trim()) throw Error(tx("Không có câu trả lời từ model", "The model returned no answer"));
+    placeholder.className = "message assistant";
     placeholder.textContent = result;
     if (Array.isArray(data.sources) && data.sources.length) {
       const footer = document.createElement("div");
       footer.style.cssText = "margin-top:10px;font-size:11px;color:#8fb3de";
       footer.textContent = data.guard_override
-        ? "Nguồn tham khảo cho cảnh báo cố định: "
+        ? tx("Nguồn tham khảo cho cảnh báo cố định: ", "Sources for the fixed warning: ")
         : data.sources_reviewed
-        ? "Đoạn nguồn gốc có hồ sơ rà soát (vẫn cần kiểm chứng khi áp dụng): "
-        : "Thẻ AI bản nháp chưa thẩm định: ";
+        ? tx("Đoạn nguồn gốc có hồ sơ rà soát (vẫn cần kiểm chứng khi áp dụng): ",
+          "Original passages with a review record (still check before acting): ")
+        : tx("Thẻ AI bản nháp chưa thẩm định: ", "Unreviewed draft AI cards: ");
       for (const ref of data.sources) {
         const link = document.createElement("a");
         link.href = ref.url;
         link.textContent = ref.id + " ";
         if (ref.source_type === "original_offline_passage") {
           link.title = documentScopeText(ref);
-          link.textContent = ref.id + " (" + (ref.publisher_region || "Chưa xác minh") + ") ";
+          link.textContent = ref.id + " (" + (ref.publisher_region || tx("Chưa xác minh", "Not verified")) + ") ";
         }
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -579,19 +800,29 @@ form.addEventListener("submit", async (ev) => {
       if (history.length>MAX_HISTORY) history.splice(0,history.length-MAX_HISTORY);
       persistChat();
     }
-    status.textContent = data.guard_override ? "Phản hồi cảnh báo cố định (không dùng AI)" :
-      data.library_only ? "Đọc thẻ kiến thức lưu trên máy; không gọi model" :
-      data.retrieval_used ? "AI + đoạn trích gốc offline có hồ sơ nguồn; không gửi tới AWS" :
-      "Model AI tự trả lời offline; không gửi tới AWS";
+    renderHistory();
+    setStatus(data.guard_override ? "guard" : data.library_only ? "library" : data.retrieval_used ? "retrieval" : "ai");
   } catch (error) {
-    placeholder.textContent = "Không kết nối được model offline: "+error.message+
-      "\nHãy kiểm tra local bridge 127.0.0.1:8000 và llama-server 127.0.0.1:8080.";
-    status.textContent = "Local model chưa sẵn sàng";
+    const aborted = !!(controller.signal && controller.signal.aborted) || error.name === "AbortError";
+    if (aborted) {
+      placeholder.remove();
+      setStatus("cancelled");
+    } else {
+      placeholder.className = "message error";
+      placeholder.textContent = tx(
+        "Không kết nối được model offline: " + error.message + "\nHãy kiểm tra local bridge 127.0.0.1:8000 và llama-server 127.0.0.1:8080.",
+        "Could not reach the offline model: " + error.message + "\nCheck the local bridge at 127.0.0.1:8000 and llama-server at 127.0.0.1:8080.");
+      setStatus("unavailable");
+    }
   } finally {
     clearTimeout(kill);
+    activeController = null;
+    busy = false;
     send.disabled = false;
     clearChat.disabled = false;
     saveChat.disabled = false;
+    renderSendButton();
+    messages.setAttribute?.("aria-busy", "false");
     refreshModelStatus();
     input.focus();
   }

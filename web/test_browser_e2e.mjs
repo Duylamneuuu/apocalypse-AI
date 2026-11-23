@@ -139,7 +139,9 @@ function auditedFixture() {
 try {
   await new Promise((yes,no)=>localModel.once("error",no).listen(8080,"127.0.0.1",yes));
   await startBridge();
-  browser = await chromium.launch({headless:true, args:["--no-sandbox"]});
+  // An explicitly supplied local Chromium can be used in offline Work environments.
+  const executablePath = process.env.LASTSIGNAL_CHROMIUM_EXECUTABLE;
+  browser = await chromium.launch({headless:true, args:["--no-sandbox"], ...(executablePath ? {executablePath} : {})});
   const context = await browser.newContext({
     acceptDownloads:true, viewport:{width:1366,height:850}, deviceScaleFactor:1,
     offline:false, // Local browser test does not imply the real GGUF is installed.
@@ -187,6 +189,11 @@ try {
   await page.locator("#prompt").fill("Phép cộng hai cộng ba bằng mấy?");
   await page.locator("#send").click();
   await page.locator(".message.assistant").last().filter({hasText:/Phản hồi kiểm thử trong Chromium/}).waitFor();
+  await page.selectOption("#uiLang","en");
+  await page.locator("#send").filter({hasText:"Send"}).waitFor();
+  assert.match(await page.locator(".message.assistant").last().innerText(), /Phản hồi kiểm thử trong Chromium/);
+  await page.selectOption("#uiLang","vi");
+  await page.locator("#send").filter({hasText:"Gửi"}).waitFor();
   assert.equal(evidence.modelCalls.length,1);
   assert.equal(evidence.modelCalls[0].model,"lastsignal-qwen3-0.6b");
   assert.ok(!evidence.modelCalls[0].messages[0].content.includes("[FIXTURE:P-1]"));
