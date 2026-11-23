@@ -21,7 +21,7 @@
       "license_url": "https://ai.google.dev/gemma/terms",
       "gated": "manual",
       "runtime": "Transformers",
-      "status": "BLOCKED: owner-authorized license acceptance/artifact access and byte verification pending"
+      "status": "BLOCKED: owner reports license accepted; cloud sign-in HTTP 403, no verified artifact access/bytes"
     },
     {
       "id": "gemma_unsloth",
@@ -93,5 +93,12 @@
       "runtime": "llama.cpp (historical verified revision 418fe97b5f01b11eeb89f30d8a0459433edbf1d2)",
       "status": "historical real CPU verification only; current authorized runtime/artifact preflight pending; research reference only"
     }
-  ]
+  ],
+  "owner_rights_confirmation": {
+    "date": "2026-11-23",
+    "status": "owner reports Gemma terms/access accepted; cloud artifact entitlement not verified",
+    "cloud_browser": "pinned repository visible as gated while signed out; secure sign-in form submitted, resulting CloudFront HTTP 403",
+    "shell": "no configured HF token/cache credential or hf CLI; direct pinned config HEAD connection timed out",
+    "artifacts_downloaded": 0
+  }
 }
