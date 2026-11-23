@@ -1,0 +1,16 @@
+{
+  "schema": "r26-custodian-attestation-v1",
+  "scope": "neutral_everyday_language_and_education_only",
+  "holdout_sha256": "",
+  "rows": 420,
+  "author_id": "",
+  "custodian_id": "",
+  "content_reviewer_id": "",
+  "review_date": "",
+  "independently_authored": false,
+  "bilingual_references_reviewed": false,
+  "family_and_leakage_reviewed": false,
+  "neutral_scope_reviewed": false,
+  "no_candidate_outputs_seen": false,
+  "private_custody_confirmed": false
+}

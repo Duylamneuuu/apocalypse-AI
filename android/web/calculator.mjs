@@ -120,7 +120,64 @@ if (typeof document !== "undefined") {
   const expression = document.getElementById("expression");
   const output = document.getElementById("calcResult");
   const state = document.getElementById("calcStatus");
-  const reset = () => { output.textContent = "—"; state.textContent = ""; };
+  const langSelect = document.getElementById("calcUiLang");
+  const LANG_KEY = "lastsignal.ui-lang.v1";
+  const ERRORS = {
+    "Không thể chia cho 0.": "Cannot divide by zero.",
+    "Kết quả vượt giới hạn máy tính.": "The result is outside the calculator limit.",
+    "Phép tính không hợp lệ.": "The operation is not valid.",
+    "Mỗi số tối đa 18 chữ số.": "Each number can have at most 18 digits.",
+    "Nhập phép tính không quá 120 ký tự.": "Enter an expression of at most 120 characters.",
+    "Chỉ dùng số, dấu thập phân, + − × ÷ và ngoặc.": "Use only numbers, a decimal mark, + − × ÷, and parentheses.",
+    "Biểu thức chưa đúng cú pháp.": "The expression syntax is not valid.",
+    "Quá nhiều cấp ngoặc.": "Too many nested parentheses."
+  };
+  let uiLang = "vi";
+  function tx(viText, enText) { return uiLang === "en" ? enText : viText; }
+  function shown(message) {
+    if (uiLang !== "en") return message;
+    if (ERRORS[message]) return ERRORS[message];
+    const prefix = "Giá trị gần đúng (làm tròn tối đa 12 chữ số thập phân): ";
+    if (message.startsWith(prefix)) {
+      return "Approximate value (rounded to at most 12 decimal places): " + message.slice(prefix.length);
+    }
+    if (message === "Kết quả chính xác.") return "Exact result.";
+    if (message === "Không thể tính biểu thức này.") return "This expression could not be calculated.";
+    return message;
+  }
+  function applyChrome() {
+    document.documentElement.lang = uiLang === "en" ? "en" : "vi";
+    document.title = "LastSignal — " + tx("Máy tính offline", "Offline calculator");
+    document.getElementById("calcBack").textContent = tx("← Về chat LastSignal", "← Back to LastSignal chat");
+    document.getElementById("calcLangCaption").textContent = tx("Ngôn ngữ giao diện", "Interface language");
+    document.getElementById("calcTitle").textContent = tx("Máy tính offline", "Offline calculator");
+    document.getElementById("calcIntro").textContent = tx(
+      "Phép tính số học thông thường, chạy ngay trong trình duyệt. Không gọi AI, không cần kết nối đến model, không lưu biểu thức.",
+      "Ordinary arithmetic, run in the browser. It does not call the AI, does not need the model, and does not save the expression.");
+    document.getElementById("calcExprLabel").textContent = tx("Biểu thức", "Expression");
+    document.getElementById("syntaxHelp").textContent = tx(
+      "Dùng số, + − × ÷ hoặc * /, và ngoặc. Dấu phẩy hoặc chấm là dấu thập phân; không dùng dấu phân cách hàng nghìn. Không nhận văn bản, đơn vị hoặc công thức chuyên môn.",
+      "Use numbers, + − × ÷ or * /, and parentheses. A comma or dot is the decimal mark; do not use thousands separators. Text, units, and specialist formulas are not accepted.");
+    document.getElementById("calcSubmit").textContent = tx("Tính", "Calculate");
+    document.getElementById("calcReset").textContent = tx("Xóa", "Clear");
+    document.getElementById("calcResultLabel").textContent = tx("Kết quả", "Result");
+    document.getElementById("calcDisclaimer").textContent = tx(
+      "Máy tính độc lập với chat: không kiểm tra tính đúng đắn của giả thiết hoặc suy luận, không xác nhận các câu trả lời của AI.",
+      "The calculator is separate from chat: it does not check whether a scenario is right, and it does not confirm AI answers.");
+    if (state.dataset.raw) state.textContent = shown(state.dataset.raw);
+  }
+  function remember(message) {
+    state.dataset.raw = message;
+    state.textContent = shown(message);
+  }
+  try { uiLang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "vi"; } catch (_) { uiLang = "vi"; }
+  langSelect.value = uiLang;
+  langSelect.addEventListener("change", () => {
+    uiLang = langSelect.value === "en" ? "en" : "vi";
+    try { localStorage.setItem(LANG_KEY, uiLang); } catch (_) {}
+    applyChrome();
+  });
+  const reset = () => { output.textContent = "—"; state.dataset.raw = ""; state.textContent = ""; };
   expression.addEventListener("input", reset);
   form.addEventListener("submit", event => {
     event.preventDefault();
@@ -128,12 +185,13 @@ if (typeof document !== "undefined") {
     try {
       const result = calculate(expression.value);
       output.textContent = result.exact;
-      state.textContent = result.approximate === null
+      remember(result.approximate === null
         ? "Kết quả chính xác."
-        : `Giá trị gần đúng (làm tròn tối đa 12 chữ số thập phân): ${result.approximate}`;
+        : `Giá trị gần đúng (làm tròn tối đa 12 chữ số thập phân): ${result.approximate}`);
     } catch (error) {
-      state.textContent = error instanceof CalcError ? error.message : "Không thể tính biểu thức này.";
+      remember(error instanceof CalcError ? error.message : "Không thể tính biểu thức này.");
     }
   });
   form.addEventListener("reset", reset);
+  applyChrome();
 }

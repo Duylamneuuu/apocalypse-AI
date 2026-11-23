@@ -20,16 +20,24 @@ function el(name) {
     appendChild(child) { this.children.push(child); },
     append(...children) { this.children.push(...children); },
     replaceChildren(...children) { this.children=children; },
-    focus(){}, click(){ this.clicked=true; }, remove(){ this.removed=true; }
+    focus(){}, click(){ this.clicked=true; }, remove(){ this.removed=true; },
+    requestSubmit() { return this.events.submit?.({preventDefault(){}}); }
   };
 }
 
 const ids=["messages","chat","prompt","send","status","mode","browseLibrary",
   "closeLibrary","libraryPanel","librarySearch","libraryMeta","libraryItems",
   "catalogFilters","catalogRegion","catalogLanguage",
-  "chatFooter","clearChat","exportChat","saveChat","historyStatus","modelStatus","showApproved","showDraft","showCatalog"];
+  "chatFooter","clearChat","exportChat","saveChat","historyStatus","modelStatus","showApproved","showDraft","showCatalog",
+  "cancelSend","uiLang","tagline","connectionBanner","keyboardHint","historyCount","introNote",
+  "saveChatLabel","modeLabel","warningNote","catalogRegionLabel","catalogLanguageLabel","openCalculator","skipLink","uiLangCaption"];
 const elements=Object.fromEntries(ids.map(id=>[id,el(id)]));
 elements.mode.value="ai_only";
+elements.mode.options=[
+  {value:"auto", textContent:"AI + tài liệu (tự động)"},
+  {value:"ai_only", textContent:"AI tự trả lời"},
+  {value:"library", textContent:"Tra cứu thư viện"}
+];
 elements.prompt.value="Kiểm tra AI tiếng Việt";
 
 const requests=[],downloads=[],revocations=[],chatRequests=[];
@@ -179,5 +187,36 @@ await new Promise(resolve => setImmediate(resolve));
 assert.equal(elements.catalogFilters.hidden,true);
 elements.closeLibrary.events.click();
 assert.equal(elements.libraryPanel.hidden, true);
-console.log("PASS: model status, local chat, JSON export, opt-in history, bounded UTF-8 context, stale tab and quota handling, clear, separated library, local paths");
+elements.prompt.value="Phím tắt";
+let prevented=false;
+await elements.prompt.events.keydown({key:"Enter", ctrlKey:true, preventDefault(){prevented=true;}});
+assert.equal(prevented, true);
+assert.ok(elements.messages.children.some(x=>x.textContent==="Phím tắt"));
+elements.browseLibrary.events.click();
+await new Promise(resolve => setImmediate(resolve));
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(elements.libraryPanel.hidden, false);
+window.events.keydown({key:"Escape"});
+assert.equal(elements.libraryPanel.hidden, true);
+const answer=elements.messages.children.find(x=>x.textContent==="Kết quả mô phỏng");
+assert.ok(answer, "model answer must stay in the transcript");
+elements.uiLang.value="en";
+elements.uiLang.events.change();
+await new Promise(resolve => setImmediate(resolve));
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(elements.send.textContent, "Send");
+assert.equal(elements.clearChat.textContent, "Clear chat");
+assert.equal(elements.mode.options.find(option=>option.value==="ai_only").textContent, "AI answers alone");
+assert.equal(answer.textContent, "Kết quả mô phỏng");
+assert.match(elements.modelStatus.textContent, /is ready/);
+assert.equal(storage.has("lastsignal.ui-lang.v1") ? storage.get("lastsignal.ui-lang.v1") : null, "en");
+elements.uiLang.value="vi";
+elements.uiLang.events.change();
+await new Promise(resolve => setImmediate(resolve));
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(elements.send.textContent, "Gửi");
+assert.equal(elements.mode.options.find(option=>option.value==="ai_only").textContent, "AI tự trả lời");
+assert.match(elements.modelStatus.textContent, /đã sẵn sàng/);
+assert.equal(answer.textContent, "Kết quả mô phỏng");
+console.log("PASS: model status, local chat, JSON export, opt-in history, bounded UTF-8 context, stale tab and quota handling, clear, separated library, keyboard, interface language, local paths");
 

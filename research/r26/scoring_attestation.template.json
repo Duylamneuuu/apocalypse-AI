@@ -1,0 +1,9 @@
+{
+  "schema": "r26-scoring-attestation-v1",
+  "scope": "neutral_everyday_language_and_education_only",
+  "holdout_sha256": "",
+  "grades_sha256": "",
+  "scoring_reviewer_id": "",
+  "masked_independent_review_completed": false,
+  "disagreements_adjudicated": false
+}
