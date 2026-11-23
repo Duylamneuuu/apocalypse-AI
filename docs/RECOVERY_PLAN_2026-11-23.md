@@ -77,3 +77,8 @@ Only after a credible positive result and separate review of the independent ord
 ## Immediate next action
 
 R26.1: prepare candidate manifest and rights/runtime findings; formalize an independently reviewed ordinary language-only evaluation protocol. Product auxiliary remains K1.2 rights/content review for appropriate published civilian reference material. No paid inference or model alteration is part of this planning PR.
+
+
+## R26.1 implementation checkpoint (23 Nov 2026)
+
+Owner authorized starting the plan. See [candidate preflight and blockers](../research/r26/CANDIDATE_PREFLIGHT.md), [manifest](../research/r26/candidate_manifest.json), [independent evaluation protocol](../research/r26/EVALUATION_PROTOCOL.md) and [blank reviewer roster](../research/r26/reviewer_roster.csv). Add Unsloth Gemma as the closest comparator because Neeze used its mirror and configurations differ. Four original planned candidates plus one control; no model switch. R26.1 **PARTIAL / BLOCKED** on independent holdout, licensed access and secure runtime; R26.2 **HOLD**. No inference or spending.
