@@ -53,6 +53,12 @@ For every offline passage, store `document_id`, `section_id`, original page/head
 
 **Target is trustworthy coverage across 12 domains, not a fabricated number of downloaded pages.** Some sources may be link-only and thus cannot support an offline claim; find rights-cleared alternatives rather than silently caching them.
 
+## Expanded link catalog (2026-11-23)
+
+`candidates_expanded_v1.jsonl` adds official pages found for sudden-onset situations: water, food, fire and carbon monoxide, power, storms, shelter, communications, navigation, supplies, hygiene, and people who need extra help. Every row stays `NOT_CLEARED_PER_DOCUMENT` with `permissible_offline_copy=false`. Short `excerpt_verbatim` fields, where present, are pending quotes from US federal pages for later rights review. They are **not** loaded by the offline library and must not be shown as approved passages.
+
+Red Cross rows are links only, with no excerpt. One Vietnam Ministry of Health / Cục Phòng Bệnh news page is included as a link, not as cleared text. A provincial police reprint that could not be opened from this environment was left out. None of this raises `original_offline_passages` above zero.
+
 ## Candidate documents found (2026-11-21, no offline copying yet)
 
 `candidates_v1.jsonl` contains **13 distinct source-candidate records** across **all 12** planned coverage topics (11 distinct URLs because the CDC power-outage article serves two topic categories). The **first-aid** category now includes one CDC cardiac-arrest candidate, but the broader first-aid coverage (bleeding, burns, wound care and regional escalation procedures) is still a major gap and will require independent specialist/source review. Candidates cover CDC drinking water, food, carbon monoxide, power outages, hygiene; NWS flood and thunderstorm safety; GPS.gov FAQ; and Ready.gov preparedness documents.
