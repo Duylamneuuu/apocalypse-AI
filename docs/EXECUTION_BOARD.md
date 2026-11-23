@@ -22,6 +22,11 @@ This is the **only active task queue**. Update it in the same GitHub PR that cha
 | Work-in-progress limit | **1 main task + 1 truly independent auxiliary task** |
 | New paid GPU jobs | **HOLD until Usage/Credit reconciliation and M2 evaluation readiness** |
 
+
+## Proposed recovery plan — 23 Nov 2026 (draft)
+
+Owner requested a tracked draft after reviewing the external Gemma 270M Vietnamese-language experiment. See [RECOVERY_PLAN_2026-11-23.md](RECOVERY_PLAN_2026-11-23.md). R26.1 (candidate identity, permissions, review and ordinary-only protocol) is the proposed next independent research milestone; R26.2–R26.4 remain held at their explicit dependencies. K1/W1 web and approved civilian reference work remains the product critical path (R26.5); Android and public release gates unchanged. Proposed Stage 1 ceiling USD 5, Stage 2 additional USD 15–30 only after evidence and review; no fresh spend or compute authorized by this planning change. No model/prompt promotion, training, publication or actual results claimed. This is a proposal for review, not a status change to completed tasks.
+
 ## Next execution sequence (22 Nov — owner reaffirmed anti-drift)
 
 1. **Owner-requested ordinary study preparation** — candidate dataset and audit prepared, automated checks pass; independent review and sealed evaluation still pending. No launch, no new weights, no prompt promotion. See the checkpoint at the end of this board.

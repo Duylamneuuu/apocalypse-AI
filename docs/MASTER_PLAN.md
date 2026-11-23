@@ -13,6 +13,10 @@
 
 > **Owner clarification (2026-11-22): global product, Vietnamese-led.** LastSignal is intended for people worldwide; Vietnamese is a priority language, not an audience restriction. Keep Qwen V2 primary and the English-first Lite candidate pending evidence. Language and publisher jurisdiction are separate; do not imply any source applies worldwide or to a user's location without independent contextual review. Default to an all-regions catalog, no geolocation or inferred jurisdiction. Review applicable local context, not just Vietnam. This does not change web/library-first priority or independent review, training, device and release gates.
 
+## Proposed recovery addendum (23 Nov 2026)
+
+[Recovery plan draft](RECOVERY_PLAN_2026-11-23.md) proposes an independent ordinary-language study of four existing tiny checkpoints and preserves web/library-first product acceptance. See the board for R26 task status. No previous milestone is marked complete or unlocked by this draft; existing review, GPU, device and release gates remain in force pending review.
+
 ## 1. North star, scope and success
 
 ### Product A — independent fine-tuned compact model (PRIMARY)
